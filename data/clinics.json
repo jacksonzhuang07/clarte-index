@@ -1,0 +1,231 @@
+[
+  {
+    "slug": "sample-montreal-clinic-a",
+    "name": "[Sample Clinic A — Golden Square Mile]",
+    "city": "montreal",
+    "neighborhood": "Golden Square Mile",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://example.com/sample-clinic-a",
+    "is_sample": true,
+    "verified_status": "Pending Verification",
+    "last_reviewed": "Template Entry",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "rf-microneedling",
+      "injectables-neuromodulators",
+      "bbl-ipl-photofacial",
+      "medical-facials-peels"
+    ],
+    "summary": "Template record demonstrating a full physician-led multidisciplinary medical aesthetics clinic profile. Replace all bracketed notes and scores with verified primary data before publishing.",
+    "devices": [
+      "[Enter exact laser hair removal platform & year, e.g., Dual-wavelength 755nm/1064nm]",
+      "[Enter exact RF microneedling device & tip type, e.g., Insulated-tip fractional RF]",
+      "[Enter exact BBL/IPL platform & filter suite]"
+    ],
+    "consumables_protocols": [
+      "[Document OEM consumable verification policy]",
+      "[Document patch-testing & parameter charting protocol]",
+      "[Document emergency hyaluronidase kit & escalation policy]"
+    ],
+    "credentials": {
+      "medical_director": "[Verify CMQ License # & Specialty]",
+      "operators": "[Verify OIIQ Nurse / Physician Injector / Certified Laser Tech roles]",
+      "oversight_note": "[Confirm on-site vs. remote supervision model]"
+    },
+    "pricing_notes": "[Pending verification — record published starting prices, consultation fee policy, and whether package pricing is disclosed online.]",
+    "skin_tone_notes": "[Pending verification — confirm Fitzpatrick I–VI suitability per modality and explicit melasma / PIH screening notes.]",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": null,
+      "provider_credentials": null,
+      "technique_protocol": null,
+      "skin_tone_safety": null,
+      "price_transparency": null,
+      "consultation_followup": null
+    },
+    "consultation_notes": "[Enter verified consultation length, fee credited toward treatment or standalone, and two-week follow-up policy.]"
+  },
+  {
+    "slug": "sample-montreal-clinic-b",
+    "name": "[Sample Clinic B — Westmount]",
+    "city": "montreal",
+    "neighborhood": "Westmount",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://example.com/sample-clinic-b",
+    "is_sample": true,
+    "verified_status": "Pending Verification",
+    "last_reviewed": "Template Entry",
+    "is_sponsored": false,
+    "services": [
+      "injectables-neuromodulators",
+      "rf-microneedling",
+      "medical-facials-peels"
+    ],
+    "summary": "Template record for a boutique nurse- and physician-collaborative clinic focused on injectables, collagen induction, and resurfacing protocols.",
+    "devices": [
+      "[Enter exact RF microneedling device & generation]",
+      "[Enter hydradermabrasion or clinical resurfacing platform]"
+    ],
+    "consumables_protocols": [
+      "[Confirm Health Canada–approved neuromodulator & filler portfolio]",
+      "[Note lot-number charting & ultrasound guidance availability]",
+      "[Note pre-conditioning Skincare protocol for chemical peels]"
+    ],
+    "credentials": {
+      "medical_director": "[Verify CMQ License # & Prescription Oversight]",
+      "operators": "[Verify OIIQ Aesthetic Nurse Injector credentials]",
+      "oversight_note": "[Confirm in-person medical evaluation before initial injectable visit]"
+    },
+    "pricing_notes": "[Pending verification — note per-unit neuromodulator transparency or syringe range disclosures.]",
+    "skin_tone_notes": "[Pending verification — document mandelic/lactic peel availability and insulated RF tip usage for Fitzpatrick IV–VI.]",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": null,
+      "provider_credentials": null,
+      "technique_protocol": null,
+      "skin_tone_safety": null,
+      "price_transparency": null,
+      "consultation_followup": null
+    },
+    "consultation_notes": "[Enter verified intake policy, consent documentation, and post-procedure check-in process.]"
+  },
+  {
+    "slug": "sample-montreal-clinic-c",
+    "name": "[Sample Clinic C — Plateau-Mont-Royal]",
+    "city": "montreal",
+    "neighborhood": "Plateau-Mont-Royal",
+    "languages": ["FR", "EN"],
+    "bilingual": true,
+    "website": "https://example.com/sample-clinic-c",
+    "is_sample": true,
+    "verified_status": "Pending Verification",
+    "last_reviewed": "Template Entry",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "bbl-ipl-photofacial",
+      "medical-facials-peels"
+    ],
+    "summary": "Template record for a laser and skin-health studio prioritizing device-based hair reduction, vascular/pigment photofacials, and barrier-first clinical facials.",
+    "devices": [
+      "[Enter exact laser hair removal platform & wavelength(s)]",
+      "[Enter exact BBL / IPL photofacial platform & cooling mechanism]"
+    ],
+    "consumables_protocols": [
+      "[Document cooling calibration & eye-safety standards]",
+      "[Document melasma screening protocol before BBL/IPL]",
+      "[Document acid concentration & pH disclosures for peels]"
+    ],
+    "credentials": {
+      "medical_director": "[Verify CMQ Medical Director Affiliation]",
+      "operators": "[Verify Laser Technician / Medical Aesthetician training certificates]",
+      "oversight_note": "[Confirm standing orders & physician review pathway]"
+    },
+    "pricing_notes": "[Pending verification — note single-session vs. package pricing transparency.]",
+    "skin_tone_notes": "[Pending verification — confirm whether 1064nm Nd:YAG is available or if Fitzpatrick V–VI clients are referred elsewhere.]",
+    "fitzpatrick_iv_vi_ready": false,
+    "scores": {
+      "device_generation": null,
+      "provider_credentials": null,
+      "technique_protocol": null,
+      "skin_tone_safety": null,
+      "price_transparency": null,
+      "consultation_followup": null
+    },
+    "consultation_notes": "[Enter verified patch-test policy and pre/post-sun-exposure guidance.]"
+  },
+  {
+    "slug": "sample-montreal-clinic-d",
+    "name": "[Sample Clinic D — Outremont]",
+    "city": "montreal",
+    "neighborhood": "Outremont",
+    "languages": ["FR"],
+    "bilingual": false,
+    "website": "https://example.com/sample-clinic-d",
+    "is_sample": true,
+    "verified_status": "Pending Verification",
+    "last_reviewed": "Template Entry",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "rf-microneedling",
+      "injectables-neuromodulators",
+      "bbl-ipl-photofacial"
+    ],
+    "summary": "Template record showing a Francophone-primary clinic entry to verify how language filters work across Montreal neighborhoods.",
+    "devices": [
+      "[Enter exact laser hair removal device]",
+      "[Enter exact RF microneedling device]",
+      "[Enter exact IPL/BBL device]"
+    ],
+    "consumables_protocols": [
+      "[Document sterile single-use consumable controls]",
+      "[Document informed consent availability in FR/EN]",
+      "[Document post-treatment follow-up window]"
+    ],
+    "credentials": {
+      "medical_director": "[Verify CMQ License #]",
+      "operators": "[Verify OIIQ / Certified Operator credentials]",
+      "oversight_note": "[Confirm supervision schedule]"
+    },
+    "pricing_notes": "[Pending verification — record public price menu link or consultation quote policy.]",
+    "skin_tone_notes": "[Pending verification — confirm Fitzpatrick I–VI device mapping.]",
+    "fitzpatrick_iv_vi_ready": false,
+    "scores": {
+      "device_generation": null,
+      "provider_credentials": null,
+      "technique_protocol": null,
+      "skin_tone_safety": null,
+      "price_transparency": null,
+      "consultation_followup": null
+    },
+    "consultation_notes": "[Enter verified booking & follow-up process.]"
+  },
+  {
+    "slug": "sample-sponsored-spotlight",
+    "name": "[Sponsored Spotlight Slot — Available]",
+    "city": "montreal",
+    "neighborhood": "Downtown / Ville-Marie",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://example.com/sponsor-inquiry",
+    "is_sample": true,
+    "verified_status": "Placeholder Slot",
+    "last_reviewed": "Not Ranked",
+    "is_sponsored": true,
+    "services": [
+      "laser-hair-removal",
+      "rf-microneedling",
+      "injectables-neuromodulators",
+      "bbl-ipl-photofacial",
+      "medical-facials-peels"
+    ],
+    "summary": "Optional clearly labeled Paid Placement slot strictly separated from organic benchmark rankings. Purchasing a spotlight never alters a clinic's rubric score or organic order.",
+    "devices": [
+      "[Disclosed directly by sponsoring clinic upon verification]"
+    ],
+    "consumables_protocols": [
+      "[Standard disclosure requirements apply]"
+    ],
+    "credentials": {
+      "medical_director": "[Required prior to sponsorship activation]",
+      "operators": "[Required prior to sponsorship activation]",
+      "oversight_note": "[Must hold active provincial licensing]"
+    },
+    "pricing_notes": "[Optional sponsor disclosure]",
+    "skin_tone_notes": "[Optional sponsor disclosure]",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": null,
+      "provider_credentials": null,
+      "technique_protocol": null,
+      "skin_tone_safety": null,
+      "price_transparency": null,
+      "consultation_followup": null
+    },
+    "consultation_notes": "Paid placement is structurally isolated from organic evaluation cards and tagged with rel='sponsored'."
+  }
+]

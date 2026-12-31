@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "laser-hair-removal",
+    "name": "Laser Hair Removal",
+    "name_fr": "Épilation au laser",
+    "short_label": "Laser Hair",
+    "category": "Energy-Based Devices",
+    "summary": "Comparison criteria focused on true medical-grade wavelengths (Alexandrite 755nm, Diode 810nm, Nd:YAG 1064nm), pulse-duration control, integrated epidermal cooling, and Fitzpatrick IV–VI safety.",
+    "evaluation_criteria": {
+      "device_generation": "Prioritizes Health Canada–licensed dual-wavelength platforms (e.g., 755nm Alexandrite + 1064nm Nd:YAG) or calibrated medical diode systems over generic IPL devices.",
+      "fitzpatrick_coverage": "Verifies availability of long-pulsed 1064nm Nd:YAG for Fitzpatrick skin types IV–VI to minimize post-inflammatory hyperpigmentation (PIH) and thermal burns.",
+      "credential_expectations": "Medical director oversight (CMQ-licensed physician) with trained registered nurses, licensed practical nurses, or certified laser technicians operating under documented standing orders.",
+      "protocol_indicators": "Patch-testing before full sessions, fluence/pulse-width titration logged per visit, realistic 6–8+ session scheduling, and cryogen or chilled-air epidermal cooling."
+    },
+    "faqs": [
+      {
+        "q": "What is the difference between medical laser hair removal and IPL?",
+        "a": "True medical lasers emit a single, coherent wavelength (such as 755nm Alexandrite or 1064nm Nd:YAG) that selectively targets melanin in the hair follicle. IPL emits broad-spectrum light, which is typically less selective for hair reduction and generally carries higher burn risk on deeper skin tones."
+      },
+      {
+        "q": "Which laser wavelength is safest for darker skin tones (Fitzpatrick IV–VI)?",
+        "a": "A long-pulsed 1064nm Nd:YAG laser is widely considered the gold standard for Fitzpatrick IV–VI because its longer wavelength bypasses more epidermal melanin while still heating the deeper hair bulb."
+      },
+      {
+        "q": "Who can supervise laser hair removal clinics in Québec?",
+        "a": "In Québec, medical-grade aesthetic laser treatments involving higher energy parameters are best evaluated with clear physician oversight (CMQ-registered medical director) and documented operator training records. Always verify operator qualifications during consultation."
+      }
+    ]
+  },
+  {
+    "slug": "rf-microneedling",
+    "name": "RF Microneedling",
+    "name_fr": "Microneedling par radiofréquence",
+    "short_label": "RF Microneedling",
+    "category": "Collagen Induction",
+    "summary": "Evaluating insulated vs. non-insulated needle arrays, real-time impedance monitoring, needle depth calibration, pain management protocols, and skin-of-color thermal safety.",
+    "evaluation_criteria": {
+      "device_generation": "Health Canada–licensed fractional RF microneedling platforms with documented pulse energy control, insulated/semi-insulated tip options, and verifiable OEM consumable tips.",
+      "fitzpatrick_coverage": "Assesses whether insulated needles and conservative energy settings are used for Fitzpatrick IV–VI to protect the epidermis from unwanted thermal injury.",
+      "credential_expectations": "Physician-led clinics or experienced aesthetic nurses working under a medical director, with formal anatomy training around facial nerves, fat pads, and periorbital zones.",
+      "protocol_indicators": "Topical anesthetic dwell-time protocols, single-use sterile tip verification, depth mapping by facial zone (e.g., 0.5mm–3.5mm where indicated), and post-procedure barrier recovery."
+    },
+    "faqs": [
+      {
+        "q": "Why do insulated vs. non-insulated needles matter in RF microneedling?",
+        "a": "Insulated needles release radiofrequency energy primarily at the tip inside the dermis, helping spare the outer epidermis—an important safety factor for patients prone to hyperpigmentation. Non-insulated needles heat along the full shaft for broader tissue coagulation."
+      },
+      {
+        "q": "Can RF microneedling cause unwanted facial volume loss?",
+        "a": "If excessively deep needle settings and high energy are delivered repetitively into the subdermal fat layer, unwanted fat remodeling can occur. Careful depth mapping by facial zone and conservative parameter selection are critical indicators of protocol depth."
+      },
+      {
+        "q": "How should I verify that a clinic uses genuine single-use cartridge tips?",
+        "a": "During a consultation or prior to treatment, you can ask to see the sealed OEM cartridge packaging opened in front of you and confirm it matches the manufacturer of the device being used."
+      }
+    ]
+  },
+  {
+    "slug": "injectables-neuromodulators",
+    "name": "Injectables & Neuromodulators",
+    "name_fr": "Injectables et neuromodulateurs",
+    "short_label": "Injectables",
+    "category": "Medical Aesthetics",
+    "summary": "Strict credential-first evaluation covering CMQ/OIIQ licensing, Health Canada–approved product portfolios, emergency vascular occlusion readiness, and conservative facial balancing.",
+    "evaluation_criteria": {
+      "device_generation": "Health Canada–approved neuromodulators and hyaluronic acid dermal fillers sourced directly from authorized Canadian distributors; optional ultrasound imaging availability for vascular mapping.",
+      "fitzpatrick_coverage": "Evaluates injector experience across diverse facial structures, keloid/PIH history screening, and balanced aesthetic planning rather than one-size-fits-all templates.",
+      "credential_expectations": "Strictly regulated in Québec: injections must be performed by an authorized licensed professional (CMQ physician or qualified OIIQ nurse acting under a valid prescription/collective order). Verify active license status.",
+      "protocol_indicators": "In-person medical consultation prior to treatment, documented informed consent, accessible hyaluronidase emergency kits on site, lot-number charting, and scheduled two-week follow-up assessments."
+    },
+    "faqs": [
+      {
+        "q": "Who is legally allowed to administer injectables in Québec?",
+        "a": "Under Québec regulatory frameworks, neuromodulators and prescription dermal fillers require authorization involving a physician (CMQ) and may be administered by authorized nurses (OIIQ) following a valid evaluation and prescription. Always verify credentials through official public registries."
+      },
+      {
+        "q": "What should a clinic have on hand for dermal filler safety?",
+        "a": "A responsible clinic maintaining dermal fillers keeps emergency protocols up to date, including immediate access to hyaluronidase to dissolve hyaluronic acid filler in the rare event of a vascular occlusion, plus clear after-hours escalation instructions."
+      },
+      {
+        "q": "Why does lot-number charting matter?",
+        "a": "Recording the exact product name, lot number, expiration date, and injection plane in your medical chart ensures traceability, supports safer touch-ups, and helps another physician respond accurately if a complication arises."
+      }
+    ]
+  },
+  {
+    "slug": "bbl-ipl-photofacial",
+    "name": "BBL / IPL Photofacial",
+    "name_fr": "Photorajeunissement BBL / IPL",
+    "short_label": "BBL / IPL",
+    "category": "Pigment & Vascular",
+    "summary": "Comparing broadband light and pulsed light platforms on interchangeable cutoff filters, cooling precision, vascular vs. pigment differentiation, and strict contraindication screening.",
+    "evaluation_criteria": {
+      "device_generation": "Dual-lamp broadband light systems or medical-grade IPL platforms featuring interchangeable nanometer cutoff filters, sapphire contact cooling, and consistent pulse energy delivery.",
+      "fitzpatrick_coverage": "Evaluates strict patient selection: BBL/IPL is typically best suited to Fitzpatrick I–III (select IV with caution). Clinics should openly redirect Fitzpatrick V–VI or active melasma patients to safer alternatives.",
+      "credential_expectations": "Physician-supervised dermatologic or medical-aesthetic setting capable of distinguishing benign sun spots from melasma or suspicious pigmented lesions before firing light energy.",
+      "protocol_indicators": "Skin-type & recent-sun-exposure screening, test pulses on borderline skin tones, tailored multi-filter passes (vascular + pigment), and strict SPF pre/post-care guidance."
+    },
+    "faqs": [
+      {
+        "q": "How does BBL differ from standard IPL?",
+        "a": "BroadBand Light (BBL) uses dual flashlamps and precise interchangeable wavelength filters with thermoelectric cooling, generally providing more uniform energy delivery and temperature consistency than entry-level single-lamp IPL handpieces."
+      },
+      {
+        "q": "Why is melasma screening essential before a photofacial?",
+        "a": "Heat and broad-spectrum light from BBL/IPL can trigger rebound darkening in patients with melasma. Strong clinics screen for melasma during consultation and discuss alternative pathways (topicals, gentle peels, or cautious low-heat modalities)."
+      },
+      {
+        "q": "Can I get BBL or IPL if I have a darker skin tone?",
+        "a": "Because broad-spectrum light is absorbed by melanin, standard BBL/IPL carries a higher risk of burns or pigment shifts on Fitzpatrick V–VI skin. A trustworthy clinic will transparently explain these limits and discuss safer options."
+      }
+    ]
+  },
+  {
+    "slug": "medical-facials-peels",
+    "name": "Medical Facials & Peels",
+    "name_fr": "Soins médico-esthétiques et peelings",
+    "short_label": "Facials & Peels",
+    "category": "Resurfacing & Barrier",
+    "summary": "Reviewing controlled-acid chemical peels, medical-grade hydradermabrasion protocols, pre-conditioning regimens, and post-peel barrier recovery across skin sensitivities.",
+    "evaluation_criteria": {
+      "device_generation": "Professional, verifiable medical-grade acid formulations (e.g., glycolic, salicylic, mandelic, lactic, TCA) and licensed clinical resurfacing platforms with documented pH/concentration transparency.",
+      "fitzpatrick_coverage": "Checks whether gentler acids (mandelic, azelaic, low-strength lactic) and melanin-inhibitor pre-conditioning are offered for Fitzpatrick IV–VI to prevent post-peel PIH.",
+      "credential_expectations": "Trained medical aestheticians or aesthetic nurses operating under clear clinical protocols, with physician oversight for medium-depth chemical peels.",
+      "protocol_indicators": "Patch or sensitivity review, transparent ingredient/strength disclosure, barrier-supportive post-care (gentle cleanser, ceramides, broad-spectrum SPF), and realistic series expectations."
+    },
+    "faqs": [
+      {
+        "q": "What separates a medical chemical peel from a spa facial?",
+        "a": "Medical-grade peels use lower pH or higher concentrations of active acids under structured clinical oversight, requiring proper skin preparation, timed neutralization (when applicable), and targeted post-procedure barrier care."
+      },
+      {
+        "q": "Which chemical peels are typically gentler for pigment-prone skin?",
+        "a": "Larger-molecule acids like mandelic acid, along with low-strength lactic or carefully managed salicylic acid, penetrate more gradually and are commonly favored over aggressive high-strength glycolic or deep TCA peels in Fitzpatrick IV–VI skin."
+      },
+      {
+        "q": "Why do clinics sometimes recommend pre-conditioning before a peel?",
+        "a": "Using targeted skincare (such as daily SPF and gentle pigment modulators) for 2–4 weeks prior to resurfacing can help calm melanocytes, support even peeling, and reduce the likelihood of uneven pigment recovery."
+      }
+    ]
+  }
+]

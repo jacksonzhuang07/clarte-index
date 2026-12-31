@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-12-30",
+  "policy_statement": "Organic rankings on Clarté Index cannot be purchased, accelerated, or influenced by advertising, affiliate partnerships, or clinic sponsorships. Optional Sponsored Spotlight slots are visibly separated above or alongside organic results and clearly labeled as Paid Placement.",
+  "scoring_scale": {
+    "min": 0,
+    "max": 100,
+    "label": "Weighted Technical Benchmark Score"
+  },
+  "editorial_principles": [
+    "No Pay-to-Rank: Commercial relationships never alter rubric weights or organic ordering.",
+    "Evidence-Led Verification: Scores are only finalized once device models, licensing status, and published policies are verified directly.",
+    "Transparent Uncertainty: Unverified or template entries are explicitly marked as Pending Verification rather than assigned fabricated ratings.",
+    "Safety & Skin-Tone Inclusion: Clinics are credited for clearly stating both what their technology treats well and which skin tones or conditions require referral elsewhere."
+  ],
+  "dimensions": [
+    {
+      "key": "device_generation",
+      "label": "Device & Generation",
+      "weight": 0.25,
+      "weight_pct": 25,
+      "description": "Evaluates whether the clinic deploys current, Health Canada–licensed medical-grade platforms with verifiable OEM consumables rather than outdated or ambiguous equipment."
+    },
+    {
+      "key": "provider_credentials",
+      "label": "Provider Credentials",
+      "weight": 0.25,
+      "weight_pct": 25,
+      "description": "Reviews active licensing of the performing practitioner and medical director (CMQ / OIIQ in Québec), clinical oversight structure, and specialty training disclosures."
+    },
+    {
+      "key": "technique_protocol",
+      "label": "Technique & Protocol Depth",
+      "weight": 0.20,
+      "weight_pct": 20,
+      "description": "Assesses documented protocols: parameter logging, zone-specific depth or wavelength customization, patch testing, informed consent, and emergency readiness."
+    },
+    {
+      "key": "skin_tone_safety",
+      "label": "Skin-Tone & Safety Coverage",
+      "weight": 0.10,
+      "weight_pct": 10,
+      "description": "Scores availability of Fitzpatrick I–VI safe options (e.g., 1064nm Nd:YAG, insulated RF tips, melanin-safe peels) and honest communication of contraindications."
+    },
+    {
+      "key": "price_transparency",
+      "label": "Price Transparency",
+      "weight": 0.10,
+      "weight_pct": 10,
+      "description": "Measures whether clear starting prices, package ranges, or consultation fee policies are published publicly before booking."
+    },
+    {
+      "key": "consultation_followup",
+      "label": "Consultation & Follow-Up",
+      "weight": 0.10,
+      "weight_pct": 10,
+      "description": "Evaluates pre-treatment assessment rigor, unpressured education, documented aftercare instructions, and accessible two-week or post-procedure follow-up."
+    }
+  ]
+}
