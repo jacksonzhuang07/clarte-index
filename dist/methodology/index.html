@@ -59,7 +59,7 @@
     <div class="container">
       <div class="breadcrumbs"><a href="/">Home</a> <span>/</span> <span>Methodology</span></div>
     </div>
-    <section class="hero" style="padding-top: 28px;">
+    <section class="hero hero-compact">
       <div class="container">
         <div class="eyebrow"><span class="eyebrow-dot"></span> Public Rubric v1.0.0</div>
         <h1>Methodology &amp; Editorial Integrity</h1>
@@ -70,8 +70,10 @@
     <section class="section">
       <div class="container">
         <h2>Our Mission</h2>
-        <p class="section-desc">Medical aesthetics is a glamorous industry. But beneath the glamour, transparency matters more — because these treatments don't act on a surface, they act on something deeply personal and individual: your body.</p>
-        <p class="section-desc" style="margin-top: 12px;">Clarté Index puts every treatment under a microscope. We examine exactly what each clinic is offering — the device and its generation, the hands operating it, the protocol, the price — and what that treatment will actually do to the body, so anyone can decide with clarity before anyone touches their skin.</p>
+        <div class="mission-copy">
+          <p class="section-desc">Medical aesthetics is a glamorous industry. But beneath the glamour, transparency matters more — because these treatments don't act on a surface, they act on something deeply personal and individual: your body.</p>
+          <p class="section-desc">Clarté Index puts every treatment under a microscope. We examine exactly what each clinic is offering — the device and its generation, the hands operating it, the protocol, the price — and what that treatment will actually do to the body, so anyone can decide with clarity before anyone touches their skin.</p>
+        </div>
       </div>
     </section>
 
@@ -79,74 +81,94 @@
       <div class="container">
         <h2>Weighted Technical Scoring Rubric (100 Points)</h2>
         <p class="section-desc" style="margin-bottom:20px;">Clinics are scored only once primary data (device models, public licensing, and published fee policies) is verified. Unverified template entries display <em>Pending Verification</em> instead of synthetic scores.</p>
-        <div class="card" style="padding: 20px 28px;">
-          
-        <div class="rubric-row">
+        <div class="card">
           <div>
-            <strong>Device &amp; Generation</strong>
-            <div style="font-size:0.86rem; color:var(--ink-muted); margin-top:2px;">Evaluates whether the clinic deploys current, Health Canada–licensed medical-grade platforms with verifiable OEM consumables rather than outdated or ambiguous equipment.</div>
-          </div>
-          <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:75%;"></div></div>
+        <div class="rubric-row">
+          <div class="rubric-label">Device &amp; Generation</div>
+          <div class="rubric-bar-track" aria-hidden="true"><div class="rubric-bar-fill" style="width:75%;"></div></div>
           <div class="rubric-pct">25%</div>
         </div>
         <div class="rubric-row">
-          <div>
-            <strong>Provider Credentials</strong>
-            <div style="font-size:0.86rem; color:var(--ink-muted); margin-top:2px;">Reviews active licensing of the performing practitioner and medical director (CMQ / OIIQ in Québec), clinical oversight structure, and specialty training disclosures.</div>
-          </div>
-          <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:75%;"></div></div>
+          <div class="rubric-label">Provider Credentials</div>
+          <div class="rubric-bar-track" aria-hidden="true"><div class="rubric-bar-fill" style="width:75%;"></div></div>
           <div class="rubric-pct">25%</div>
         </div>
         <div class="rubric-row">
-          <div>
-            <strong>Technique &amp; Protocol Depth</strong>
-            <div style="font-size:0.86rem; color:var(--ink-muted); margin-top:2px;">Assesses documented protocols: parameter logging, zone-specific depth or wavelength customization, patch testing, informed consent, and emergency readiness.</div>
-          </div>
-          <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:60%;"></div></div>
+          <div class="rubric-label">Technique &amp; Protocol Depth</div>
+          <div class="rubric-bar-track" aria-hidden="true"><div class="rubric-bar-fill" style="width:60%;"></div></div>
           <div class="rubric-pct">20%</div>
         </div>
         <div class="rubric-row">
-          <div>
-            <strong>Skin-Tone &amp; Safety Coverage</strong>
-            <div style="font-size:0.86rem; color:var(--ink-muted); margin-top:2px;">Scores availability of Fitzpatrick I–VI safe options (e.g., 1064nm Nd:YAG, insulated RF tips, melanin-safe peels) and honest communication of contraindications.</div>
-          </div>
-          <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:30%;"></div></div>
+          <div class="rubric-label">Skin-Tone &amp; Safety Coverage</div>
+          <div class="rubric-bar-track" aria-hidden="true"><div class="rubric-bar-fill" style="width:30%;"></div></div>
           <div class="rubric-pct">10%</div>
         </div>
         <div class="rubric-row">
-          <div>
-            <strong>Price Transparency</strong>
-            <div style="font-size:0.86rem; color:var(--ink-muted); margin-top:2px;">Measures whether clear starting prices, package ranges, or consultation fee policies are published publicly before booking.</div>
-          </div>
-          <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:30%;"></div></div>
+          <div class="rubric-label">Price Transparency</div>
+          <div class="rubric-bar-track" aria-hidden="true"><div class="rubric-bar-fill" style="width:30%;"></div></div>
           <div class="rubric-pct">10%</div>
         </div>
         <div class="rubric-row">
-          <div>
-            <strong>Consultation &amp; Follow-Up</strong>
-            <div style="font-size:0.86rem; color:var(--ink-muted); margin-top:2px;">Evaluates pre-treatment assessment rigor, unpressured education, documented aftercare instructions, and accessible two-week or post-procedure follow-up.</div>
-          </div>
-          <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:30%;"></div></div>
+          <div class="rubric-label">Consultation &amp; Follow-Up</div>
+          <div class="rubric-bar-track" aria-hidden="true"><div class="rubric-bar-fill" style="width:30%;"></div></div>
           <div class="rubric-pct">10%</div>
+        </div></div>
+          <div class="expander-group" style="margin-top:8px;">
+            
+        <details class="expander">
+          <summary>
+            <span class="expander-title">Detailed dimension criteria</span>
+            <span class="expander-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="expander-body">
+            
+        <div class="criteria-full-item">
+          <div class="detail-sublabel">Device &amp; Generation (25%)</div>
+          <p>Evaluates whether the clinic deploys current, Health Canada–licensed medical-grade platforms with verifiable OEM consumables rather than outdated or ambiguous equipment.</p>
         </div>
+        <div class="criteria-full-item">
+          <div class="detail-sublabel">Provider Credentials (25%)</div>
+          <p>Reviews active licensing of the performing practitioner and medical director (CMQ / OIIQ in Québec), clinical oversight structure, and specialty training disclosures.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2>Core Editorial Safeguards</h2>
-        <div class="grid-2" style="margin-top:20px;">
-          <div class="card"><p style="color:var(--ink); font-weight:500;">No Pay-to-Rank: Commercial relationships never alter rubric weights or organic ordering.</p></div><div class="card"><p style="color:var(--ink); font-weight:500;">Evidence-Led Verification: Scores are only finalized once device models, licensing status, and published policies are verified directly.</p></div><div class="card"><p style="color:var(--ink); font-weight:500;">Transparent Uncertainty: Unverified or template entries are explicitly marked as Pending Verification rather than assigned fabricated ratings.</p></div><div class="card"><p style="color:var(--ink); font-weight:500;">Safety &amp; Skin-Tone Inclusion: Clinics are credited for clearly stating both what their technology treats well and which skin tones or conditions require referral elsewhere.</p></div>
+        <div class="criteria-full-item">
+          <div class="detail-sublabel">Technique &amp; Protocol Depth (20%)</div>
+          <p>Assesses documented protocols: parameter logging, zone-specific depth or wavelength customization, patch testing, informed consent, and emergency readiness.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="methodology-box">
-          <h3>Sponsored Placement Separation</h3>
-          <p style="margin:0; color:var(--ink-muted);">Optional Sponsored Spotlight cards are visibly separated from organic listings, carry a <code>Paid Placement</code> badge, use <code>rel="sponsored"</code> outbound links, and never contribute to organic rank order or weighted scores.</p>
+        <div class="criteria-full-item">
+          <div class="detail-sublabel">Skin-Tone &amp; Safety Coverage (10%)</div>
+          <p>Scores availability of Fitzpatrick I–VI safe options (e.g., 1064nm Nd:YAG, insulated RF tips, melanin-safe peels) and honest communication of contraindications.</p>
+        </div>
+        <div class="criteria-full-item">
+          <div class="detail-sublabel">Price Transparency (10%)</div>
+          <p>Measures whether clear starting prices, package ranges, or consultation fee policies are published publicly before booking.</p>
+        </div>
+        <div class="criteria-full-item">
+          <div class="detail-sublabel">Consultation &amp; Follow-Up (10%)</div>
+          <p>Evaluates pre-treatment assessment rigor, unpressured education, documented aftercare instructions, and accessible two-week or post-procedure follow-up.</p>
+        </div>
+          </div>
+        </details>
+            
+        <details class="expander">
+          <summary>
+            <span class="expander-title">Core editorial safeguards</span>
+            <span class="expander-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="expander-body">
+            <ul><li>No Pay-to-Rank: Commercial relationships never alter rubric weights or organic ordering.</li><li>Evidence-Led Verification: Scores are only finalized once device models, licensing status, and published policies are verified directly.</li><li>Transparent Uncertainty: Unverified or template entries are explicitly marked as Pending Verification rather than assigned fabricated ratings.</li><li>Safety &amp; Skin-Tone Inclusion: Clinics are credited for clearly stating both what their technology treats well and which skin tones or conditions require referral elsewhere.</li></ul>
+          </div>
+        </details>
+            
+        <details class="expander">
+          <summary>
+            <span class="expander-title">Sponsored placement separation</span>
+            <span class="expander-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="expander-body">
+            <p>Optional Sponsored Spotlight cards are visibly separated from organic listings, carry a <code>Paid Placement</code> badge, use <code>rel="sponsored"</code> outbound links, and never contribute to organic rank order or weighted scores.</p>
+          </div>
+        </details>
+          </div>
         </div>
       </div>
     </section>
@@ -158,26 +180,26 @@
       <div class="footer-grid">
         <div>
           <strong style="font-family: var(--serif); font-size: 1.1rem; color: var(--ink);">Clarté Index</strong>
-          <p style="margin-top: 8px;">Independent medical aesthetics directory framework launching in Montreal, QC. Organic rankings cannot be purchased.</p>
+          <p style="margin: 8px 0 0;">Independent medical aesthetics directory framework launching in Montreal, QC. Organic rankings cannot be purchased.</p>
         </div>
         <div>
           <div class="tech-item-label">Montreal Core Services</div>
-          <p style="display:flex; flex-direction:column; gap:4px; margin:6px 0 0;">
+          <div class="footer-links">
             <a href="/montreal/laser-hair-removal/">Laser Hair Removal</a>
             <a href="/montreal/rf-microneedling/">RF Microneedling</a>
             <a href="/montreal/injectables-neuromodulators/">Injectables &amp; Neuromodulators</a>
             <a href="/montreal/bbl-ipl-photofacial/">BBL / IPL Photofacial</a>
             <a href="/montreal/medical-facials-peels/">Medical Facials &amp; Peels</a>
-          </p>
+          </div>
         </div>
         <div>
           <div class="tech-item-label">Integrity &amp; Expansion</div>
-          <p style="display:flex; flex-direction:column; gap:4px; margin:6px 0 0;">
+          <div class="footer-links">
             <a href="/methodology/">Public Scoring Rubric</a>
             <span>Ottawa, ON (Coming Soon)</span>
             <span>Toronto, ON (Coming Soon)</span>
             <span>Vancouver, BC (Coming Soon)</span>
-          </p>
+          </div>
         </div>
       </div>
       <div class="footer-disclaimer">

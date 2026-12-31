@@ -46,6 +46,88 @@ def esc(text: Any) -> str:
     return html.escape(str(text), quote=True)
 
 
+def truncate_text(text: str, max_len: int = 110) -> str:
+    clean = " ".join(str(text).split())
+    if len(clean) <= max_len:
+        return clean
+    cut = clean[:max_len].rsplit(" ", 1)[0].rstrip(",;:-–— ")
+    return f"{cut}…"
+
+
+def render_expander(title: str, body_html: str, extra_class: str = "") -> str:
+    cls = f"expander {extra_class}".strip()
+    return f"""
+        <details class="{cls}">
+          <summary>
+            <span class="expander-title">{esc(title)}</span>
+            <span class="expander-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="expander-body">
+            {body_html}
+          </div>
+        </details>"""
+
+
+def render_score_badge(score: float | None) -> str:
+    if score is not None:
+        return f"""
+            <div class="score-box is-scored">
+              <div class="score-value">{score:.1f}<span class="score-denom">/100</span></div>
+              <div class="score-label">Overall Score</div>
+            </div>"""
+    return """
+            <div class="score-box is-pending">
+              <div class="score-status">Pending Verification</div>
+              <div class="score-label">Rubric Score</div>
+            </div>"""
+
+
+def render_dimension_rows(clinic: dict[str, Any], rubric: dict[str, Any], compact: bool = False) -> str:
+    rows = []
+    for dim in rubric["dimensions"]:
+        val = clinic["scores"].get(dim["key"])
+        pct_width = max(0, min(100, float(val))) if val is not None else 0
+        val_label = f"{val:g}/100" if val is not None else "Pending"
+        val_cls = "dim-val" if val is not None else "dim-val is-pending"
+        weight_html = f'<span class="dim-weight">{dim["weight_pct"]}%</span>'
+        rows.append(f"""
+          <div class="dim-row">
+            <div class="dim-meta">
+              <span class="dim-label">{esc(dim['label'])}</span>
+              {weight_html}
+            </div>
+            <div class="rubric-bar-track" aria-hidden="true">
+              <div class="rubric-bar-fill" style="width:{pct_width}%;"></div>
+            </div>
+            <div class="{val_cls}">{val_label}</div>
+          </div>""")
+    grid_cls = "scorecard-dims is-compact" if compact else "scorecard-dims"
+    return f'<div class="{grid_cls}">{"".join(rows)}</div>'
+
+
+def render_clinic_expanders(clinic: dict[str, Any]) -> str:
+    devices_li = "".join(f"<li>{esc(d)}</li>" for d in clinic["devices"])
+    proto_li = "".join(f"<li>{esc(p)}</li>" for p in clinic["consumables_protocols"])
+
+    protocol_body = f"""
+      <div class="detail-sublabel">Devices &amp; Platforms</div>
+      <ul>{devices_li}</ul>
+      <div class="detail-sublabel">Consumables &amp; Protocols</div>
+      <ul>{proto_li}</ul>
+      <div class="detail-sublabel">Credentials &amp; Oversight</div>
+      <p><strong>Medical Director:</strong> {esc(clinic['credentials']['medical_director'])}</p>
+      <p><strong>Operators:</strong> {esc(clinic['credentials']['operators'])}</p>
+      <p><strong>Oversight:</strong> {esc(clinic['credentials']['oversight_note'])}</p>"""
+
+    return f"""
+        <div class="expander-group">
+          {render_expander("Devices & protocol detail", protocol_body)}
+          {render_expander("Pricing notes", f"<p>{esc(clinic['pricing_notes'])}</p>")}
+          {render_expander("Skin-tone & safety notes", f"<p>{esc(clinic['skin_tone_notes'])}</p>")}
+          {render_expander("Consultation & follow-up", f"<p>{esc(clinic['consultation_notes'])}</p>")}
+        </div>"""
+
+
 def write_file(rel_path: str, content: str) -> None:
     out = DIST_DIR / rel_path.lstrip("/")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -53,7 +135,7 @@ def write_file(rel_path: str, content: str) -> None:
 
 
 def generate_styles() -> str:
-    return """/* Clarté Index — Clinical-Luxury Design System */
+    return """/* Clarté Index — Modern Minimal Evaluation Design System */
 :root {
   --bg: #FAF9F6;
   --surface: #FFFFFF;
@@ -67,10 +149,10 @@ def generate_styles() -> str:
   --brass-light: #F7F2E7;
   --border: #E3DFD8;
   --border-strong: #CEC8BE;
-  --radius: 10px;
-  --radius-sm: 6px;
-  --shadow: 0 2px 12px rgba(22, 27, 26, 0.04);
-  --shadow-hover: 0 8px 24px rgba(22, 27, 26, 0.07);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(22, 27, 26, 0.04);
+  --shadow-hover: 0 8px 24px rgba(22, 27, 26, 0.06);
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -78,7 +160,10 @@ def generate_styles() -> str:
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
 
 body {
   margin: 0;
@@ -87,14 +172,23 @@ body {
   color: var(--ink);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--surface-tint);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
 .container {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -113,12 +207,14 @@ a:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 68px;
+  min-height: 64px;
+  padding: 10px 0;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
   gap: 8px;
   font-family: var(--serif);
@@ -130,9 +226,10 @@ a:hover { text-decoration: underline; }
 }
 
 .brand:hover { text-decoration: none; }
+
 .brand-sub {
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -141,7 +238,7 @@ a:hover { text-decoration: underline; }
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
@@ -153,12 +250,13 @@ a:hover { text-decoration: underline; }
   transition: color 0.15s ease;
 }
 
-.site-nav a:hover, .site-nav a.active {
+.site-nav a:hover,
+.site-nav a.active {
   color: var(--accent);
 }
 
 .nav-pill {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-family: var(--mono);
   padding: 4px 10px;
   border-radius: 999px;
@@ -172,39 +270,15 @@ a:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--ink-soft);
-  padding: 20px 0 6px;
+  padding: 20px 0 4px;
   flex-wrap: wrap;
 }
 
 .breadcrumbs a { color: var(--ink-muted); }
 
-/* Hero */
-.hero {
-  padding: 64px 0 48px;
-  border-bottom: 1px solid var(--border);
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 18px;
-}
-
-.eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
+/* Typography */
 h1, h2, h3 {
   font-family: var(--serif);
   font-weight: 400;
@@ -213,15 +287,45 @@ h1, h2, h3 {
   margin: 0 0 12px;
 }
 
-h1 { font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.12; }
-h2 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); line-height: 1.2; }
-h3 { font-size: 1.25rem; line-height: 1.3; }
+h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.12; }
+h2 { font-size: clamp(1.45rem, 2.4vw, 1.95rem); line-height: 1.22; }
+h3 { font-size: 1.2rem; line-height: 1.3; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
 
 .lead {
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   color: var(--ink-muted);
-  max-width: 68ch;
+  max-width: 64ch;
   margin: 0 0 24px;
+}
+
+/* Hero */
+.hero {
+  padding: 56px 0 44px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-compact {
+  padding: 28px 0 36px;
 }
 
 .hero-actions {
@@ -231,25 +335,29 @@ h3 { font-size: 1.25rem; line-height: 1.3; }
   align-items: center;
 }
 
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 11px 20px;
+  padding: 10px 18px;
   border-radius: var(--radius-sm);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   text-decoration: none;
 }
 
 .btn:hover { text-decoration: none; }
+
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: #FFFFFF;
 }
+
 .btn-primary:hover { background: #163731; }
 
 .btn-secondary {
@@ -257,11 +365,20 @@ h3 { font-size: 1.25rem; line-height: 1.3; }
   color: var(--ink);
   border-color: var(--border-strong);
 }
-.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 0.82rem;
+}
 
 /* Notice Strip */
 .notice-strip {
-  margin: 24px 0 0;
+  margin-top: 24px;
   padding: 12px 16px;
   background: var(--surface-tint);
   border-left: 3px solid var(--accent);
@@ -272,7 +389,7 @@ h3 { font-size: 1.25rem; line-height: 1.3; }
 
 /* Sections */
 .section {
-  padding: 52px 0;
+  padding: 48px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -283,33 +400,40 @@ h3 { font-size: 1.25rem; line-height: 1.3; }
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   flex-wrap: wrap;
 }
 
 .section-desc {
   color: var(--ink-muted);
-  max-width: 64ch;
+  max-width: 66ch;
   margin: 0;
   font-size: 0.96rem;
 }
 
-/* Grids */
+.mission-copy {
+  max-width: 68ch;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Grids (mobile-safe, zero overflow at 390px) */
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 18px;
 }
 
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 18px;
 }
 
 .grid-4 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   gap: 16px;
 }
 
@@ -322,7 +446,8 @@ h3 { font-size: 1.25rem; line-height: 1.3; }
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  min-width: 0;
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -338,13 +463,26 @@ a.card:hover {
   justify-content: space-between;
   gap: 8px;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--ink-soft);
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  flex-wrap: wrap;
 }
 
-.card p { margin: 0; color: var(--ink-muted); font-size: 0.92rem; }
+.card p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.card-link {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--accent);
+}
 
 /* Badges */
 .badge {
@@ -353,7 +491,7 @@ a.card:hover {
   gap: 5px;
   padding: 3px 9px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 500;
   font-family: var(--mono);
   letter-spacing: 0.02em;
@@ -378,17 +516,147 @@ a.card:hover {
   border: 1px solid rgba(156, 122, 60, 0.3);
 }
 
+/* Native Expandable Sections (<details>/<summary>) */
+.expander-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+details.expander {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+details.expander:hover,
+details.expander[open] {
+  border-color: var(--border-strong);
+}
+
+details.expander.is-surface {
+  background: var(--surface);
+}
+
+details.expander > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  user-select: none;
+}
+
+details.expander > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.expander > summary:hover {
+  background: var(--surface-tint);
+}
+
+.expander-title {
+  min-width: 0;
+}
+
+.expander-icon {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.expander-icon::before,
+.expander-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.expander-icon::before {
+  width: 10px;
+  height: 1.5px;
+  transform: translate(-50%, -50%);
+}
+
+.expander-icon::after {
+  width: 1.5px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+}
+
+details.expander[open] > summary .expander-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
+.expander-body {
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  background: var(--surface);
+}
+
+.expander-body p {
+  margin: 0 0 10px;
+  color: var(--ink-muted);
+}
+
+.expander-body p:last-child {
+  margin-bottom: 0;
+}
+
+.expander-body ul {
+  margin: 4px 0 12px;
+  padding-left: 18px;
+}
+
+.expander-body ul:last-child {
+  margin-bottom: 0;
+}
+
+.expander-body li {
+  margin-bottom: 4px;
+}
+
+.detail-sublabel {
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin: 12px 0 4px;
+}
+
+.detail-sublabel:first-child {
+  margin-top: 0;
+}
+
 /* Filters bar */
 .filters-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
-  padding: 16px 20px;
+  padding: 14px 16px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .filter-group {
@@ -402,18 +670,19 @@ a.card:hover {
 .filter-group select {
   font-family: var(--sans);
   font-size: 0.84rem;
-  padding: 7px 12px;
+  padding: 7px 10px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--ink);
+  max-width: 100%;
 }
 
 .filter-toggle {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: var(--ink);
   cursor: pointer;
   padding: 6px 10px;
@@ -425,15 +694,95 @@ a.card:hover {
 .filter-count {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--ink-soft);
 }
 
-/* Clinic Listing Cards */
+/* RTINGS-style Treatment Evaluation Card */
+.eval-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.eval-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.eval-verdict {
+  margin: 14px 0 18px;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  max-width: 72ch;
+}
+
+.criteria-rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.criteria-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 220px) 1fr;
+  gap: 14px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.criteria-row-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.criteria-row-summary {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  min-width: 0;
+}
+
+.criteria-full-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.criteria-full-item:first-child { padding-top: 0; }
+.criteria-full-item:last-child { padding-bottom: 0; border-bottom: none; }
+
+.faq-entry {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-entry:first-child { padding-top: 0; }
+.faq-entry:last-child { padding-bottom: 0; border-bottom: none; }
+
+.faq-q {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+/* RTINGS-style Clinic Scorecard */
 .clinic-list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
 .clinic-card {
@@ -444,11 +793,6 @@ a.card:hover {
   box-shadow: var(--shadow);
 }
 
-.clinic-card.is-sponsored {
-  border-color: rgba(156, 122, 60, 0.45);
-  background: linear-gradient(180deg, #FDFBF7 0%, #FFFFFF 100%);
-}
-
 .clinic-top {
   display: flex;
   align-items: flex-start;
@@ -457,45 +801,153 @@ a.card:hover {
   flex-wrap: wrap;
 }
 
+.clinic-title-block {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
 .clinic-title-block h3 {
-  margin-bottom: 6px;
+  margin: 0 0 6px;
 }
 
 .clinic-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 10px;
 }
 
+.clinic-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
 .score-box {
-  min-width: 118px;
+  min-width: 148px;
   text-align: center;
-  padding: 12px 14px;
+  padding: 14px 16px;
   background: var(--surface-tint);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.score-box.is-scored {
+  background: var(--accent-light);
+  border-color: rgba(31, 74, 66, 0.25);
 }
 
 .score-value {
   font-family: var(--serif);
-  font-size: 1.55rem;
-  line-height: 1.1;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--accent);
+}
+
+.score-denom {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-left: 2px;
+}
+
+.score-status {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.25;
   color: var(--ink);
 }
 
 .score-label {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-soft);
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
-.tech-grid {
+/* Per-dimension score rows */
+.scorecard-block {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.scorecard-dims {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scorecard-dims.is-compact {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 10px 24px;
+}
+
+.dim-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px 62px;
+  gap: 10px;
+  align-items: center;
+}
+
+.dim-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.dim-label {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.dim-weight {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+}
+
+.dim-val {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: right;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.dim-val.is-pending {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.rubric-bar-track {
+  height: 8px;
+  background: var(--surface-tint);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.rubric-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+/* At-a-glance strip inside clinic card */
+.glance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 14px;
   margin-top: 16px;
   padding-top: 16px;
@@ -504,7 +956,7 @@ a.card:hover {
 
 .tech-item-label {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-soft);
@@ -516,43 +968,15 @@ a.card:hover {
   color: var(--ink);
 }
 
-/* Expandable Details */
-details.tech-drawer {
-  margin-top: 14px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
-}
-
-details.tech-drawer summary {
-  cursor: pointer;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--accent);
-  list-style: none;
-}
-
-details.tech-drawer summary::before {
-  content: "+ ";
-  font-family: var(--mono);
-}
-
-details.tech-drawer[open] summary::before {
-  content: "− ";
-}
-
-.drawer-body {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-  font-size: 0.88rem;
+.device-pills {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.84rem;
   color: var(--ink-muted);
 }
 
-.drawer-body ul {
-  margin: 6px 0 12px;
-  padding-left: 18px;
+.device-pills li {
+  margin-bottom: 3px;
 }
 
 .clinic-actions {
@@ -566,69 +990,34 @@ details.tech-drawer[open] summary::before {
   flex-wrap: wrap;
 }
 
-/* Rubric Bars */
+/* Rubric weight bars (Homepage & Methodology) */
 .rubric-row {
   display: grid;
-  grid-template-columns: 220px 1fr 70px;
+  grid-template-columns: minmax(170px, 240px) 1fr 56px;
   gap: 14px;
   align-items: center;
-  padding: 12px 0;
+  padding: 11px 0;
   border-bottom: 1px solid var(--border);
 }
 
 .rubric-row:last-child { border-bottom: none; }
 
-.rubric-bar-track {
-  height: 10px;
-  background: var(--surface-tint);
-  border-radius: 999px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.rubric-bar-fill {
-  height: 100%;
-  background: var(--accent);
-  border-radius: 999px;
+.rubric-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
 }
 
 .rubric-pct {
   font-family: var(--mono);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   text-align: right;
   color: var(--ink);
 }
 
-/* FAQ */
-.faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-details.faq-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 16px 20px;
-}
-
-details.faq-item summary {
-  cursor: pointer;
-  font-weight: 500;
-  color: var(--ink);
-  font-size: 0.96rem;
-}
-
-details.faq-item p {
-  margin: 10px 0 0;
-  color: var(--ink-muted);
-  font-size: 0.92rem;
-}
-
 /* Sponsored Slot Separation */
 .sponsored-section {
-  margin: 28px 0 12px;
+  margin: 24px 0 4px;
   padding: 18px 20px;
   background: var(--brass-light);
   border: 1px dashed rgba(156, 122, 60, 0.5);
@@ -639,49 +1028,69 @@ details.faq-item p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 10px;
   flex-wrap: wrap;
 }
 
-/* Methodology callout */
-.methodology-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 24px;
+/* Profile Hero Scorecard Layout */
+.profile-hero-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.profile-hero-main {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 /* Footer */
 .site-footer {
-  margin-top: 64px;
-  padding: 40px 0;
+  margin-top: 48px;
+  padding: 36px 0;
   background: var(--surface-tint);
   border-top: 1px solid var(--border);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--ink-muted);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 24px;
   margin-bottom: 24px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 6px 0 0;
 }
 
 .footer-disclaimer {
   padding-top: 20px;
   border-top: 1px solid var(--border-strong);
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   color: var(--ink-soft);
   max-width: 90ch;
 }
 
-@media (max-width: 720px) {
-  .rubric-row { grid-template-columns: 1fr; gap: 6px; }
-  .rubric-pct { text-align: left; }
-  .filter-count { margin-left: 0; }
+/* Mobile-first responsiveness (390px clean, zero overflow) */
+@media (max-width: 680px) {
+  .container { padding: 0 16px; }
+  .hero { padding: 36px 0 32px; }
+  .section { padding: 36px 0; }
+  .card, .clinic-card, .eval-card { padding: 18px; }
+  .rubric-row { grid-template-columns: 1fr 52px; gap: 6px 10px; }
+  .rubric-row .rubric-bar-track { grid-column: 1 / -1; order: 3; }
+  .criteria-row { grid-template-columns: 1fr; gap: 4px; }
+  .dim-row { grid-template-columns: minmax(0, 1fr) 64px 56px; gap: 8px; }
+  .filter-count { margin-left: 0; width: 100%; }
+  .score-box { width: 100%; }
 }
 """
 
@@ -810,26 +1219,26 @@ def render_layout(
       <div class="footer-grid">
         <div>
           <strong style="font-family: var(--serif); font-size: 1.1rem; color: var(--ink);">Clarté Index</strong>
-          <p style="margin-top: 8px;">Independent medical aesthetics directory framework launching in Montreal, QC. Organic rankings cannot be purchased.</p>
+          <p style="margin: 8px 0 0;">Independent medical aesthetics directory framework launching in Montreal, QC. Organic rankings cannot be purchased.</p>
         </div>
         <div>
           <div class="tech-item-label">Montreal Core Services</div>
-          <p style="display:flex; flex-direction:column; gap:4px; margin:6px 0 0;">
+          <div class="footer-links">
             <a href="/montreal/laser-hair-removal/">Laser Hair Removal</a>
             <a href="/montreal/rf-microneedling/">RF Microneedling</a>
             <a href="/montreal/injectables-neuromodulators/">Injectables &amp; Neuromodulators</a>
             <a href="/montreal/bbl-ipl-photofacial/">BBL / IPL Photofacial</a>
             <a href="/montreal/medical-facials-peels/">Medical Facials &amp; Peels</a>
-          </p>
+          </div>
         </div>
         <div>
           <div class="tech-item-label">Integrity &amp; Expansion</div>
-          <p style="display:flex; flex-direction:column; gap:4px; margin:6px 0 0;">
+          <div class="footer-links">
             <a href="/methodology/">Public Scoring Rubric</a>
             <span>Ottawa, ON (Coming Soon)</span>
             <span>Toronto, ON (Coming Soon)</span>
             <span>Vancouver, BC (Coming Soon)</span>
-          </p>
+          </div>
         </div>
       </div>
       <div class="footer-disclaimer">
@@ -855,22 +1264,28 @@ def build_home(cities, services, rubric, clinics):
         <a class="card" href="/montreal/{esc(svc['slug'])}/">
           <div class="card-meta">
             <span>{esc(svc['category'])}</span>
-            <span>{count} template entries</span>
+            <span>{count} templates</span>
           </div>
           <h3>{esc(svc['name'])}</h3>
-          <p>{esc(svc['summary'])}</p>
-          <div style="margin-top:auto; font-size:0.84rem; font-weight:500; color:var(--accent);">View Montreal benchmark →</div>
+          <p>{esc(truncate_text(svc['summary'], 125))}</p>
+          <div class="card-link">View benchmark →</div>
         </a>""")
 
     rubric_preview = "".join(
         f"""
         <div class="rubric-row">
-          <div>
-            <strong>{esc(d['label'])}</strong>
-            <div style="font-size:0.82rem; color:var(--ink-soft);">{esc(d['description'])}</div>
-          </div>
-          <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:{d['weight_pct']*3}%;"></div></div>
+          <div class="rubric-label">{esc(d['label'])}</div>
+          <div class="rubric-bar-track" aria-hidden="true"><div class="rubric-bar-fill" style="width:{d['weight_pct']*3}%;"></div></div>
           <div class="rubric-pct">{d['weight_pct']}%</div>
+        </div>"""
+        for d in rubric["dimensions"]
+    )
+
+    rubric_defs_html = "".join(
+        f"""
+        <div class="criteria-full-item">
+          <div class="detail-sublabel">{esc(d['label'])} ({d['weight_pct']}%)</div>
+          <p>{esc(d['description'])}</p>
         </div>"""
         for d in rubric["dimensions"]
     )
@@ -883,8 +1298,7 @@ def build_home(cities, services, rubric, clinics):
             <span class="badge {'badge-accent' if c['is_active'] else 'badge-sample'}">{'Active MVP' if c['is_active'] else 'Coming Soon'}</span>
           </div>
           <h3>{esc(c['name'])}</h3>
-          <p>{esc(c['hero_subtitle'])}</p>
-          {'<a href="/montreal/laser-hair-removal/" style="font-size:0.85rem; font-weight:500; margin-top:auto;">Explore Montreal →</a>' if c['is_active'] else f'<span style="font-size:0.8rem; color:var(--ink-soft); margin-top:auto;">Planned: {esc(c["launch_quarter"])}</span>'}
+          {'<a href="/montreal/laser-hair-removal/" class="card-link">Explore Montreal →</a>' if c['is_active'] else f'<span style="font-size:0.82rem; color:var(--ink-soft); margin-top:auto;">Planned: {esc(c["launch_quarter"])}</span>'}
         </div>"""
         for c in cities
     )
@@ -908,8 +1322,10 @@ def build_home(cities, services, rubric, clinics):
     <section class="section">
       <div class="container">
         <h2>Why Clarté Exists</h2>
-        <p class="section-desc">Medical aesthetics is a glamorous industry. But beneath the glamour, transparency matters more — because these treatments don't act on a surface, they act on something deeply personal and individual: your body.</p>
-        <p class="section-desc" style="margin-top: 12px;">Clarté Index puts every treatment under a microscope. We examine exactly what each clinic is offering — the device and its generation, the hands operating it, the protocol, the price — and what that treatment will actually do to the body, so anyone can decide with clarity before anyone touches their skin.</p>
+        <div class="mission-copy">
+          <p class="section-desc">Medical aesthetics is a glamorous industry. But beneath the glamour, transparency matters more — because these treatments don't act on a surface, they act on something deeply personal and individual: your body.</p>
+          <p class="section-desc">Clarté Index puts every treatment under a microscope. We examine exactly what each clinic is offering — the device and its generation, the hands operating it, the protocol, the price — and what that treatment will actually do to the body, so anyone can decide with clarity before anyone touches their skin.</p>
+        </div>
       </div>
     </section>
 
@@ -917,8 +1333,8 @@ def build_home(cities, services, rubric, clinics):
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>Featured Montreal Categories</h2>
-            <p class="section-desc">Structured evaluation benchmarks across the five core launch services, ready to scale cleanly to additional cities via JSON.</p>
+            <h2>Montreal Benchmarks</h2>
+            <p class="section-desc">Five launch categories evaluated on device generation, credentials, protocol depth, and skin-tone safety.</p>
           </div>
         </div>
         <div class="grid-3">
@@ -934,10 +1350,13 @@ def build_home(cities, services, rubric, clinics):
             <h2>How We Rank (No Pay-to-Play)</h2>
             <p class="section-desc">{esc(rubric['policy_statement'])}</p>
           </div>
-          <a href="/methodology/" class="btn btn-secondary">Full Methodology →</a>
+          <a href="/methodology/" class="btn btn-secondary btn-sm">Full Methodology →</a>
         </div>
-        <div class="card" style="padding: 20px 28px;">
-          {rubric_preview}
+        <div class="card">
+          <div>{rubric_preview}</div>
+          <div class="expander-group" style="margin-top:8px;">
+            {render_expander("Dimension definitions", rubric_defs_html)}
+          </div>
         </div>
       </div>
     </section>
@@ -947,7 +1366,6 @@ def build_home(cities, services, rubric, clinics):
         <div class="section-header">
           <div>
             <h2>Canadian Directory Roadmap</h2>
-            <p class="section-desc">Multi-city architecture configured via <code>data/cities.json</code>—adding Ottawa, Toronto, or Vancouver requires flipping a single flag and supplying verified clinic rows.</p>
           </div>
         </div>
         <div class="grid-4">
@@ -982,26 +1400,37 @@ def build_methodology(rubric):
     rows = "".join(
         f"""
         <div class="rubric-row">
-          <div>
-            <strong>{esc(d['label'])}</strong>
-            <div style="font-size:0.86rem; color:var(--ink-muted); margin-top:2px;">{esc(d['description'])}</div>
-          </div>
-          <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:{d['weight_pct']*3}%;"></div></div>
+          <div class="rubric-label">{esc(d['label'])}</div>
+          <div class="rubric-bar-track" aria-hidden="true"><div class="rubric-bar-fill" style="width:{d['weight_pct']*3}%;"></div></div>
           <div class="rubric-pct">{d['weight_pct']}%</div>
         </div>"""
         for d in rubric["dimensions"]
     )
 
-    principles = "".join(
-        f'<div class="card"><p style="color:var(--ink); font-weight:500;">{esc(p)}</p></div>'
-        for p in rubric["editorial_principles"]
+    dim_details_html = "".join(
+        f"""
+        <div class="criteria-full-item">
+          <div class="detail-sublabel">{esc(d['label'])} ({d['weight_pct']}%)</div>
+          <p>{esc(d['description'])}</p>
+        </div>"""
+        for d in rubric["dimensions"]
+    )
+
+    principles_html = "<ul>" + "".join(
+        f"<li>{esc(p)}</li>" for p in rubric["editorial_principles"]
+    ) + "</ul>"
+
+    sponsored_policy_html = (
+        '<p>Optional Sponsored Spotlight cards are visibly separated from organic listings, '
+        'carry a <code>Paid Placement</code> badge, use <code>rel="sponsored"</code> outbound links, '
+        'and never contribute to organic rank order or weighted scores.</p>'
     )
 
     body = f"""
     <div class="container">
       <div class="breadcrumbs"><a href="/">Home</a> <span>/</span> <span>Methodology</span></div>
     </div>
-    <section class="hero" style="padding-top: 28px;">
+    <section class="hero hero-compact">
       <div class="container">
         <div class="eyebrow"><span class="eyebrow-dot"></span> Public Rubric v{esc(rubric['version'])}</div>
         <h1>Methodology &amp; Editorial Integrity</h1>
@@ -1012,8 +1441,10 @@ def build_methodology(rubric):
     <section class="section">
       <div class="container">
         <h2>Our Mission</h2>
-        <p class="section-desc">Medical aesthetics is a glamorous industry. But beneath the glamour, transparency matters more — because these treatments don't act on a surface, they act on something deeply personal and individual: your body.</p>
-        <p class="section-desc" style="margin-top: 12px;">Clarté Index puts every treatment under a microscope. We examine exactly what each clinic is offering — the device and its generation, the hands operating it, the protocol, the price — and what that treatment will actually do to the body, so anyone can decide with clarity before anyone touches their skin.</p>
+        <div class="mission-copy">
+          <p class="section-desc">Medical aesthetics is a glamorous industry. But beneath the glamour, transparency matters more — because these treatments don't act on a surface, they act on something deeply personal and individual: your body.</p>
+          <p class="section-desc">Clarté Index puts every treatment under a microscope. We examine exactly what each clinic is offering — the device and its generation, the hands operating it, the protocol, the price — and what that treatment will actually do to the body, so anyone can decide with clarity before anyone touches their skin.</p>
+        </div>
       </div>
     </section>
 
@@ -1021,26 +1452,13 @@ def build_methodology(rubric):
       <div class="container">
         <h2>Weighted Technical Scoring Rubric (100 Points)</h2>
         <p class="section-desc" style="margin-bottom:20px;">Clinics are scored only once primary data (device models, public licensing, and published fee policies) is verified. Unverified template entries display <em>Pending Verification</em> instead of synthetic scores.</p>
-        <div class="card" style="padding: 20px 28px;">
-          {rows}
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2>Core Editorial Safeguards</h2>
-        <div class="grid-2" style="margin-top:20px;">
-          {principles}
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="methodology-box">
-          <h3>Sponsored Placement Separation</h3>
-          <p style="margin:0; color:var(--ink-muted);">Optional Sponsored Spotlight cards are visibly separated from organic listings, carry a <code>Paid Placement</code> badge, use <code>rel="sponsored"</code> outbound links, and never contribute to organic rank order or weighted scores.</p>
+        <div class="card">
+          <div>{rows}</div>
+          <div class="expander-group" style="margin-top:8px;">
+            {render_expander("Detailed dimension criteria", dim_details_html)}
+            {render_expander("Core editorial safeguards", principles_html)}
+            {render_expander("Sponsored placement separation", sponsored_policy_html)}
+          </div>
         </div>
       </div>
     </section>
@@ -1085,61 +1503,50 @@ def build_service_city_page(city, svc, clinics, rubric):
     cards_html = []
     for idx, c in enumerate(organic):
         score = compute_weighted_score(c, rubric)
-        score_disp = f"{score:.1f}" if score is not None else "Pending"
         score_num = score if score is not None else -1
         devices_li = "".join(f"<li>{esc(d)}</li>" for d in c["devices"])
-        proto_li = "".join(f"<li>{esc(p)}</li>" for p in c["consumables_protocols"])
 
         cards_html.append(f"""
         <article class="clinic-card" data-order="{idx}" data-name="{esc(c['name'])}" data-neighborhood="{esc(c['neighborhood'])}" data-bilingual="{'true' if c['bilingual'] else 'false'}" data-fitzpatrick="{'true' if c['fitzpatrick_iv_vi_ready'] else 'false'}" data-score="{score_num}">
           <div class="clinic-top">
-            <div class="clinic-title-block" style="flex:1; min-width:260px;">
+            <div class="clinic-title-block">
               <div class="clinic-tags">
                 <span class="badge badge-sample">{esc(c['verified_status'])}</span>
                 <span class="badge badge-accent">{'Bilingual EN / FR' if c['bilingual'] else ' / '.join(c['languages'])}</span>
                 <span class="badge badge-sample">{esc(c['neighborhood'])}</span>
               </div>
               <h3><a href="/clinics/{esc(c['slug'])}/">{esc(c['name'])}</a></h3>
-              <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">{esc(c['summary'])}</p>
+              <p class="clinic-summary">{esc(c['summary'])}</p>
             </div>
-            <div class="score-box">
-              <div class="score-value">{score_disp}</div>
-              <div class="score-label">Rubric Score</div>
+            {render_score_badge(score)}
+          </div>
+
+          <div class="scorecard-block">
+            <div class="tech-item-label" style="margin-bottom:10px;">Rubric Breakdown</div>
+            {render_dimension_rows(c, rubric, compact=True)}
+          </div>
+
+          <div class="glance-grid">
+            <div>
+              <div class="tech-item-label">Devices Listed</div>
+              <ul class="device-pills">{devices_li}</ul>
+            </div>
+            <div>
+              <div class="tech-item-label">At a Glance</div>
+              <div class="tech-item-val">
+                <strong>Fitzpatrick IV–VI:</strong> {'Flagged ready (verify)' if c['fitzpatrick_iv_vi_ready'] else 'Pending / verify alternative'}
+              </div>
+              <div class="tech-item-val" style="margin-top:4px;">
+                <strong>Oversight:</strong> {esc(c['credentials']['medical_director'])}
+              </div>
             </div>
           </div>
 
-          <div class="tech-grid">
-            <div>
-              <div class="tech-item-label">Provider Oversight</div>
-              <div class="tech-item-val">{esc(c['credentials']['medical_director'])}</div>
-            </div>
-            <div>
-              <div class="tech-item-label">Fitzpatrick IV–VI Note</div>
-              <div class="tech-item-val">{'Template flagged ready (verify)' if c['fitzpatrick_iv_vi_ready'] else 'Pending / verify alternative'}</div>
-            </div>
-            <div>
-              <div class="tech-item-label">Pricing Transparency</div>
-              <div class="tech-item-val">{esc(c['pricing_notes'][:88])}...</div>
-            </div>
-          </div>
-
-          <details class="tech-drawer">
-            <summary>Expand technical evaluation notes (device, protocol, credentials, safety)</summary>
-            <div class="drawer-body">
-              <strong>Devices &amp; Platforms:</strong>
-              <ul>{devices_li}</ul>
-              <strong>Consumables &amp; Protocols:</strong>
-              <ul>{proto_li}</ul>
-              <strong>Skin-Tone &amp; Safety Notes:</strong>
-              <p style="margin:4px 0 8px;">{esc(c['skin_tone_notes'])}</p>
-              <strong>Practitioner Notes:</strong>
-              <p style="margin:4px 0 0;">{esc(c['credentials']['operators'])} — {esc(c['credentials']['oversight_note'])}</p>
-            </div>
-          </details>
+          {render_clinic_expanders(c)}
 
           <div class="clinic-actions">
-            <span style="font-size:0.78rem; font-family:var(--mono); color:var(--ink-soft);">Status: {esc(c['last_reviewed'])}</span>
-            <a href="/clinics/{esc(c['slug'])}/" class="btn btn-secondary" style="padding:7px 14px; font-size:0.84rem;">Open Clinic Profile →</a>
+            <span style="font-size:0.76rem; font-family:var(--mono); color:var(--ink-soft);">Status: {esc(c['last_reviewed'])}</span>
+            <a href="/clinics/{esc(c['slug'])}/" class="btn btn-secondary btn-sm">Open Clinic Profile →</a>
           </div>
         </article>""")
 
@@ -1153,20 +1560,45 @@ def build_service_city_page(city, svc, clinics, rubric):
             <span style="font-size:0.78rem; color:var(--ink-soft);">Separated from organic rankings — does not affect rubric scores</span>
           </div>
           <h3 style="margin-bottom:6px;">{esc(sp['name'])}</h3>
-          <p style="margin:0 0 12px; font-size:0.9rem; color:var(--ink-muted);">{esc(sp['summary'])}</p>
-          <a href="/clinics/{esc(sp['slug'])}/" rel="sponsored" class="btn btn-secondary" style="padding:7px 14px; font-size:0.82rem;">View Slot Disclosure →</a>
+          <p style="margin:0 0 12px; font-size:0.88rem; color:var(--ink-muted);">{esc(sp['summary'])}</p>
+          <a href="/clinics/{esc(sp['slug'])}/" rel="sponsored" class="btn btn-secondary btn-sm">View Slot Disclosure →</a>
         </div>"""
 
-    faqs_html = "".join(
+    crit = svc["evaluation_criteria"]
+    criteria_spec = [
+        ("Device & Generation", crit["device_generation"]),
+        ("Fitzpatrick Coverage", crit["fitzpatrick_coverage"]),
+        ("Credential Expectations", crit["credential_expectations"]),
+        ("Protocol Indicators", crit["protocol_indicators"]),
+    ]
+
+    criteria_rows_html = "".join(
         f"""
-        <details class="faq-item">
-          <summary>{esc(f['q'])}</summary>
+        <div class="criteria-row">
+          <div class="criteria-row-label">{esc(label)}</div>
+          <div class="criteria-row-summary">{esc(truncate_text(text, 105))}</div>
+        </div>"""
+        for label, text in criteria_spec
+    )
+
+    criteria_full_html = "".join(
+        f"""
+        <div class="criteria-full-item">
+          <div class="detail-sublabel">{esc(label)}</div>
+          <p>{esc(text)}</p>
+        </div>"""
+        for label, text in criteria_spec
+    )
+
+    faqs_body_html = "".join(
+        f"""
+        <div class="faq-entry">
+          <div class="faq-q">{esc(f['q'])}</div>
           <p>{esc(f['a'])}</p>
-        </details>"""
+        </div>"""
         for f in svc["faqs"]
     )
 
-    crit = svc["evaluation_criteria"]
     canonical_path = f"/{city['slug']}/{svc['slug']}/"
 
     body = f"""
@@ -1178,7 +1610,7 @@ def build_service_city_page(city, svc, clinics, rubric):
       </div>
     </div>
 
-    <section class="hero" style="padding-top: 28px;">
+    <section class="hero hero-compact">
       <div class="container">
         <div class="eyebrow"><span class="eyebrow-dot"></span> {esc(city['name'])}, {esc(city['province'])} · {esc(svc['name_fr'])}</div>
         <h1>{esc(svc['name'])} in {esc(city['name'])}</h1>
@@ -1191,6 +1623,36 @@ def build_service_city_page(city, svc, clinics, rubric):
 
     <section class="section">
       <div class="container">
+        <div class="eval-card">
+          <div class="eval-header">
+            <div>
+              <div class="card-meta" style="margin-bottom:6px;">
+                <span>Treatment Evaluation · {esc(svc['category'])}</span>
+              </div>
+              <h2 style="margin:0;">{esc(svc['short_label'])} Evaluation Criteria</h2>
+            </div>
+            <a href="/methodology/" class="btn btn-secondary btn-sm">Full Rubric →</a>
+          </div>
+          <p class="eval-verdict">{esc(svc['summary'])}</p>
+          <div class="criteria-rows">
+            {criteria_rows_html}
+          </div>
+          <div class="expander-group">
+            {render_expander("Full evaluation criteria", criteria_full_html)}
+            {render_expander(f"Common questions ({len(svc['faqs'])})", faqs_body_html)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>{esc(city['name'])} Clinic Scorecards</h2>
+          </div>
+        </div>
+
         <div class="filters-bar" role="region" aria-label="Filter and sort clinics">
           <div class="filter-group">
             <label for="sort-clinics">Sort:</label>
@@ -1220,44 +1682,6 @@ def build_service_city_page(city, svc, clinics, rubric):
         </div>
 
         {sponsored_html}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="methodology-box">
-          <div class="card-meta" style="margin-bottom:8px;">
-            <span>How We Evaluate {esc(svc['short_label'])}</span>
-            <a href="/methodology/">Full Rubric →</a>
-          </div>
-          <div class="grid-2" style="margin-top:14px;">
-            <div>
-              <div class="tech-item-label">Device &amp; Generation (25%)</div>
-              <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">{esc(crit['device_generation'])}</p>
-            </div>
-            <div>
-              <div class="tech-item-label">Provider Credentials (25%)</div>
-              <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">{esc(crit['credential_expectations'])}</p>
-            </div>
-            <div>
-              <div class="tech-item-label">Technique &amp; Protocol (20%)</div>
-              <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">{esc(crit['protocol_indicators'])}</p>
-            </div>
-            <div>
-              <div class="tech-item-label">Skin-Tone &amp; Safety (10%)</div>
-              <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">{esc(crit['fitzpatrick_coverage'])}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2>Frequently Asked Questions</h2>
-        <div class="faq-list" style="margin-top:20px;">
-          {faqs_html}
-        </div>
       </div>
     </section>
     """
@@ -1313,22 +1737,6 @@ def build_service_city_page(city, svc, clinics, rubric):
 def build_clinic_profile(clinic, cities_map, services_map, rubric):
     city = cities_map[clinic["city"]]
     score = compute_weighted_score(clinic, rubric)
-    score_disp = f"{score:.1f} / 100" if score is not None else "Pending Verification"
-
-    rubric_bars = []
-    for dim in rubric["dimensions"]:
-        val = clinic["scores"].get(dim["key"])
-        pct_width = val if val is not None else 0
-        val_label = f"{val}/100" if val is not None else "Pending"
-        rubric_bars.append(f"""
-        <div class="rubric-row">
-          <div>
-            <strong>{esc(dim['label'])}</strong>
-            <div style="font-size:0.78rem; color:var(--ink-soft);">Weight: {dim['weight_pct']}%</div>
-          </div>
-          <div class="rubric-bar-track"><div class="rubric-bar-fill" style="width:{pct_width}%;"></div></div>
-          <div class="rubric-pct">{val_label}</div>
-        </div>""")
 
     svc_links = "".join(
         f'<a class="badge badge-accent" href="/{esc(clinic["city"])}/{esc(s)}/">{esc(services_map[s]["name"])}</a>'
@@ -1336,9 +1744,7 @@ def build_clinic_profile(clinic, cities_map, services_map, rubric):
     )
 
     devices_li = "".join(f"<li>{esc(d)}</li>" for d in clinic["devices"])
-    proto_li = "".join(f"<li>{esc(p)}</li>" for p in clinic["consumables_protocols"])
     canonical_path = f"/clinics/{clinic['slug']}/"
-
     rel_attr = 'rel="sponsored noopener noreferrer"' if clinic["is_sponsored"] else 'rel="noopener noreferrer"'
 
     body = f"""
@@ -1350,55 +1756,50 @@ def build_clinic_profile(clinic, cities_map, services_map, rubric):
       </div>
     </div>
 
-    <section class="hero" style="padding-top: 28px;">
+    <section class="hero hero-compact">
       <div class="container">
-        <div class="clinic-tags">
-          <span class="badge {'badge-sponsored' if clinic['is_sponsored'] else 'badge-sample'}">{'Paid Placement · Sponsored' if clinic['is_sponsored'] else esc(clinic['verified_status'])}</span>
-          <span class="badge badge-accent">Languages: {' / '.join(clinic['languages'])}</span>
-          <span class="badge badge-sample">{esc(clinic['neighborhood'])}, {esc(city['name'])}</span>
-        </div>
-        <h1>{esc(clinic['name'])}</h1>
-        <p class="lead">{esc(clinic['summary'])}</p>
-        <div class="hero-actions">
-          <a href="{esc(clinic['website'])}" target="_blank" {rel_attr} class="btn btn-primary">Visit Official Website ↗</a>
-          <span class="badge badge-sample" style="padding:10px 14px;">Overall Score: {score_disp}</span>
+        <div class="profile-hero-grid">
+          <div class="profile-hero-main">
+            <div class="clinic-tags">
+              <span class="badge {'badge-sponsored' if clinic['is_sponsored'] else 'badge-sample'}">{'Paid Placement · Sponsored' if clinic['is_sponsored'] else esc(clinic['verified_status'])}</span>
+              <span class="badge badge-accent">Languages: {' / '.join(clinic['languages'])}</span>
+              <span class="badge badge-sample">{esc(clinic['neighborhood'])}, {esc(city['name'])}</span>
+            </div>
+            <h1>{esc(clinic['name'])}</h1>
+            <p class="lead">{esc(clinic['summary'])}</p>
+            <div class="hero-actions">
+              <a href="{esc(clinic['website'])}" target="_blank" {rel_attr} class="btn btn-primary">Visit Official Website ↗</a>
+              <span style="font-size:0.78rem; font-family:var(--mono); color:var(--ink-soft);">Status: {esc(clinic['last_reviewed'])}</span>
+            </div>
+          </div>
+          {render_score_badge(score)}
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <h2>Technical Rubric Breakdown</h2>
-        <p class="section-desc" style="margin-bottom:18px;">Individual dimension scores remain blank (Pending) until verified directly from primary clinical documentation.</p>
-        <div class="card" style="padding:20px 28px;">
-          {''.join(rubric_bars)}
-        </div>
-      </div>
-    </section>
+        <div class="card">
+          <div class="card-meta">
+            <span>Technical Scorecard</span>
+            <a href="/methodology/">Rubric v{esc(rubric['version'])} →</a>
+          </div>
+          <h2 style="margin-bottom:4px;">Dimension Breakdown</h2>
+          <p class="section-desc" style="margin-bottom:14px;">Dimension scores remain <em>Pending</em> until verified directly from primary clinical documentation.</p>
+          {render_dimension_rows(clinic, rubric, compact=False)}
 
-    <section class="section">
-      <div class="container">
-        <div class="grid-2">
-          <div class="card">
-            <h3>Device &amp; Protocol Stack</h3>
-            <div class="tech-item-label">Devices</div>
-            <ul style="margin:4px 0 12px; padding-left:18px; color:var(--ink-muted); font-size:0.9rem;">{devices_li}</ul>
-            <div class="tech-item-label">Consumables &amp; Safety Protocols</div>
-            <ul style="margin:4px 0 0; padding-left:18px; color:var(--ink-muted); font-size:0.9rem;">{proto_li}</ul>
+          <div class="glance-grid">
+            <div>
+              <div class="tech-item-label">Devices Listed</div>
+              <ul class="device-pills">{devices_li}</ul>
+            </div>
+            <div>
+              <div class="tech-item-label">Services Listed</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">{svc_links}</div>
+            </div>
           </div>
-          <div class="card">
-            <h3>Credentials &amp; Patient Notes</h3>
-            <div class="tech-item-label">Medical Director</div>
-            <p>{esc(clinic['credentials']['medical_director'])}</p>
-            <div class="tech-item-label">Operators / Injectors</div>
-            <p>{esc(clinic['credentials']['operators'])}</p>
-            <div class="tech-item-label">Skin-Tone / Fitzpatrick Notes</div>
-            <p>{esc(clinic['skin_tone_notes'])}</p>
-            <div class="tech-item-label">Pricing &amp; Consultation Notes</div>
-            <p>{esc(clinic['pricing_notes'])}</p>
-            <div class="tech-item-label">Services Listed</div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">{svc_links}</div>
-          </div>
+
+          {render_clinic_expanders(clinic)}
         </div>
       </div>
     </section>
