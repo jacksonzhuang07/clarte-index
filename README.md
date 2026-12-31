@@ -2,6 +2,12 @@
 
 A zero-dependency static site generator (`build.py`) for an honest, clinical-luxury medical aesthetics directory launching in **Montreal, QC**. Adding Ottawa, Toronto, or Vancouver later requires editing JSON files and rebuilding.
 
+## Mission
+
+Medical aesthetics is a glamorous industry. But beneath the glamour, transparency matters more — because these treatments don't act on a surface, they act on something deeply personal and individual: your body.
+
+Clarté Index puts every treatment under a microscope. We examine exactly what each clinic is offering — the device and its generation, the hands operating it, the protocol, the price — and what that treatment will actually do to the body, so anyone can decide with clarity before anyone touches their skin.
+
 ## Project Structure
 
 ```text

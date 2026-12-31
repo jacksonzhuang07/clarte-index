@@ -907,6 +907,14 @@ def build_home(cities, services, rubric, clinics):
 
     <section class="section">
       <div class="container">
+        <h2>Why Clarté Exists</h2>
+        <p class="section-desc">Medical aesthetics is a glamorous industry. But beneath the glamour, transparency matters more — because these treatments don't act on a surface, they act on something deeply personal and individual: your body.</p>
+        <p class="section-desc" style="margin-top: 12px;">Clarté Index puts every treatment under a microscope. We examine exactly what each clinic is offering — the device and its generation, the hands operating it, the protocol, the price — and what that treatment will actually do to the body, so anyone can decide with clarity before anyone touches their skin.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
         <div class="section-header">
           <div>
             <h2>Featured Montreal Categories</h2>
@@ -998,6 +1006,14 @@ def build_methodology(rubric):
         <div class="eyebrow"><span class="eyebrow-dot"></span> Public Rubric v{esc(rubric['version'])}</div>
         <h1>Methodology &amp; Editorial Integrity</h1>
         <p class="lead">{esc(rubric['policy_statement'])}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Our Mission</h2>
+        <p class="section-desc">Medical aesthetics is a glamorous industry. But beneath the glamour, transparency matters more — because these treatments don't act on a surface, they act on something deeply personal and individual: your body.</p>
+        <p class="section-desc" style="margin-top: 12px;">Clarté Index puts every treatment under a microscope. We examine exactly what each clinic is offering — the device and its generation, the hands operating it, the protocol, the price — and what that treatment will actually do to the body, so anyone can decide with clarity before anyone touches their skin.</p>
       </div>
     </section>
 
