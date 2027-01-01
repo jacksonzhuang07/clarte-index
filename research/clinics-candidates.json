@@ -1,0 +1,719 @@
+[
+  {
+    "slug": "peau-esthetique-medicale",
+    "name": "PEAU Esthétique Médicale",
+    "city": "montreal",
+    "neighborhood": "Shaughnessy Village / Côte-des-Neiges",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://www.peaumontreal.com/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "rf-microneedling",
+      "injectables-neuromodulators",
+      "bbl-ipl-photofacial",
+      "medical-facials-peels"
+    ],
+    "summary": "Dermatologist-founded medical aesthetics and laser clinic at 3550 Côte-des-Neiges Rd, Suite 540, Montreal, QC H3H 1V4 (plus a Pointe-Claire branch), led by Dr. Manish Khanna, MD, FRCPC (https://www.peaumontreal.com/contact/, https://www.peaumontreal.com/dr-khanna/, accessed 2026-12-31).",
+    "devices": [
+      "Sciton BroadBand Light (BBL®) HERO™ with IN-MOTION technique and upgraded cooling (https://www.peaumontreal.com/photorejuvenation-bbl-hero/, accessed 2026-12-31)",
+      "INTRAcel™ fractional RF microneedling (needle insulation type not specified; https://www.peaumontreal.com/intracel-skin/, accessed 2026-12-31)",
+      "Fraxel re:store™ and Fraxel re:pair (https://www.peaumontreal.com/, accessed 2026-12-31)",
+      "Pending verification — exact laser hair removal device platform and wavelengths not named on https://www.peaumontreal.com/laser-hair-removal/ (accessed 2026-12-31)",
+      "Pending verification — specific neuromodulator/HA filler brands and chemical peel acid formulations not itemized on https://www.peaumontreal.com/neuromodulator/, /dermal-fillers/, /chemical-peels/ (accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "BBL HERO™ page notes 2x stronger cooling and no downtime; chemical peels page notes same-day pairing with BroadBand Light™ or Laser Genesis (https://www.peaumontreal.com/photorejuvenation-bbl-hero/, https://www.peaumontreal.com/chemical-peels/, accessed 2026-12-31)",
+      "Pending verification — LHR patch testing, OEM single-use RF tip verification, injectable hyaluronidase kit, and lot-number charting policies not published on clinic website as of 2026-12-31"
+    ],
+    "credentials": {
+      "medical_director": "Dr. Manish Khanna, MD, FRCPC — Founder & Medical Director; site states dermatologist, Director of Dermatology-Oncology & Dermatologic Surgery at McGill University / MUHC (https://www.peaumontreal.com/dr-khanna/, accessed 2026-12-31). CMQ licence status unverified (CMQ Bottin CAPTCHA-gated as of 2026-12-31).",
+      "operators": "Dermal fillers page emphasizes dermatologist anatomical expertise; LHR page refers to 'Your laser hair removal specialist at PEAU' without naming laser/RF/peel operators or their licences (https://www.peaumontreal.com/laser-hair-removal/, https://www.peaumontreal.com/dermal-fillers/, accessed 2026-12-31). OIIQ/operator credentials unverified.",
+      "oversight_note": "Dermatologist-led clinic founded and directed by Dr. Manish Khanna; exact delegation and on-site supervision protocols for device operators are pending verification (https://www.peaumontreal.com/dr-khanna/, accessed 2026-12-31)."
+    },
+    "pricing_notes": "Published starting CAD prices across 4 of 5 services (accessed 2026-12-31): Laser hair removal starts at $50 with free consultation (https://www.peaumontreal.com/laser-hair-removal/); Neuromodulator starts at $300 (https://www.peaumontreal.com/neuromodulator/); BBL HERO starts at $400 (https://www.peaumontreal.com/photorejuvenation-bbl-hero/); Dermal fillers start at $700 (https://www.peaumontreal.com/dermal-fillers/); INTRAcel™ starts at $750 (https://www.peaumontreal.com/intracel-skin/). Chemical peels: No published pricing found on clinic website as of 2026-12-31 (https://www.peaumontreal.com/chemical-peels/). Per-unit injectable rates, per-area LHR menus, and non-LHR consultation fees are not published.",
+    "skin_tone_notes": "Pending verification — LHR page refers generally to choosing 'the laser system that is best suited to your skin tone' (https://www.peaumontreal.com/laser-hair-removal/, accessed 2026-12-31), but no explicit 1064nm Nd:YAG offering, Fitzpatrick I–VI mapping, insulated-tip RF detail, or BBL melasma/darker-skin contraindications are published on the website as of 2026-12-31.",
+    "fitzpatrick_iv_vi_ready": false,
+    "scores": {
+      "device_generation": null,
+      "provider_credentials": null,
+      "technique_protocol": null,
+      "skin_tone_safety": null,
+      "price_transparency": 55,
+      "consultation_followup": 50
+    },
+    "consultation_notes": "Free, no-obligation laser hair removal consultation advertised by phone (514-989-7328; https://www.peaumontreal.com/laser-hair-removal/, accessed 2026-12-31). Dr. Khanna's cosmetic consultations are described as unhurried and comprehensive with realistic expectation setting (https://www.peaumontreal.com/dr-khanna/, accessed 2026-12-31). Pending verification — non-LHR consultation fees, written aftercare, and post-treatment follow-up windows are not published."
+  },
+  {
+    "slug": "clinique-face-md",
+    "name": "Clinique Face MD",
+    "city": "montreal",
+    "neighborhood": "Saint-Henri",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://cliniquefacemd.com/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "rf-microneedling",
+      "injectables-neuromodulators",
+      "bbl-ipl-photofacial",
+      "medical-facials-peels"
+    ],
+    "summary": "Physician-led facial plastic surgery and facial medical aesthetics clinic at 3451 Saint-Jacques Street, Montréal, QC H4C 1H2 offering all 5 launch services with published CAD price tables and detailed clinical protocols (https://cliniquefacemd.com/, https://cliniquefacemd.com/hours-directions/, accessed 2026-12-31).",
+    "devices": [
+      "Diode laser with built-in cooling for laser hair removal (manufacturer/model unnamed; https://cliniquefacemd.com/laser-hair-removal-montreal/, accessed 2026-12-31)",
+      "Morpheus8 (by InMode) fractional RF microneedling (https://cliniquefacemd.com/morpheus8-radiofrequency-microneedling-montreal/, accessed 2026-12-31)",
+      "Sciton BBL (BroadBand Light) with multi-filter pigment/vascular targeting (https://cliniquefacemd.com/broadband-light-montreal/, accessed 2026-12-31)",
+      "HydraFacial (4-step protocol + booster, LED luminotherapy, lymphatic drainage; https://cliniquefacemd.com/hydrafacial-montreal/, accessed 2026-12-31)",
+      "Medical-grade chemical peels: glycolic acid, salicylic acid, TCA, and fruit acids (https://cliniquefacemd.com/facial-peeling/, accessed 2026-12-31)",
+      "Ultrasound-guided injections, Hyaluronidase, VECTRA 3D skin analysis, Vbeam, CoolPeel CO₂ (https://cliniquefacemd.com/, accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "LHR starts with assessment and mandatory patch test, per-session parameter adjustment, and explicit paradoxical hypertrichosis counseling (https://cliniquefacemd.com/laser-hair-removal-montreal/, accessed 2026-12-31)",
+      "Morpheus8 includes topical anesthetic, 6-month Accutane and metal/implant screening, physician cold-sore prophylaxis, and physician-prescribed post-healing bleaching regimen for Asian and Fitzpatrick IV–V skin (https://cliniquefacemd.com/morpheus8-radiofrequency-microneedling-montreal/, accessed 2026-12-31)",
+      "Injectables include on-site Hyaluronidase reversibility and Ultrasound-guided injections; chemical peels document timed acid contact, neutralization, cold-sore screening, and detailed aftercare (https://cliniquefacemd.com/, https://cliniquefacemd.com/dermal-fillers-montreal/, https://cliniquefacemd.com/facial-peeling/, accessed 2026-12-31)"
+    ],
+    "credentials": {
+      "medical_director": "Medical supervision by Dr. Sami Moubayed, Dr. Emily Deane, Dr. Frédérick Laliberté (Royal College–certified otolaryngologists–head & neck / facial plastic surgeons) and Dr. Marie-Laure Desroches, Dr. Elisabeth Guay, Dr. Nagi El Sabbagh (GPs in aesthetic medicine); site states physicians are CMQ members (https://cliniquefacemd.com/, https://cliniquefacemd.com/fr/prices/, accessed 2026-12-31). CMQ active licence status unverified (CMQ Bottin CAPTCHA-gated as of 2026-12-31).",
+      "operators": "Physicians and nurse injectors perform injectables (tiered pricing); Dr. Desroches and Dr. Guay named for chemical peels; trained technicians perform LHR, Morpheus8, and BBL under physician supervision (https://cliniquefacemd.com/dermal-fillers-montreal/, /facial-peeling/, /laser-hair-removal-montreal/, accessed 2026-12-31). Nurse injector names and OIIQ licences unverified.",
+      "oversight_note": "Site states every treatment is performed or supervised by Clinique Face MD physicians (https://cliniquefacemd.com/laser-hair-removal-montreal/, accessed 2026-12-31)."
+    },
+    "pricing_notes": "Detailed CAD pricing published (taxes extra, written quote confirmed after consultation; accessed 2026-12-31): LHR from $50/session (https://cliniquefacemd.com/laser-hair-removal-montreal/); Morpheus8 $975 (1 zone: face or neck), $1,175 (face and neck), $500 lips/eyes, $400 PRP add-on (https://cliniquefacemd.com/morpheus8-radiofrequency-microneedling-montreal/); Neuromodulators $12.50/unit (nurse) or $15/unit (physician); HA dermal fillers $700/syringe (nurse) or $750/syringe (physician), liquid facelift 5 syringes from $2,975 (https://cliniquefacemd.com/injectable-prices-montreal/, /dermal-fillers-montreal/); BBL cheeks $288, cheeks & nose $318, full face $465, chest $528, face & neck $650, face/neck/chest $835; Chemical peel from $175; HydraFacial $350 (+$100 neck/chest, +$65 lip) (https://cliniquefacemd.com/laser-skin-care-prices-montreal/). Consultations: 30-min discovery call free; technician/nurse $75; surgeons $195.",
+    "skin_tone_notes": "Diode laser stated for Fitzpatrick I–VI (including African, South Asian, Middle Eastern, Mediterranean skin) with conservative settings, cooling, and patch test (https://cliniquefacemd.com/laser-hair-removal-montreal/). Morpheus8 publishes a physician-prescribed post-healing bleaching protocol for Asian and Fitzpatrick IV–V patients to minimize PIH (https://cliniquefacemd.com/morpheus8-radiofrequency-microneedling-montreal/). BBL explicitly excludes melasma ('not appropriate for melasma') and warns very dark skin tones are not ideal candidates (https://cliniquefacemd.com/broadband-light-montreal/). Medium-depth TCA peels note higher pigment risk on darker skin and require medical evaluation/conservative settings (https://cliniquefacemd.com/facial-peeling/, all accessed 2026-12-31).",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 80,
+      "provider_credentials": null,
+      "technique_protocol": 88,
+      "skin_tone_safety": 85,
+      "price_transparency": 92,
+      "consultation_followup": 85
+    },
+    "consultation_notes": "Free 30-minute discovery call; in-clinic consultations ($75 technician/nurse, $195 surgeon; Morpheus8 page also notes complimentary initial consult) produce a written quote specifying inclusions/exclusions; neuromodulator page recommends booking 2–4 weeks prior to events for a 2-week adjustment follow-up; peel cadence adjusted at follow-up (https://cliniquefacemd.com/, /injectable-prices-montreal/, /neuromodulator-montreal/, /facial-peeling/, accessed 2026-12-31)."
+  },
+  {
+    "slug": "victoria-park-medispa-montreal",
+    "name": "Victoria Park Medispa — Montreal",
+    "city": "montreal",
+    "neighborhood": "Westmount / Downtown / Old Montreal",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://vicpark.com/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "rf-microneedling",
+      "injectables-neuromodulators",
+      "bbl-ipl-photofacial",
+      "medical-facials-peels"
+    ],
+    "summary": "Established multidisciplinary medical aesthetics and private dermatology network with Island of Montreal clinics in Westmount (376 Victoria Ave #400), Downtown Montreal (2105 rue de la Montagne), Old Montreal (781 rue William #500), Montreal East, Mount Royal, and Pointe-Claire (https://vicpark.com/clinics/, https://vicpark.com/montreal/private-dermatology/, accessed 2026-12-31).",
+    "devices": [
+      "Laser hair removal (varies by clinic): Candela GentleMax Pro & ELOS, Alma Soprano, Cynosure Elite/Icon/Vectus/Apogee, InMode Triton, Sciton Bare HR, Lumenis LightSheer (https://vicpark.com/treatment/body-treatments/laser-hair-removal/, accessed 2026-12-31)",
+      "RF microneedling (select clinics): Morpheus8, Sylfirm X™ (0.3mm eyelid depth), Potenza™, Infini™ (49 insulated microneedles) (https://vicpark.com/treatment/skin-treatments/rf-microneedling/, accessed 2026-12-31)",
+      "Sciton BBL HERO®, Forever Young BBL™, Forever Clear BBL™ (https://vicpark.com/treatment/body-treatments/photorejuvenation-bbl-hero/, /lasers/skin-rejuvenation-forever-young-bbl/, accessed 2026-12-31)",
+      "Neuromodulators (standard + BOEY botulinum toxin type E), Juvéderm, Restylane, CaHA, PLLA-SCA, HArmonyCa (https://vicpark.com/treatment/cosmetic-injections/, /boey-neurotoxin/, /dermal-fillers/, /customer-service/faq/, accessed 2026-12-31)",
+      "HydraFacial, Bela MD, JetPeel, Chemical Peels (Mandelic, TCA), and pH-balanced MD Formula Peels (https://vicpark.com/treatment/skin-treatments/chemical-peels/, /md-formula-peels/, /hydrafacial/, /jetpeel-treatment/, accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "Mandatory consultation prior to laser/injectable care; first LHR session requests leaving a $2-coin unshaved area to evaluate hair density/pigment and customize settings; integrated cooling on LHR devices (https://vicpark.com/treatment/body-treatments/laser-hair-removal/, /customer-service/faq/, accessed 2026-12-31)",
+      "RF microneedling documents topical numbing cream and screens for pacemakers/defibrillators, metal implants, keloids, bleeding disorders, and Accutane (https://vicpark.com/treatment/skin-treatments/rf-microneedling/, accessed 2026-12-31)",
+      "Explicit free adverse-reaction follow-up appointment and immediate provider contact via 514-488-8668; pro-rata refund policy on unfinished packages (https://vicpark.com/customer-service/faq/, accessed 2026-12-31)",
+      "Pending verification — branch-level device allocation across Montreal clinics and injectable hyaluronidase/lot-charting policies"
+    ],
+    "credentials": {
+      "medical_director": "Network led by board-certified plastic surgeons and dermatologists across Montreal locations including Westmount and Downtown (Dr. Yara Asbar named on dermal fillers page; branch-specific Montreal medical director names pending verification; https://vicpark.com/about/victoria-park/, /montreal/private-dermatology/, /dermal-fillers/, accessed 2026-12-31). CMQ active licence status unverified.",
+      "operators": "Physicians, registered nurses (RN/NP/RPN/LPN roles listed on https://vicpark.com/experts/), medical aestheticians, and laser technicians (accessed 2026-12-31). OIIQ active licence status unverified.",
+      "oversight_note": "Dermatology and medical oversight vary by Montreal location and provider; private-pay Montreal dermatology available without referral (https://vicpark.com/montreal/private-dermatology/, accessed 2026-12-31)."
+    },
+    "pricing_notes": "Published starting CAD prices across all 5 services (accessed 2026-12-31): LHR underarms from $84, bikini from $108, half legs from $199, plus Smooth+ membership (up to 20% off 6-packs + 2 free touch-ups in 18 mos) (https://vicpark.com/treatment/body-treatments/laser-hair-removal/, /promotion/smooth-plus-laser-hair-removal-membership/); RF microneedling $750–$1,200 (https://vicpark.com/treatment/skin-treatments/rf-microneedling/); Neuromodulators from $11/unit ($10 promo), BOEY from $9/unit, Dermal fillers from $600 (https://vicpark.com/treatment/cosmetic-injections/wrinkle-relaxers-neuromodulators/, /boey-neurotoxin/, /dermal-fillers/); BBL HERO from $510, Forever Young BBL 4-pack from $1,685 ($421/session + facial) (https://vicpark.com/treatment/body-treatments/photorejuvenation-bbl-hero/, /lasers/skin-rejuvenation-forever-young-bbl/); Chemical peels $150–$650, MD Formula Peels from $195, HydraFacial from $250. Complimentary LHR/peel consultations; doctor consultation fees are separate and not deducted from treatment (https://vicpark.com/customer-service/faq/).",
+    "skin_tone_notes": "Smooth+ page states almost all clinics have laser technology for all phototypes including deeper tones, while LHR page honestly cautions additional burn risk on very dark skin tones and requires 2-week sun/self-tanner avoidance (https://vicpark.com/promotion/smooth-plus-laser-hair-removal-membership/, /treatment/body-treatments/laser-hair-removal/). Infini™ offers 49 insulated microneedles and Sylfirm X™ pulsed-wave RF. Both BBL pages explicitly exclude melasma ('BBL HERO® is not suitable for melasma') and tanned skin; mandelic acid peels offered for sensitive/melasma-prone skin, and Bela MD noted as pregnancy-safe (https://vicpark.com/treatment/body-treatments/photorejuvenation-bbl-hero/, /skin-treatments/chemical-peels/, /md-formula-peels/, accessed 2026-12-31).",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 85,
+      "provider_credentials": null,
+      "technique_protocol": 82,
+      "skin_tone_safety": 82,
+      "price_transparency": 82,
+      "consultation_followup": 85
+    },
+    "consultation_notes": "Mandatory consultation before laser/injectable care; complimentary for LHR/peels while doctor consultation fees are separate and non-deductible; same-day injectable time may be allotted when medically appropriate; BOEY notes optional 1-week follow-up; any adverse reaction or dissatisfaction qualifies for a free follow-up appointment and immediate provider callback via 514-488-8668 (https://vicpark.com/customer-service/faq/, /boey-neurotoxin/, accessed 2026-12-31)."
+  },
+  {
+    "slug": "dermapure-montreal-westmount",
+    "name": "Dermapure Montreal — Westmount (formerly MunkMD)",
+    "city": "montreal",
+    "neighborhood": "Golden Square Mile / Westmount",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://www.dermapure.com/clinics/montreal/westmount",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "rf-microneedling",
+      "injectables-neuromodulators",
+      "medical-facials-peels"
+    ],
+    "summary": "Dermatologist-led medical and aesthetic clinic at 410 - 1538 Sherbrooke St W, Montreal, QC H3G 1L5 ('MunkMD becomes Dermapure Westmount!'), directed by cosmetic dermatologist Dr. Roni Munk alongside dermatologist Dr. Beatrice Copps (https://www.dermapure.com/clinics/montreal/westmount, https://www.dermapure.com/dermatologist-montreal, accessed 2026-12-31).",
+    "devices": [
+      "Morpheus8 (by InMode) fractional RF microneedling (https://www.dermapure.com/clinics/montreal/westmount/morpheus8, accessed 2026-12-31)",
+      "Diode laser for laser hair removal (manufacturer/model unnamed; https://www.dermapure.com/clinics/montreal/laser-hair-removal, /westmount/laser-hair-removal, accessed 2026-12-31)",
+      "BELA MD medical-grade facial, JetPeel needle-free infusion, Clear + Brilliant & Perméa, CO₂ laser (https://www.dermapure.com/clinics/montreal/westmount, /westmount/bela-md, /westmount/jetpeel, accessed 2026-12-31)",
+      "SkinCeuticals Clarity Peel, Functionalab Glycolic Acid Signature Peel, TCA Chemical Peel (https://www.dermapure.com/clinics/montreal/westmount/clarity-peel, /glycolic-acid-peel, /westmount, accessed 2026-12-31)",
+      "Botulinum toxin, hyaluronic acid dermal fillers, and poly-L-lactic acid injections (specific commercial brands unnamed on /westmount/botox and /dermal-fillers, accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "LHR documents shaving, white cosmetic pencil grid marking to avoid double-passing, and a mandatory patch test a few days before the first full session (https://www.dermapure.com/clinics/montreal/westmount/laser-hair-removal, accessed 2026-12-31)",
+      "Chemical peels document alcohol degreasing, protective petroleum jelly/balm on sensitive zones, eye protection, timer-monitored 5–10 min contact, neutralization, and barrier moisturizer + SPF (https://www.dermapure.com/clinics/montreal/westmount/clarity-peel, /glycolic-acid-peel, accessed 2026-12-31)",
+      "Morpheus8 and dermal fillers use topical numbing cream/gel; fillers include pre/post clinical photography and screen for keloid history, allergies, and blood thinners (https://www.dermapure.com/clinics/montreal/westmount/morpheus8, /dermal-fillers, /chin-fillers, accessed 2026-12-31)",
+      "Pending verification — injectable hyaluronidase emergency kit and lot-number charting disclosures"
+    ],
+    "credentials": {
+      "medical_director": "Dr. Roni Munk — Medical Director | Cosmetic Dermatologist (MD McGill, aesthetic & laser dermatology specialization U of Ottawa, Allergan MD Codes trainer); Dr. Beatrice Copps — FRCPC/ABD board-certified Medical & Cosmetic Dermatologist (https://www.dermapure.com/clinics/montreal/westmount, /dermatologist-montreal, accessed 2026-12-31). CMQ active licence status unverified.",
+      "operators": "Physicians or specialized nurses administer botulinum toxin and fillers; technicians perform LHR, BELA MD, JetPeel, and peels (https://www.dermapure.com/clinics/montreal/westmount/botox, /laser-hair-removal, /glycolic-acid-peel, accessed 2026-12-31). OIIQ active licence status unverified.",
+      "oversight_note": "On-site dermatologist leadership at Westmount; private dermatology consultations available without referral, not covered by RAMQ (https://www.dermapure.com/dermatologist-montreal, accessed 2026-12-31)."
+    },
+    "pricing_notes": "No published pricing found on clinic website as of 2026-12-31 (no per-session, per-unit, package, or consultation fees listed on https://www.dermapure.com/clinics/montreal/westmount or its service subpages; site notes private dermatology consultations are private-pay and not RAMQ-reimbursed).",
+    "skin_tone_notes": "Montreal dermatologists page explicitly confirms dermatologists are trained to safely treat all skin types, including Black, medium, and mixed skin tones, and treat melasma and rosacea (https://www.dermapure.com/dermatologist-montreal). Glycolic peel page cautions particular attention for very sensitive skin and Fitzpatrick V–VI (https://www.dermapure.com/clinics/montreal/westmount/glycolic-acid-peel). JetPeel stated safe for all skin types; LHR uses phototype-adjusted settings with a pre-session patch test (https://www.dermapure.com/clinics/montreal/westmount/laser-hair-removal, /jetpeel, accessed 2026-12-31).",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 78,
+      "provider_credentials": null,
+      "technique_protocol": 84,
+      "skin_tone_safety": 80,
+      "price_transparency": 20,
+      "consultation_followup": 72
+    },
+    "consultation_notes": "Offers personalized 360 Consultation and direct-booking private dermatology consultations with no referral needed; documents maintenance/follow-up schedules (3–6 mos botulinum toxin, 6–12 mos fillers, seasonal/biweekly peels). Pending verification — consultation fees and two-week post-injectable check-in policy are not published (https://www.dermapure.com/clinics/montreal/westmount, /dermatologist-montreal, accessed 2026-12-31)."
+  },
+  {
+    "slug": "station-l-medispa",
+    "name": "Station L Médispa",
+    "city": "montreal",
+    "neighborhood": "Westmount",
+    "languages": ["FR", "EN"],
+    "bilingual": true,
+    "website": "https://www.stationlmtl.com/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "rf-microneedling",
+      "injectables-neuromodulators",
+      "bbl-ipl-photofacial",
+      "medical-facials-peels"
+    ],
+    "summary": "Plastic surgery and dermatology-staffed medispa housed in Westmount's historic Station L building at 1304 Greene Ave., Westmount, QC H3Z 2B1, offering Sylfirm X™ RF microneedling, Sciton BBL/HALO/ProFractional, injectables, and SkinCeuticals/ZO facials (https://www.stationlmtl.com/, https://www.stationlmtl.com/en/about-us, accessed 2026-12-31).",
+    "devices": [
+      "Sylfirm X™ bipolar RF microneedling (https://www.stationlmtl.com/medispa-treatments/sylfirm-x-tm-microneedling, accessed 2026-12-31)",
+      "Sciton BBL™ BroadBand Light — used for Advanced Hair Removal (broad-spectrum light, NOT a single-wavelength medical laser) and BBL Forever Clear™ 3-phase acne/redness therapy (https://www.stationlmtl.com/medispa-treatments/advanced-hair-removal-bbl, /bbl-forever-clear-tm, accessed 2026-12-31)",
+      "Botox®, Dysport®, Xeomin®, Sculptra®, NCTF® Skin Booster, Dermal Fillers (specific HA filler brands unnamed; https://www.stationlmtl.com/medispa-treatments/neuromodulators-botox-r-dysport-r-etc, /dermal-fillers, accessed 2026-12-31)",
+      "SkinCeuticals and ZO® Skin Health customized facials + Chemical Peels (peel acids unnamed; https://www.stationlmtl.com/medispa-treatments/customized-facials-skinceuticals-zo-r, /chemical-peel, accessed 2026-12-31)",
+      "Sciton HALO™, Sciton ProFractional™, Fraxel®, Clear + Brilliant® (https://www.stationlmtl.com/medispa-treatments/advanced-hair-removal-bbl, /bbl-forever-clear-tm, accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "Customized facials start with a professional skin analysis; BBL Forever Clear™ documents 3-phase blue/yellow/infrared light protocol (https://www.stationlmtl.com/medispa-treatments/customized-facials-skinceuticals-zo-r, /bbl-forever-clear-tm, accessed 2026-12-31)",
+      "Pending verification — patch testing, topical numbing dwell times, OEM single-use RF tips, injectable hyaluronidase kit, lot-number charting, and peel neutralization protocols are not published on the website as of 2026-12-31"
+    ],
+    "credentials": {
+      "medical_director": "Physicians listed on About page: Dr. Ali Izadpanah (MD, FRCSC plastic surgeon, UdeM professor & Regional Burn Center Director), Dr. Arash Izadpanah (MD, FRCSC plastic surgeon), Dr. Sandra Davar (MD, FRCPC board-certified dermatologist), Dr. Céline Zelhof (MD, FRCSC plastic surgeon) (https://www.stationlmtl.com/en/about-us, accessed 2026-12-31). Specific designated medical director role and CMQ active licence status unverified.",
+      "operators": "Site notes specialized nurses, an anesthesiologist (25 yrs experience), and 'our expert injectors' without naming individual nurse/aesthetician operators (https://www.stationlmtl.com/, /neuromodulators-botox-r-dysport-r-etc, accessed 2026-12-31). OIIQ licence status unverified.",
+      "oversight_note": "Multidisciplinary surgical and dermatologic physician team on site; exact delegation model for medispa treatments pending verification (https://www.stationlmtl.com/en/about-us, accessed 2026-12-31)."
+    },
+    "pricing_notes": "Published starting CAD prices across all 5 launch services (accessed 2026-12-31): Advanced Hair Removal (BBL) from $50 (https://www.stationlmtl.com/medispa-treatments/advanced-hair-removal-bbl); Sylfirm X™ from $875 (https://www.stationlmtl.com/medispa-treatments/sylfirm-x-tm-microneedling); Neuromodulators from $13/unit (https://www.stationlmtl.com/medispa-treatments/neuromodulators-botox-r-dysport-r-etc); Dermal fillers from $400 (https://www.stationlmtl.com/medispa-treatments/dermal-fillers); BBL Forever Clear™ from $300 (https://www.stationlmtl.com/medispa-treatments/bbl-forever-clear-tm); Chemical peel from $220 (https://www.stationlmtl.com/medispa-treatments/chemical-peel); Customized facials from $160 (https://www.stationlmtl.com/medispa-treatments/customized-facials-skinceuticals-zo-r). Consultation fees and full package tables are not published.",
+    "skin_tone_notes": "Sylfirm X™ bipolar RF microneedling explicitly targets 'Melasma and stubborn pigmentation' (https://www.stationlmtl.com/medispa-treatments/sylfirm-x-tm-microneedling, accessed 2026-12-31). Caveat: Hair removal is published only with BBL™ broad-spectrum light (no 1064nm Nd:YAG laser listed), and neither BBL pages nor chemical peel page disclose Fitzpatrick IV–VI suitability or contraindications.",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 82,
+      "provider_credentials": null,
+      "technique_protocol": null,
+      "skin_tone_safety": 60,
+      "price_transparency": 75,
+      "consultation_followup": null
+    },
+    "consultation_notes": "Online consultation intake routes patients to the appropriate specialist and notes personalized quotes are provided during consultation (https://www.stationlmtl.com/en/contact-us, /neuromodulators-botox-r-dysport-r-etc, accessed 2026-12-31). Pending verification — consultation fee policy, written aftercare, and post-treatment follow-up windows are not published."
+  },
+  {
+    "slug": "skn-md-montreal",
+    "name": "SKN MD — Montréal",
+    "city": "montreal",
+    "neighborhood": "Old Montreal / Ville-Marie",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://sknmd.ca/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "injectables-neuromodulators",
+      "medical-facials-peels"
+    ],
+    "summary": "Nurse-injector medical aesthetics clinic under CMQ physician medical direction at 46 Rue McGill, Old Montréal, QC (also operates an Ottawa branch), distinguished by full CAD price transparency, facial ultrasound availability, and complimentary 10–14 day follow-ups (https://sknmd.ca/, https://sknmd.ca/contact/, https://sknmd.ca/tarifs/, accessed 2026-12-31).",
+    "devices": [
+      "Neuromodulators: Botox®, Dysport®, Nuceiva® (https://sknmd.ca/, https://sknmd.ca/tarifs/, accessed 2026-12-31)",
+      "Reversible hyaluronic acid dermal fillers (specific HA brands unnamed), Sculptra®, Radiesse®, Hyaluronidase, and Facial Ultrasound imaging (https://sknmd.ca/tarifs/, https://sknmd.ca/botox-fillers-faq/, accessed 2026-12-31)",
+      "Controlled acid peels: Light Lactic Acid Peel, Light Salicylic Acid Peel, Jessner Peel, TCA 35% Peel + SKN MD Hydrate Facial & Dermaplaning (https://sknmd.ca/clinical-skin-treatments/, https://sknmd.ca/tarifs/, accessed 2026-12-31)",
+      "Non-RF medical microneedling and needle-free XERF RF skin tightening (excluded from rf-microneedling launch category; https://sknmd.ca/medical-microneedling-montreal/, /tarifs/, accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "Enforces Québec regulatory in-person consultation before any first injectable treatment, delivering a written treatment plan and exact cost prior to consent (https://sknmd.ca/, https://sknmd.ca/services/botox-in-montreal/, accessed 2026-12-31)",
+      "Documents Hyaluronidase reversibility for HA fillers, offers on-site Facial Ultrasound ($150), uses topical numbing cream/lidocaine fillers, and screens contraindications (https://sknmd.ca/tarifs/, https://sknmd.ca/botox-fillers-faq/, /services/fillers-in-montreal/, accessed 2026-12-31)",
+      "Peels are timed, finished with hyaluronic acid + copper peptide cream, sun protection, and written aftercare, with explicit sun/heat avoidance (5–7 days light peels, 2 weeks TCA 35%); Jessner/TCA require nurse or medical assessment (https://sknmd.ca/clinical-skin-treatments/, accessed 2026-12-31)"
+    ],
+    "credentials": {
+      "medical_director": "Pending verification — site states care is provided 'under the medical direction of physicians registered with the Collège des médecins du Québec, with physician availability as the Collège requires', but does NOT publish the medical director's individual name (https://sknmd.ca/, https://sknmd.ca/services/botox-in-montreal/, accessed 2026-12-31). CMQ licence status unverified.",
+      "operators": "Experienced nurse injectors perform injectable assessments, injections, and clinical skin treatments under medical direction (full legal names and OIIQ permit numbers not published on site; https://sknmd.ca/, https://sknmd.ca/tarifs/, accessed 2026-12-31). OIIQ licence status unverified.",
+      "oversight_note": "Mandatory in-person consultation for all new Québec injectable clients under CMQ medical direction; exact on-site vs. remote physician schedule pending verification (https://sknmd.ca/botox-fillers-faq/, accessed 2026-12-31)."
+    },
+    "pricing_notes": "Full public CAD menu on https://sknmd.ca/tarifs/ and service pages (all + tax, accessed 2026-12-31): Neuromodulators (Botox/Dysport/Nuceiva) $10/unit (publishes typical zone unit ranges); HA Dermal fillers from $550/syringe; Packages from $450 (La Subtile / Le Lissage) to $1,050; Facial Ultrasound $150; Medical Consultation $150 (complimentary with $400+ same-day first treatment; $50+tx booking deposit credited); Nurse Aesthetic Consultation $75; Post-treatment 10–14 day consultation Complimentary; Hydrate Facial $150; Lactic or Salicylic Peel $170 (3-pack $460); Jessner $245; TCA 35% $345; Dermaplaning add-on $70; Skin-treatment assessment complimentary (https://sknmd.ca/facials-montreal/).",
+    "skin_tone_notes": "Explicitly states 'Actives and device settings adapted for phototypes I to VI, with reinforced photoprotection and closer monitoring for deeper skin' ('Sûr pour toutes les carnations'; https://sknmd.ca/, https://sknmd.ca/fr/, accessed 2026-12-31). Offers gentler light lactic and salicylic peels alongside assessment-gated Jessner and TCA 35% peels with strict 5–14 day sun avoidance (https://sknmd.ca/clinical-skin-treatments/, accessed 2026-12-31).",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 84,
+      "provider_credentials": null,
+      "technique_protocol": 88,
+      "skin_tone_safety": 82,
+      "price_transparency": 96,
+      "consultation_followup": 92
+    },
+    "consultation_notes": "30-minute in-person medical consultation ($150+tx, complimentary with $400+ same-day treatment; $50+tx deposit credited; no obligation to proceed) providing a written dosing and pricing plan; free skin-treatment assessment for facials/peels; written aftercare provided; complimentary 10-to-14-day post-treatment consultation published on https://sknmd.ca/tarifs/ (accessed 2026-12-31)."
+  },
+  {
+    "slug": "elle-clinique-esthetique",
+    "name": "Elle Clinique Esthétique Montréal",
+    "city": "montreal",
+    "neighborhood": "Downtown / Golden Square Mile",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://elle.clinic/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "rf-microneedling",
+      "injectables-neuromodulators",
+      "bbl-ipl-photofacial",
+      "medical-facials-peels"
+    ],
+    "summary": "Technology-dense downtown medical spa at 1312 St. Catherine W, 2nd Floor, Montreal, QC H3G 1P6 (plus a Brossard branch), featuring Dr. Yoel Moyal, a broad named flagship device fleet, and a public regular/trial CAD price list (https://elle.clinic/contact/, https://elle.clinic/our-devices/, https://elle.clinic/our-price-list/, accessed 2026-12-31).",
+    "devices": [
+      "InMode Triton multi-wavelength laser hair removal (https://elle.clinic/procedure/laser-hair-removal/, accessed 2026-12-31)",
+      "InMode Morpheus8 fractional RF microneedling — face & body (https://elle.clinic/our-devices/, https://elle.clinic/our-price-list/, accessed 2026-12-31)",
+      "InMode Lumecca IPL and Lumenis M22™ modular IPL/laser platform (https://elle.clinic/our-devices/, https://elle.clinic/our-price-list/, accessed 2026-12-31)",
+      "HydraFacial MD (Signature, Deluxe, Platinum, Perk, Keravive), SkinCeuticals Gel Peel, AlumierMD Glow/BHA/Renew Peels (https://elle.clinic/procedure/hydrafacial/, /procedure/chemical-peel/, accessed 2026-12-31)",
+      "VISIA® Digital Skin Analysis, Candela PicoWay, PicoSure, Vbeam® Perfecta, InMode Forma, Lutronic HEALITE II LED, Beauty Booster V2 Injector with Teoxane Redensity (https://elle.clinic/our-devices/, accessed 2026-12-31)",
+      "Pending verification — commercial neuromodulator and volumetric HA filler brand names not itemized on https://elle.clinic/procedure/cosmetic-injections/ (accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "Offers VISIA® Digital Skin Analysis ($85) for surface/subsurface UV and pigment evaluation prior to treatment (https://elle.clinic/, https://elle.clinic/our-price-list/, accessed 2026-12-31)",
+      "HydraFacial documents 30–75 min multi-step Vortex protocols with boosters, LED therapy, and lymphatic drainage (https://elle.clinic/procedure/hydrafacial/, accessed 2026-12-31)",
+      "Pending verification — LHR patch testing, Morpheus8 numbing/OEM tip verification, IPL melasma screening, and injectable hyaluronidase/lot-charting policies not published on website as of 2026-12-31"
+    ],
+    "credentials": {
+      "medical_director": "Dr. Yoel Moyal — site states MD (McGill/Laval), post-doctoral diploma in dermatology medicine (Cardiff University), 20+ years injection experience (https://elle.clinic/dr-yoel-moyal/, accessed 2026-12-31). Formal medical director title for laser operators and CMQ active licence status unverified.",
+      "operators": "Jian (Registered Nurse), Irene (Laser Aesthetician), Senior Aestheticians Mia, Jamie, Yan, Oli, Ting, Irina (17+ yrs), and Junior Aesthetician Noorani (full surnames not published for most staff; https://elle.clinic/our-team/, accessed 2026-12-31). OIIQ licence status unverified.",
+      "oversight_note": "Physician injector Dr. Yoel Moyal alongside RN and aesthetician team; exact standing orders and supervision structure for device operators pending verification (https://elle.clinic/our-team/, accessed 2026-12-31)."
+    },
+    "pricing_notes": "Extensive Regular / Trial CAD price menu on https://elle.clinic/our-price-list/ (accessed 2026-12-31): LHR Upper lip/chin/finger $80/$60, Underarm $85/$64, Bikini line $160/$120, Half legs $200/$150, Full leg $300/$225; Morpheus8 Face $900/$675, Body A4 $1,200/$799, PRP add-on $400; Lumecca Face $300/$199; M22 Face $380/$249; Chemical Peel $200/$150 (A4 $290/$199, Full back $400/$299); HydraFacial Classic $280/$199, Deluxe $380/$265; SkinCeuticals Facial $180/$135; VISIA® Skin Analysis $85. Neuromodulator per-unit and dermal filler per-syringe prices are NOT published on `/our-price-list/` as of 2026-12-31.",
+    "skin_tone_notes": "Procedure pages state Triton laser hair removal, Morpheus8, pigmentation treatments, and SkinCeuticals Gel Peel are suitable 'for all skin types' and target post-inflammatory hyperpigmentation; team highlights specialization in Asian skin (https://elle.clinic/procedure/laser-hair-removal/, /chemical-peel/, /our-team/, accessed 2026-12-31). Pending verification — explicit confirmation of 1064nm Triton handpiece and explicit melasma/Fitzpatrick V–VI exclusions for Lumecca/M22 IPL are not published.",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 90,
+      "provider_credentials": null,
+      "technique_protocol": 65,
+      "skin_tone_safety": 68,
+      "price_transparency": 84,
+      "consultation_followup": 60
+    },
+    "consultation_notes": "Dr. Yoel Moyal's page emphasizes comprehensive discussions, detailed explanations, and 'no pressure to undergo any treatment'; digital VISIA® Skin Analysis offered at $85 (https://elle.clinic/dr-yoel-moyal/, /our-price-list/, accessed 2026-12-31). Pending verification — general consultation fee policy, written aftercare, and post-procedure follow-up timelines are not published."
+  },
+  {
+    "slug": "dr-arie-benchetrit-cosmedica",
+    "name": "Dr. Arie Benchetrit — Cosmedica",
+    "city": "montreal",
+    "neighborhood": "Côte-des-Neiges / Pointe-Claire",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://www.plasticsurgerymontreal.com/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "rf-microneedling",
+      "injectables-neuromodulators",
+      "bbl-ipl-photofacial",
+      "medical-facials-peels"
+    ],
+    "summary": "Plastic surgery and non-surgical laser practice (Cosmedica) operating at 6100 Avenue du Boisé, Montréal, QC H3S 2V2 and 1 Rue Holiday, Suite 813, Pointe-Claire, QC H9R 5N3, led by plastic surgeon Dr. Arie Benchetrit, MD, FRCSC (https://www.plasticsurgerymontreal.com/, https://www.plasticsurgerymontreal.com/doctor-benchetrit/, accessed 2026-12-31).",
+    "devices": [
+      "Lumenis LightSheer DUET diode laser (dual large/small spot-size handpieces) for LHR (https://www.plasticsurgerymontreal.com/non-surgical/body/laser-hair-removal/, accessed 2026-12-31)",
+      "InMode Morpheus8 fractional RF microneedling (https://www.plasticsurgerymontreal.com/non-surgical/morpheus8/, accessed 2026-12-31)",
+      "Sciton BBL system for IPL hyperpigmentation and rosacea (https://www.plasticsurgerymontreal.com/non-surgical/facial/hyperpigmentation-ipl/, accessed 2026-12-31)",
+      "BOTOX® / neuromodulators, JUVÉDERM®, Restylane®, Sculptra®, Radiesse®, Selphyl (https://www.plasticsurgerymontreal.com/non-surgical/facial/neuromodulators/, /facial-fillers/, accessed 2026-12-31)",
+      "Hydrafacial™ (Vortex-Fusion HydroPeel® Tips) + customized skin peels (peel acid brands unnamed; https://www.plasticsurgerymontreal.com/non-surgical/facial/facial-peels-silkpeel/, accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "Morpheus8 uses topical anesthetic ointment, custom depth/energy tuning, and consultation counseling on rare complications (https://www.plasticsurgerymontreal.com/non-surgical/morpheus8/, accessed 2026-12-31)",
+      "Sciton BBL/IPL offers optional topical anesthesia, discloses rare blistering/bleeding risks, and mandates post-IPL sunscreen; Hydrafacial™ used to precondition skin before lasers/injections (https://www.plasticsurgerymontreal.com/non-surgical/facial/hyperpigmentation-ipl/, /facial-peels-silkpeel/, accessed 2026-12-31)",
+      "Pending verification — LHR patch testing, OEM single-use Morpheus8 tip policy, and injectable hyaluronidase/lot-charting disclosures not published as of 2026-12-31"
+    ],
+    "credentials": {
+      "medical_director": "Dr. Arie Benchetrit, MD, FRCSC — Plastic Surgeon, 30+ years experience (UdeM MD, McGill General & Plastic Surgery residencies, QAPS/CSPS/ASPS/ASAPS member; https://www.plasticsurgerymontreal.com/doctor-benchetrit/, /non-surgical/morpheus8/, accessed 2026-12-31). CMQ active licence status unverified.",
+      "operators": "Dr. Benchetrit and nurses (20+ years combined filler experience) perform injectables; nurses/medical estheticians operate Morpheus8, BBL/IPL, and skin care; laser technicians operate LightSheer DUET (individual staff names not published; https://www.plasticsurgerymontreal.com/non-surgical/morpheus8/, /facial-fillers/, /laser-hair-removal/, accessed 2026-12-31). OIIQ licence status unverified.",
+      "oversight_note": "Surgeon-led practice operating in Montreal and Pointe-Claire since 2001; exact on-site supervision split between both clinics pending verification."
+    },
+    "pricing_notes": "No published pricing found on clinic website as of 2026-12-31 for any of the 5 non-surgical launch services (surgical fee ranges only are listed on https://www.plasticsurgerymontreal.com/our-practice/fees-financing-payments/). Non-surgical consultations (Morpheus8, neuromodulators, fillers, IPL, skin care) are advertised as free, and quotes are valid for 1 year from initial consultation (accessed 2026-12-31).",
+    "skin_tone_notes": "Morpheus8 explicitly stated as 'safe for all skin types — including darker skin tones' (https://www.plasticsurgerymontreal.com/non-surgical/morpheus8/). IPL/BBL page transparently excludes patients with 'darker skin tones that increase the risk of burns and unwanted pigmentation changes', 'melasma, which may worsen with light and heat', or recent tans/sunburns (https://www.plasticsurgerymontreal.com/non-surgical/facial/hyperpigmentation-ipl/). Caveat: LHR uses LightSheer DUET diode laser only (no 1064nm Nd:YAG listed; https://www.plasticsurgerymontreal.com/non-surgical/body/laser-hair-removal/, accessed 2026-12-31).",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 86,
+      "provider_credentials": null,
+      "technique_protocol": 76,
+      "skin_tone_safety": 78,
+      "price_transparency": 25,
+      "consultation_followup": 74
+    },
+    "consultation_notes": "Free non-surgical consultations across Morpheus8, injectables, IPL, and skin care, covering goals, medical history, technology explanation, preparation, recovery, and rare complications; quotes valid for 1 year; post-IPL recovery questions supported by team (https://www.plasticsurgerymontreal.com/our-practice/fees-financing-payments/, /non-surgical/facial/hyperpigmentation-ipl/, accessed 2026-12-31). Pending verification — explicit 2-week post-injectable follow-up window not published."
+  },
+  {
+    "slug": "belle-clinique-esthetique",
+    "name": "Belle Clinique Esthétique",
+    "city": "montreal",
+    "neighborhood": "Westmount",
+    "languages": ["FR", "EN", "ZH"],
+    "bilingual": true,
+    "website": "https://belleclinic.ca/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "injectables-neuromodulators",
+      "medical-facials-peels"
+    ],
+    "summary": "Trilingual (FR/EN/Mandarin) medically directed non-surgical aesthetics clinic at 1331 Avenue Greene, Suite 215, Westmount, QC H3Z 2A5 offering Candela GentleMax Pro® laser hair removal, Botox/Dysport, Skinboosters, Bela MD, and Intraceuticals® facials (https://belleclinic.ca/, https://belleclinic.ca/en/, accessed 2026-12-31).",
+    "devices": [
+      "Candela GentleMax Pro® dual-wavelength laser (755nm Alexandrite + 1064nm Nd:YAG) with integrated cooling (https://belleclinic.ca/en/gentlemax-pro-laser-hair-removal/, accessed 2026-12-31)",
+      "BOTOX® (Allergan/AbbVie), Dysport® (Ipsen), Restylane® Skinboosters & Redensity I (https://belleclinic.ca/en/, /en/botox-dysport/, /en/skinbooster/, accessed 2026-12-31)",
+      "Bela MD Facial and Intraceuticals® Oxygen Facial (https://belleclinic.ca/en/bela-md/, /en/intraceuticals-oxygen-facial/, accessed 2026-12-31)",
+      "PicoWay®, Thermage®, Ultherapy®, TempSure® (https://belleclinic.ca/en/picoway/, /thermage/, /ultherapy/, /tempsure/, accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "States every treatment begins with a consultation and medical assessment under Medical Director supervision reviewing health history, medications, side effects, contraindications, and aftercare (https://belleclinic.ca/en/gentlemax-pro-laser-hair-removal/, accessed 2026-12-31)",
+      "Pending verification — LHR patch testing, parameter charting, injectable hyaluronidase kit, and lot-number charting policies not published as of 2026-12-31"
+    ],
+    "credentials": {
+      "medical_director": "Dr. Andrew Mok — Medical Director (Montréal) · Fertility Specialist (https://belleclinic.ca/, https://belleclinic.ca/en/, accessed 2026-12-31). CMQ active licence status unverified (note published specialty is fertility rather than dermatology/plastic surgery).",
+      "operators": "McGill- and UBC-credentialed Registered Nurses / Aesthetic Injectors listed by Instagram handle/first name only (@cosmetic.nurse.abby, @nurse.injector.nora, @cosmeticnurse.alessia); Certified Technicians operate GentleMax Pro and PicoWay (https://belleclinic.ca/en/, accessed 2026-12-31). Full legal names and OIIQ licence status unverified.",
+      "oversight_note": "Site describes a medically directed clinic under Dr. Andrew Mok; on-site vs. remote physician oversight schedule pending verification (https://belleclinic.ca/en/, accessed 2026-12-31)."
+    },
+    "pricing_notes": "No published pricing found on clinic website as of 2026-12-31 (no treatment session, per-unit, package, or consultation fee disclosures on https://belleclinic.ca/ or its `/en/` service pages).",
+    "skin_tone_notes": "Explicitly states 'Safe, fast and effective laser hair removal for all skin types (I–VI)' using the dual-wavelength GentleMax Pro® (Alexandrite and Nd:YAG) platform (https://belleclinic.ca/en/, https://belleclinic.ca/en/gentlemax-pro-laser-hair-removal/, accessed 2026-12-31). Offers non-thermal Bela MD and Intraceuticals® facials.",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 88,
+      "provider_credentials": null,
+      "technique_protocol": null,
+      "skin_tone_safety": 82,
+      "price_transparency": 15,
+      "consultation_followup": null
+    },
+    "consultation_notes": "States every treatment starts with a personalized online-bookable consultation and medical assessment reviewing health history, medications, contraindications, side effects, and aftercare (https://belleclinic.ca/en/, /en/gentlemax-pro-laser-hair-removal/, accessed 2026-12-31). Pending verification — consultation fee policy and post-treatment follow-up timelines are not published."
+  },
+  {
+    "slug": "ml-aesthetic-clinic",
+    "name": "ML Aesthetic Clinic",
+    "city": "montreal",
+    "neighborhood": "Côte-des-Neiges",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://mlaesthetic.ca/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "medical-facials-peels"
+    ],
+    "summary": "Holistic acne and hyperpigmentation-focused aesthetic clinic at 5858 Chemin de la Côte-des-Neiges, Suite 217, Montréal, QC H3S 1Z1, specializing in melanin-rich skin with Cutera 1064nm Nd:YAG laser hair removal, HydraFacial MD, and ME LINE / Mandelic peels (https://mlaesthetic.ca/pages/contact, /pages/laser-hair-removal, /pages/advanced-lightning-peel, accessed 2026-12-31).",
+    "devices": [
+      "Cutera Nd:YAG 1064 nm laser for laser hair removal (exact Cutera model unnamed; https://mlaesthetic.ca/pages/laser-hair-removal, accessed 2026-12-31)",
+      "HydraFacial MD (https://mlaesthetic.ca/pages/hydrafacialmd, accessed 2026-12-31)",
+      "ME LINE Advanced Lightening Peel (Mandelic acid + tyrosinase/melanin inhibitors), Advanced Acne Peel, and glycolic/growth-factor facials (https://mlaesthetic.ca/pages/advanced-lightning-peel, /pages/advanced-acne-peel, /pages/facial-treatment-in-montreal-qc, accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "LHR consultation reviews sun-exposure response, history of dark marks (PIH), medications, waxing/shaving prep, and burn/pigment risks (https://mlaesthetic.ca/pages/laser-hair-removal, accessed 2026-12-31)",
+      "ME LINE peel protocol specifies layered mask (up to 4 hours), gentle wash, barrier creams, high-factor daily UVA/UVB sunscreen, day-3 ME LINE homecare, and 4-week repeat check (https://mlaesthetic.ca/pages/advanced-lightning-peel, accessed 2026-12-31)",
+      "Pending verification — LHR patch testing, cooling mechanism, and exact peel acid percentages/pH not published as of 2026-12-31"
+    ],
+    "credentials": {
+      "medical_director": "Pending verification — no CMQ-licensed medical director named on website (homepage refers generally to 'Board Certified Aesthetic Practitioner, Medical professionals and Wellness Coach'; https://mlaesthetic.ca/, accessed 2026-12-31).",
+      "operators": "Leïla Morisset — President & Founder, described as certified medical aesthetician (health, assistance & nursing program 2018; medical aesthetics 2019; member of Canadian Board of Aesthetic Medicine; https://mlaesthetic.ca/pages/about-us, accessed 2026-12-31). Provincial nursing/aesthetician licensing unverified.",
+      "oversight_note": "Aesthetician-founded skincare and laser clinic; physician oversight/standing-order model is not documented on the website as of 2026-12-31."
+    },
+    "pricing_notes": "Dedicated pricing page (/pages/pricing) returned HTTP 404 on 2026-12-31. Homepage publishes two CAD LHR package rates: Full Legs + Full Bikini + Underarms $270 promo (regularly $380) and Full Bikini + Underarms $160 promo (regularly $190) (https://mlaesthetic.ca/). Individual LHR zones, HydraFacial MD, and chemical peel prices are not published ('Pricing depends on the treatment area and your plan'; https://mlaesthetic.ca/pages/laser-hair-removal). Free facial consultation advertised on https://mlaesthetic.ca/pages/facial-treatment-in-montreal-qc.",
+    "skin_tone_notes": "Dedicated melanin-rich skin positioning: 'Our Cutera Nd:YAG laser uses a 1064 nm wavelength and can be an option for deeper skin tones, including Fitzpatrick skin types IV–VI', screening for PIH/dark marks and pseudofolliculitis (https://mlaesthetic.ca/pages/laser-hair-removal). Offers Mandelic acid / ME LINE depigmentation peel and HydraFacial MD for 'all skin type and colour' (https://mlaesthetic.ca/pages/about-us, /pages/advanced-lightning-peel, /pages/hydrafacialmd, accessed 2026-12-31).",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 76,
+      "provider_credentials": null,
+      "technique_protocol": 70,
+      "skin_tone_safety": 90,
+      "price_transparency": 45,
+      "consultation_followup": 68
+    },
+    "consultation_notes": "Free facial consultation advertised (https://mlaesthetic.ca/pages/facial-treatment-in-montreal-qc); LHR consultation reviews goals, health history, PIH history, estimate, and pre/post-care (https://mlaesthetic.ca/pages/laser-hair-removal); ME LINE peel includes structured barrier aftercare and 4-week reassessment (https://mlaesthetic.ca/pages/advanced-lightning-peel, accessed 2026-12-31). Pending verification — LHR consultation fee policy not specified."
+  },
+  {
+    "slug": "illuminate-laser-clinic",
+    "name": "Illuminate Laser Clinic",
+    "city": "montreal",
+    "neighborhood": "Saint-Henri",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://illuminatelaser.ca/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal"
+    ],
+    "summary": "Private single-modality laser hair removal studio at 4020 Rue Saint-Ambroise, Montreal, QC H4C 2C7 exclusively operating the triple-wavelength Alma Soprano ICE Platinum with transparent published CAD session and package pricing (https://illuminatelaser.ca/, https://illuminatelaser.ca/services, https://illuminatelaser.ca/soprano-ice, accessed 2026-12-31).",
+    "devices": [
+      "Alma Soprano ICE Platinum — triple-wavelength simultaneous 755nm Alex, 810nm Speed diode, and 1064nm YAG with SHR In-Motion technology and integrated contact cooling (clinic's sole platform; https://illuminatelaser.ca/, https://illuminatelaser.ca/soprano-ice, accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "Applies cooling gel and protective eyewear before treatment; uses integrated contact cooling; screens out Accutane within 6 months and sunburns/tanning beds within 7 days (https://illuminatelaser.ca/, https://illuminatelaser.ca/contact, accessed 2026-12-31)",
+      "Honestly discloses non-responder limits (white, grey, or red hair and ~5% of clients; https://illuminatelaser.ca/, accessed 2026-12-31)",
+      "Pending verification — patch-testing protocol and fluence/pulse-width charting not published as of 2026-12-31"
+    ],
+    "credentials": {
+      "medical_director": "Pending verification — no CMQ-licensed medical director named on clinic website (https://illuminatelaser.ca/, accessed 2026-12-31).",
+      "operators": "Described as 'a certified laser technician, one client at a time' without publishing technician name(s) or certification issuer (https://illuminatelaser.ca/, https://illuminatelaser.ca/services, accessed 2026-12-31). Operator credentials unverified.",
+      "oversight_note": "Private technician-operated laser studio; physician oversight or standing-order model is not documented on the website as of 2026-12-31."
+    },
+    "pricing_notes": "Complete public CAD per-session and package pricing on https://illuminatelaser.ca/ and https://illuminatelaser.ca/services (all plus tax, accessed 2026-12-31): Single facial areas from $40/session; Full face $90/session; single-area tiers $70, $90, $120, $140, $200, $250/session; Basic Full Body (underarms, full bikini/Brazilian, full arms, full legs) $400/session (+$30 face); multi-session 'buy 5 get 1 free' packages at $450, $700, $900, $1,250, $1,400.",
+    "skin_tone_notes": "Explicitly specifies simultaneous triple wavelengths (755nm, 810nm, 1064nm), noting 'YAG 1064nm: low melanin absorption, the safe choice for darker skin tones' and suitability for all skin types while excluding white/grey/red hair and Accutane within 6 months (https://illuminatelaser.ca/, https://illuminatelaser.ca/soprano-ice, https://illuminatelaser.ca/contact, accessed 2026-12-31). Note: site claims suitability on tanned skin while requiring no sunburns or tanning beds within 7 days.",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 85,
+      "provider_credentials": null,
+      "technique_protocol": 68,
+      "skin_tone_safety": 84,
+      "price_transparency": 92,
+      "consultation_followup": null
+    },
+    "consultation_notes": "Direct phone/text inquiries answered by a certified laser technician; notes minimal redness settling quickly with aloe vera (https://illuminatelaser.ca/, https://illuminatelaser.ca/contact, accessed 2026-12-31). Pending verification — formal pre-treatment consultation fee/structure and post-treatment follow-up policy are not published."
+  },
+  {
+    "slug": "centre-esthetique-montreal",
+    "name": "Centre Esthétique Montréal",
+    "city": "montreal",
+    "neighborhood": "Old Montreal / Ville-Marie (Village)",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://www.centreesthetiquemontreal.ca/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "injectables-neuromodulators",
+      "medical-facials-peels"
+    ],
+    "summary": "Dual-location Montreal clinic in Old Montreal (444 Sainte-Hélène St, H2Y 2K7) and Ville-Marie/Village (1651 rue Atateken, H2L 3L4) deploying Candela GentleMax Pro (755nm + 1064nm), physician-only injectables, Bela MD, JetPeel, and Vivier peels with full public CAD pricing (https://www.centreesthetiquemontreal.ca/, /contact-us, /prices, accessed 2026-12-31).",
+    "devices": [
+      "Candela GentleMax Pro dual-wavelength laser (755 nm Alexandrite + 1064 nm Nd:YAG) with built-in cooling (https://www.centreesthetiquemontreal.ca/services/laser-hair-removal, /technology/alexandrite-laser, /technology/nd-yag-laser, accessed 2026-12-31)",
+      "Purified botulinum toxin neuromodulators, HA dermal/lip fillers, collagen biostimulators, skin boosters (commercial brand names not itemized; https://www.centreesthetiquemontreal.ca/technology/neuromodulator, /prices, accessed 2026-12-31)",
+      "Bela MD Facial, JetPeel Facial, Vivier Chemical Peels & Vivier Facial (https://www.centreesthetiquemontreal.ca/services/bela-md-facial, /jetpeel, /chemical-peel, /vivier-facial, accessed 2026-12-31)",
+      "e-Derma Stamp / Twist mechanical microneedling (non-RF; excluded from rf-microneedling launch category; https://www.centreesthetiquemontreal.ca/services/microneedling, accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "LHR requires 24h prior shave, 3-week no-wax/pluck/bleach, pre-arrival medical intake forms, protective eyewear, built-in cooling, and 24–48h heat/sun avoidance + daily SPF (https://www.centreesthetiquemontreal.ca/services/laser-hair-removal, accessed 2026-12-31)",
+      "All neuromodulators and dermal fillers require physician medical evaluation prior to treatment with 24h post-care instructions; Vivier peels screen out pregnancy/Accutane/active skin disorders and provide barrier recovery guidance (https://www.centreesthetiquemontreal.ca/technology/neuromodulator, /services/chemical-peel, accessed 2026-12-31)",
+      "Pending verification — LHR patch testing and injectable hyaluronidase/lot-number charting disclosures not published as of 2026-12-31"
+    ],
+    "credentials": {
+      "medical_director": "Pending verification — site states 'Our team of doctors, aestheticians and technicians' and 'Every injection is performed exclusively by a licensed physician', but does NOT publish individual physician or medical director names (https://www.centreesthetiquemontreal.ca/, /technology/neuromodulator, accessed 2026-12-31). CMQ licence status unverified.",
+      "operators": "Licensed physicians perform all injectables; certified therapists / medical aestheticians perform GentleMax Pro laser treatments, Bela MD, JetPeel, and Vivier peels (individual names not published; https://www.centreesthetiquemontreal.ca/, accessed 2026-12-31). Credentials unverified.",
+      "oversight_note": "Physician-exclusive injection policy at both Old Port and Village clinics; physician names and laser standing-order structure pending verification."
+    },
+    "pricing_notes": "Comprehensive public CAD pay-per-session menu on https://www.centreesthetiquemontreal.ca/prices and /services/laser-hair-removal (accessed 2026-12-31): LHR Upper lip $55, Underarms $75, Bikini line $95, Full bikini $125, Full Brazilian $180, 1/2 legs $235, Full arms $290, Full legs/back $345; Neuromodulators / Masseter $13/unit; Lip/dermal fillers $395 (½ syr), $550 (¾ syr), $675 (full syr); Physician consultation $95 (waived with same-day treatment); Aesthetic/laser consultation Free; Bela MD $170–$300 (3+1 Vivier package $510); JetPeel Custom $170 (3+1 package $780); Vivier Facial $170; Chemical Peel $180 face / $260 face+neck.",
+    "skin_tone_notes": "Explicitly documents Candela GentleMax Pro 1064nm Nd:YAG as 'safe for darker skin' due to lower epidermal melanin absorption, while transparently limiting 755nm Alexandrite pigmentation treatments to Fitzpatrick I–III (https://www.centreesthetiquemontreal.ca/technology/nd-yag-laser, /services/laser-pigmentation, accessed 2026-12-31). Bela MD and JetPeel explicitly stated suitable for all skin types including sensitive skin.",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 90,
+      "provider_credentials": null,
+      "technique_protocol": 82,
+      "skin_tone_safety": 92,
+      "price_transparency": 95,
+      "consultation_followup": 80
+    },
+    "consultation_notes": "Free aesthetic/laser consultations; $95 physician consultation waived with same-day treatment; detailed pre- and post-treatment instructions across LHR, injectables, and peels; notes neuromodulator full effect at 2 weeks with 3–6 month follow-ups (https://www.centreesthetiquemontreal.ca/prices, /technology/neuromodulator, accessed 2026-12-31)."
+  },
+  {
+    "slug": "aime-toi-m-toi",
+    "name": "Aime-toi (M-TOI)",
+    "city": "montreal",
+    "neighborhood": "Centre-Sud / Plateau-Mont-Royal",
+    "languages": ["FR", "EN"],
+    "bilingual": true,
+    "website": "https://www.m-toi.com/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "bbl-ipl-photofacial"
+    ],
+    "summary": "Francophone-primary laser hair removal and Lumecca IPL aesthetic salon at 3535 Av. Papineau, local 3, Montréal, QC H2K 4J9, operating InMode Triton (755/810/1064nm) and InMode Lumecca with full public CAD pricing, zero dark-skin surcharges, and explicit medical-referral boundaries (https://www.m-toi.com/, /a-propos/, /epilation-laser/prix-epilation-laser/, /photorajeunissement/lumecca-ipl-montreal/, accessed 2026-12-31).",
+    "devices": [
+      "InMode Triton triple-wavelength laser hair removal platform (755 nm Alexandrite, 810 nm Diode, 1064 nm Nd:YAG) with integrated continuous cooling (https://www.m-toi.com/epilation-laser/epilation-laser-montreal/, /epilation-laser-peau-foncee/, accessed 2026-12-31)",
+      "InMode Lumecca IPL photofacial with cooled sapphire tip (https://www.m-toi.com/photorajeunissement/lumecca-ipl-montreal/, accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "Triton LHR protocol includes Fitzpatrick assessment, wavelength selection, optional patch test, 24h shave / 4-week no-wax / 2-week no-sun prep, eyewear, and screening for keloids, PIH, and photosensitizing medications (https://www.m-toi.com/epilation-laser/epilation-laser-montreal/, /epilation-laser-peau-foncee/, accessed 2026-12-31)",
+      "Lumecca IPL protocol includes mandatory first-session test pulse on a small area, eyewear, cooling gel, 4-week no-tan prep, 2-week post-sun avoidance, and strict refusal of melasma, Fitzpatrick V–VI, and any undiagnosed/suspicious pigmented lesion with physician referral (https://www.m-toi.com/photorajeunissement/lumecca-ipl-montreal/, accessed 2026-12-31)"
+    ],
+    "credentials": {
+      "medical_director": "None — explicitly disclosed on site: 'Non. Aime-toi est un salon esthétique, pas une clinique médicale. Si votre peau demande d'abord l'avis d'un dermatologue, nous vous le dirons franchement à la consultation gratuite' (https://www.m-toi.com/a-propos/, accessed 2026-12-31).",
+      "operators": "Ruslana and Julia — certified aestheticians with >7 years laser hair removal experience and 3+ years Lumecca experience; site cites aesthetics diploma, Soins personnels Québec standard, InMode Triton training, and laser certification (surnames not published; https://www.m-toi.com/a-propos/, /photorajeunissement/lumecca-ipl-montreal/, accessed 2026-12-31). External certification verification pending.",
+      "oversight_note": "Aesthetic salon with no on-site CMQ physician; transparently refers undiagnosed lesions, melasma, and rosacea diagnosis to physicians prior to light treatment (https://www.m-toi.com/photorajeunissement/lumecca-ipl-montreal/, accessed 2026-12-31)."
+    },
+    "pricing_notes": "Complete public CAD pricing ('pas de prix sur consultation'; updated Aug 2026, accessed 2026-12-31): Triton LHR $30–$200/session (Upper lip $50, Underarms $55, Bikini line $110, Full Brazilian/Torso $150, Half legs $160, Full legs/back $200); multi-zone packages per session: Underarms+bikini $155, Underarms+bikini+half legs $222, Underarms+bikini+full legs $280, Full body+face $459; zero surcharge for Nd:YAG on Fitzpatrick V–VI (https://www.m-toi.com/epilation-laser/prix-epilation-laser/, /comment-economiser-sur-epilation-laser/). Lumecca IPL full face $350 single; packages: 2 for $500, 3 for $630, 5 for $900 (https://www.m-toi.com/photorajeunissement/lumecca-ipl-montreal/). Free no-obligation consultation with written quote.",
+    "skin_tone_notes": "Benchmark transparency: Dedicated dark-skin page maps InMode Triton Nd:YAG 1064nm specifically for Fitzpatrick IV–VI at the exact same price without surcharge, citing long-pulsed Nd:YAG safety data and screening for keloids/PIH (https://www.m-toi.com/epilation-laser/epilation-laser-peau-foncee/). Simultaneously restricts Lumecca IPL strictly to non-tanned Fitzpatrick I–IV and refuses Fitzpatrick V–VI, melasma, and undiagnosed lesions with physician referral (https://www.m-toi.com/photorajeunissement/lumecca-ipl-montreal/, accessed 2026-12-31).",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 88,
+      "provider_credentials": null,
+      "technique_protocol": 84,
+      "skin_tone_safety": 95,
+      "price_transparency": 98,
+      "consultation_followup": 82
+    },
+    "consultation_notes": "Free, no-obligation consultation includes Fitzpatrick evaluation, wavelength selection, optional patch test, and a written session and total-cost estimate before spending a dollar; publishes clear pre/post-care and day-by-day Lumecca healing expectations (https://www.m-toi.com/epilation-laser/prix-epilation-laser/, /photorajeunissement/lumecca-ipl-montreal/, accessed 2026-12-31). Pending verification — formal post-session adverse-event follow-up window not specified."
+  },
+  {
+    "slug": "mediluxe-montreal",
+    "name": "Mediluxe",
+    "city": "montreal",
+    "neighborhood": "Little Burgundy / Griffintown & Côte-Saint-Luc",
+    "languages": ["FR", "EN"],
+    "bilingual": true,
+    "website": "https://www.mediluxe.ca/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "rf-microneedling",
+      "injectables-neuromodulators",
+      "bbl-ipl-photofacial",
+      "medical-facials-peels"
+    ],
+    "summary": "Physician-directed medical aesthetics clinic at 2360 Rue Notre-Dame Ouest, Suite 200, Montréal, QC H3J 1N4 and 6900 Boulevard Décarie, Côte-Saint-Luc, QC H3X 2T5 offering all 5 launch services with named site medical directors and largely published CAD pricing (https://www.mediluxe.ca/nos-cliniques, accessed 2026-12-31).",
+    "devices": [
+      "Elite iQ laser platform (Health Canada & FDA approved; multi-wavelength hair removal & 5D laser lifting; https://www.mediluxe.ca/services/epilation-laser, /services/lifting-laser-5d, accessed 2026-12-31)",
+      "Viora IPL photorejuvenation (exact Viora model unnamed; https://www.mediluxe.ca/services/photorajeunissement-ipl, accessed 2026-12-31)",
+      "Hydrafacial (https://www.mediluxe.ca/services/facial, accessed 2026-12-31)",
+      "Neuromodulators: Botox, Dysport, Letybo ('Lettybo'); dermal fillers, biostimulators, APTOS threads (HA filler brands unnamed; https://www.mediluxe.ca/formations/medecins, /services/agents-de-comblement, accessed 2026-12-31)",
+      "Pending verification — exact RF microneedling device model/needle type and chemical peel acid brands not named on https://www.mediluxe.ca/services/microneedling-rf and /services/peels-chimiques (accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "Documents contraindication screening across services: very dark/tanned skin & suspicious lesions (Viora IPL), keloids/active lupus-rosacea/bleeding disorders (biostimulators/fillers), and very sensitive/irritated skin (peels) (https://www.mediluxe.ca/services/photorajeunissement-ipl, /biostimulateurs, /peels-chimiques, accessed 2026-12-31)",
+      "Provides post-treatment instructions and follow-up across all service pages (2-week full-effect review for neuromodulators; 4–6 week post-edema follow-up for body fillers; https://www.mediluxe.ca/services/neuromodulateurs, /agents-de-comblement-corporels, accessed 2026-12-31)",
+      "Pending verification — LHR patch testing, RF numbing/OEM tip verification, and injectable hyaluronidase/lot-charting disclosures not published as of 2026-12-31"
+    ],
+    "credentials": {
+      "medical_director": "Dr Alexander Nguyen ('Dr Alex', Directeur médical Mediluxe Notre-Dame), Dr Anna Davidson (Directrice médicale Mediluxe Décarie), Dre Emilie Parenteau (Médecin généraliste) (https://www.mediluxe.ca/nos-cliniques, accessed 2026-12-31). CMQ active licence status unverified.",
+      "operators": "Julianna Lim (Infirmière injectrice), Trish Nguyen (Infirmière), Melissa Nguyen & Gabriela Diez Gutierrez (Esthéticiennes médicales); clinic also runs CMQ-aligned injectable training for doctors, nurses, and dentists (https://www.mediluxe.ca/nos-cliniques, /formations/medecins, accessed 2026-12-31). OIIQ licence status unverified.",
+      "oversight_note": "Dedicated named medical directors assigned per Montreal branch; exact on-site schedule and delegation protocols pending verification."
+    },
+    "pricing_notes": "Published CAD pricing across most services with free consultations (accessed 2026-12-31): LHR $550 full body (individual zone prices not published; https://www.mediluxe.ca/services/epilation-laser); RF Microneedling $899 + tx / session (https://www.mediluxe.ca/services/microneedling-rf); Neuromodulators $10–$13/unit (https://www.mediluxe.ca/services/neuromodulateurs); Facial dermal fillers $600 + tx / syringe (https://www.mediluxe.ca/services/agents-de-comblement); Chemical peel $199/peel (https://www.mediluxe.ca/services/peels-chimiques). Viora IPL and Hydrafacial: No published pricing found on clinic website as of 2026-12-31.",
+    "skin_tone_notes": "Elite iQ LHR explicitly stated to use combined wavelengths suitable for darker skin tones ('y compris ceux ayant des teints plus foncés'; https://www.mediluxe.ca/services/epilation-laser). Viora IPL transparently lists 'Peau très foncée ou bronzée' and suspicious lesions as contraindications (https://www.mediluxe.ca/services/photorajeunissement-ipl, accessed 2026-12-31). Biostimulators screen for keloid/hypertrophic scar history. Pending verification — explicit 1064nm/Fitzpatrick IV–VI numbering for LHR and RF needle insulation.",
+    "fitzpatrick_iv_vi_ready": true,
+    "scores": {
+      "device_generation": 76,
+      "provider_credentials": null,
+      "technique_protocol": 68,
+      "skin_tone_safety": 75,
+      "price_transparency": 78,
+      "consultation_followup": 76
+    },
+    "consultation_notes": "Free initial consultations across services ('Consultation gratuite'; https://www.mediluxe.ca/) evaluating skin/anatomy and building a personalized plan; documented post-treatment instructions and follow-up including 2-week neuromodulator results review and 4–6 week body filler evaluation (https://www.mediluxe.ca/services/neuromodulateurs, /agents-de-comblement-corporels, accessed 2026-12-31)."
+  },
+  {
+    "slug": "clinique-novomedic",
+    "name": "Clinique NovoMédic",
+    "city": "montreal",
+    "neighborhood": "Saint-Laurent",
+    "languages": ["EN", "FR"],
+    "bilingual": true,
+    "website": "https://www.cliniquenovomedic.com/",
+    "is_sample": false,
+    "verified_status": "Partially Verified",
+    "last_reviewed": "2026-12-31",
+    "is_sponsored": false,
+    "services": [
+      "laser-hair-removal",
+      "injectables-neuromodulators",
+      "medical-facials-peels"
+    ],
+    "summary": "Physician-directed medical aesthetics clinic at 1605 Boulevard Marcel-Laurin, Suite 270, Saint-Laurent, QC H4R 0B7 led by Dr. George Kannab-Ayda, distinguished by transparent Health Canada–licensed injectable pricing, patient label inspection, and 2–4 week follow-ups (https://www.cliniquenovomedic.com/about-us, /botox-price-montreal, /derma-fillers-montreal, accessed 2026-12-31).",
+    "devices": [
+      "Lumenis LightSheer diode laser with ChillTip™ continuous contact cooling (https://www.cliniquenovomedic.com/laser-hair-removal-montreal, /epilation-laser-montreal, accessed 2026-12-31)",
+      "4 Health Canada–licensed neuromodulators: Botox®, Dysport®, Xeomin®, Nuceiva® (https://www.cliniquenovomedic.com/botox-price-montreal, accessed 2026-12-31)",
+      "6 Health Canada–licensed fillers/biostimulators: Juvéderm®, Restylane®, Teosyal®, Amalian®, Sculptra®, Radiesse® (https://www.cliniquenovomedic.com/derma-fillers-montreal, accessed 2026-12-31)",
+      "AlumierMD / AHA / TCA medical chemical peels (https://www.cliniquenovomedic.com/chemical-peel-montreal, accessed 2026-12-31)"
+    ],
+    "consumables_protocols": [
+      "Mandatory medical consultation with health questionnaire, contraindication screening, written treatment plan & cost before treatment, and informed consent (https://www.cliniquenovomedic.com/botulinum-toxin, /derma-fillers-montreal, accessed 2026-12-31)",
+      "Explicitly invites patients to inspect Health Canada–licensed filler product labels prior to treatment and explains inter-product neuromodulator unit non-equivalence (https://www.cliniquenovomedic.com/derma-fillers-montreal, /botox-price-montreal, accessed 2026-12-31)",
+      "LHR uses ChillTip™ pre- and intra-treatment cooling; pending verification — LHR patch testing, injectable hyaluronidase kit, and lot-number charting disclosures"
+    ],
+    "credentials": {
+      "medical_director": "Dr. George Kannab-Ayda — Medical Director; site states licensed physician and pediatrician practicing in Montreal, founder/instructor of Montreal Aesthetics Academy (MASA) (https://www.cliniquenovomedic.com/about-us, /botulinum-toxin, accessed 2026-12-31). CMQ active licence status unverified.",
+      "operators": "'A physician or a trained nurse, under Dr. Kannab-Ayda's medical direction' for injectables (individual nurse names and LHR operator roles not published; https://www.cliniquenovomedic.com/botulinum-toxin, /derma-fillers-montreal, accessed 2026-12-31). OIIQ licence status unverified.",
+      "oversight_note": "Physician-directed clinic where every treatment starts with a medical consultation under Dr. Kannab-Ayda; exact nurse delegation details pending verification."
+    },
+    "pricing_notes": "Full CAD injectable pricing published (accessed 2026-12-31): Botox® $12/unit, Dysport® $4/unit, Xeomin® $10/unit, Nuceiva® $12/unit (https://www.cliniquenovomedic.com/botox-price-montreal); HA dermal fillers (face) $500 (0.5 ml), $850 (1 ml), $1,600 (2 ml); Sculptra/Radiesse quoted in writing; Medical consultation $150 paid at booking and deducted from cost of treatment (https://www.cliniquenovomedic.com/derma-fillers-montreal). Laser hair removal and chemical peels: No published pricing found on clinic website as of 2026-12-31.",
+    "skin_tone_notes": "Pending verification — no Fitzpatrick I–VI skin-tone suitability, darker-skin laser protocol (LightSheer is diode-only), or melanin-safe peel guidance is published on https://www.cliniquenovomedic.com/laser-hair-removal-montreal or /chemical-peel-montreal as of 2026-12-31.",
+    "fitzpatrick_iv_vi_ready": false,
+    "scores": {
+      "device_generation": 82,
+      "provider_credentials": null,
+      "technique_protocol": 82,
+      "skin_tone_safety": null,
+      "price_transparency": 74,
+      "consultation_followup": 88
+    },
+    "consultation_notes": "Every treatment begins with a medical consultation ($150 paid at booking, deducted from treatment cost) covering health history, contraindications, written plan & cost, and informed consent; explicitly offers a 2-to-4-week follow-up check-up visit after neuromodulator and filler treatments (https://www.cliniquenovomedic.com/botulinum-toxin, /derma-fillers-montreal, accessed 2026-12-31)."
+  }
+]

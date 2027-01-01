@@ -1,67 +1,200 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://clarteindex.ca/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://clarteindex.ca/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://clarteindex.ca/methodology/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://clarteindex.ca/montreal/laser-hair-removal/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/laser-hair-removal/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/epilation-laser/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/laser-hair-removal/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://clarteindex.ca/fr/montreal/epilation-laser/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/laser-hair-removal/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/epilation-laser/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/laser-hair-removal/"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://clarteindex.ca/montreal/rf-microneedling/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/rf-microneedling/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/microneedling-radiofrequence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/rf-microneedling/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://clarteindex.ca/fr/montreal/microneedling-radiofrequence/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/rf-microneedling/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/microneedling-radiofrequence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/rf-microneedling/"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://clarteindex.ca/montreal/injectables-neuromodulators/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/injectables-neuromodulators/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/injectables-neuromodulateurs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/injectables-neuromodulators/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://clarteindex.ca/fr/montreal/injectables-neuromodulateurs/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/injectables-neuromodulators/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/injectables-neuromodulateurs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/injectables-neuromodulators/"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://clarteindex.ca/montreal/bbl-ipl-photofacial/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/bbl-ipl-photofacial/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/photorajeunissement-bbl-ipl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/bbl-ipl-photofacial/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://clarteindex.ca/fr/montreal/photorajeunissement-bbl-ipl/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/bbl-ipl-photofacial/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/photorajeunissement-bbl-ipl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/bbl-ipl-photofacial/"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://clarteindex.ca/montreal/medical-facials-peels/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/medical-facials-peels/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/soins-medico-esthetiques-peelings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/medical-facials-peels/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://clarteindex.ca/fr/montreal/soins-medico-esthetiques-peelings/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/medical-facials-peels/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/soins-medico-esthetiques-peelings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/medical-facials-peels/"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://clarteindex.ca/montreal/dermal-fillers/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/dermal-fillers/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/agents-de-comblement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/dermal-fillers/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://clarteindex.ca/fr/montreal/agents-de-comblement/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/dermal-fillers/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/agents-de-comblement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/dermal-fillers/"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://clarteindex.ca/montreal/non-surgical-skin-tightening/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/non-surgical-skin-tightening/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/raffermissement-cutane-non-chirurgical/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/non-surgical-skin-tightening/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://clarteindex.ca/fr/montreal/raffermissement-cutane-non-chirurgical/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/non-surgical-skin-tightening/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/raffermissement-cutane-non-chirurgical/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/non-surgical-skin-tightening/"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://clarteindex.ca/montreal/laser-skin-resurfacing/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/laser-skin-resurfacing/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/resurfacage-laser/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/laser-skin-resurfacing/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://clarteindex.ca/fr/montreal/resurfacage-laser/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/laser-skin-resurfacing/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/resurfacage-laser/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/laser-skin-resurfacing/"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://clarteindex.ca/montreal/non-surgical-body-contouring/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/non-surgical-body-contouring/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/remodelage-corporel-non-chirurgical/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/non-surgical-body-contouring/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://clarteindex.ca/fr/montreal/remodelage-corporel-non-chirurgical/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/non-surgical-body-contouring/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/remodelage-corporel-non-chirurgical/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/non-surgical-body-contouring/"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://clarteindex.ca/montreal/collagen-biostimulators/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/collagen-biostimulators/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/biostimulateurs-collagene/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/collagen-biostimulators/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://clarteindex.ca/fr/montreal/biostimulateurs-collagene/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/collagen-biostimulators/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/biostimulateurs-collagene/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/collagen-biostimulators/"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://clarteindex.ca/montreal/medical-microneedling/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/medical-microneedling/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/micro-aiguillage-medical/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/medical-microneedling/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://clarteindex.ca/fr/montreal/micro-aiguillage-medical/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://clarteindex.ca/montreal/medical-microneedling/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://clarteindex.ca/fr/montreal/micro-aiguillage-medical/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://clarteindex.ca/montreal/medical-microneedling/"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>
@@ -137,11 +270,6 @@
   </url>
   <url>
     <loc>https://clarteindex.ca/clinics/clinique-novomedic/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://clarteindex.ca/clinics/sample-sponsored-spotlight/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
   </url>

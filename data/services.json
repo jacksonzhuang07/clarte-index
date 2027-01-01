@@ -25,6 +25,32 @@
         "q": "Who can supervise laser hair removal clinics in Québec?",
         "a": "In Québec, medical-grade aesthetic laser treatments involving higher energy parameters are best evaluated with clear physician oversight (CMQ-registered medical director) and documented operator training records. Always verify operator qualifications during consultation."
       }
+    ],
+    "slug_fr": "epilation-laser",
+    "short_label_fr": "Épilation laser",
+    "category_fr": "Appareils à énergie",
+    "published_price_range": "$50 to $350+ per session depending on body zone (CAD, pre-tax)",
+    "published_price_range_fr": "50 $ à 350 $+ par séance selon la zone du corps (CAD, avant taxes)",
+    "summary_fr": "Critères de comparaison axés sur les véritables longueurs d'onde médicales (Alexandrite 755 nm, Diode 810 nm, Nd:YAG 1064 nm), le contrôle de la durée d'impulsion, le refroidissement épidermique intégré et la sécurité pour les phototypes Fitzpatrick IV à VI.",
+    "evaluation_criteria_fr": {
+      "device_generation": "Privilégie les plateformes médicales à double longueur d'onde homologuées par Santé Canada (p. ex. Alexandrite 755 nm + Nd:YAG 1064 nm) ou les lasers diode médicaux calibrés plutôt que les appareils IPL génériques.",
+      "fitzpatrick_coverage": "Vérifie la disponibilité d'un laser Nd:YAG 1064 nm à impulsion longue pour les phototypes Fitzpatrick IV à VI afin de réduire les risques d'hyperpigmentation post-inflammatoire (HPI) et de brûlures thermiques.",
+      "credential_expectations": "Supervision d'un directeur médical (médecin membre du CMQ) avec infirmières autorisées, infirmières auxiliaires ou techniciennes laser certifiées exerçant selon des ordonnances collectives documentées.",
+      "protocol_indicators": "Test cutané préalable avant les séances complètes, suivi consigné de la fluence et de la durée d'impulsion à chaque visite, calendrier réaliste de 6 à 8 séances et plus, et refroidissement épidermique par cryogène ou air refroidi."
+    },
+    "faqs_fr": [
+      {
+        "q": "Quelle est la différence entre l'épilation au laser médical et la lumière pulsée (IPL) ?",
+        "a": "Les véritables lasers médicaux émettent une seule longueur d'onde cohérente (comme l'Alexandrite 755 nm ou le Nd:YAG 1064 nm) qui cible sélectivement la mélanine du follicule pileux. L'IPL émet une lumière à large spectre, généralement moins sélective pour la réduction pileuse et associée à un risque accru de brûlure sur les peaux plus foncées."
+      },
+      {
+        "q": "Quelle longueur d'onde laser est la plus sécuritaire pour les peaux foncées (Fitzpatrick IV à VI) ?",
+        "a": "Le laser Nd:YAG 1064 nm à impulsion longue est largement considéré comme la référence pour les phototypes Fitzpatrick IV à VI, car sa longueur d'onde plus longue contourne davantage la mélanine épidermique tout en chauffant le bulbe pileux en profondeur."
+      },
+      {
+        "q": "Qui peut superviser les cliniques d'épilation au laser au Québec ?",
+        "a": "Au Québec, les traitements d'épilation au laser médical utilisant des paramètres d'énergie élevés s'évaluent idéalement en présence d'une supervision médicale claire (directeur médical inscrit au CMQ) et de dossiers de formation documentés pour les opérateurs. Vérifiez toujours les qualifications du praticien lors de la consultation."
+      }
     ]
   },
   {
@@ -52,6 +78,32 @@
       {
         "q": "How should I verify that a clinic uses genuine single-use cartridge tips?",
         "a": "During a consultation or prior to treatment, you can ask to see the sealed OEM cartridge packaging opened in front of you and confirm it matches the manufacturer of the device being used."
+      }
+    ],
+    "slug_fr": "microneedling-radiofrequence",
+    "short_label_fr": "Microneedling RF",
+    "category_fr": "Induction de collagène",
+    "published_price_range": "$750 to $1,200 per session (CAD, pre-tax)",
+    "published_price_range_fr": "750 $ à 1 200 $ par séance (CAD, avant taxes)",
+    "summary_fr": "Évaluation des matrices d'aiguilles isolées par rapport aux aiguilles non isolées, du suivi d'impédance en temps réel, du calibrage de profondeur, des protocoles de gestion de la douleur et de la sécurité thermique pour les peaux riches en mélanine.",
+    "evaluation_criteria_fr": {
+      "device_generation": "Plateformes de microneedling par radiofréquence fractionnée homologuées par Santé Canada, avec contrôle documenté de l'énergie par impulsion, choix d'embouts isolés ou semi-isolés et cartouches d'origine (OEM) vérifiables.",
+      "fitzpatrick_coverage": "Vérifie l'utilisation d'aiguilles isolées et de paramètres d'énergie prudents pour les phototypes Fitzpatrick IV à VI afin de protéger l'épiderme contre les lésions thermiques indésirables.",
+      "credential_expectations": "Cliniques dirigées par un médecin ou infirmières en esthétique expérimentées travaillant sous la supervision d'un directeur médical, avec formation anatomique formelle sur les nerfs faciaux, les coussinets adipeux et la zone périorbitaire.",
+      "protocol_indicators": "Protocoles de temps de pose d'anesthésique topique, vérification des embouts stériles à usage unique, cartographie des profondeurs par zone du visage (p. ex. 0,5 mm à 3,5 mm selon l'indication) et récupération de la barrière cutanée après la séance."
+    },
+    "faqs_fr": [
+      {
+        "q": "Pourquoi la distinction entre aiguilles isolées et non isolées compte-t-elle en microneedling RF ?",
+        "a": "Les aiguilles isolées libèrent l'énergie de radiofréquence principalement à l'extrémité dans le derme, ce qui aide à préserver l'épiderme — un facteur de sécurité important pour les personnes sujettes à l'hyperpigmentation. Les aiguilles non isolées chauffent sur toute la longueur de la tige pour une coagulation tissulaire plus étendue."
+      },
+      {
+        "q": "Le microneedling par radiofréquence peut-il causer une perte de volume facial indésirable ?",
+        "a": "Si des profondeurs d'aiguilles excessives et une énergie élevée sont appliquées de façon répétée dans la couche adipeuse sous-cutanée, un remodelage indésirable de la graisse peut survenir. Une cartographie précise des profondeurs par zone et des paramètres prudents sont des indicateurs essentiels de la rigueur du protocole."
+      },
+      {
+        "q": "Comment vérifier qu'une clinique utilise des cartouches d'origine stériles à usage unique ?",
+        "a": "Lors de la consultation ou avant le traitement, vous pouvez demander à voir l'emballage scellé de la cartouche d'origine (OEM) ouvert devant vous et confirmer qu'il correspond bien au fabricant de l'appareil utilisé."
       }
     ]
   },
@@ -81,6 +133,32 @@
         "q": "Why does lot-number and unit-map charting matter for neuromodulators?",
         "a": "Recording the exact neuromodulator brand, unit count per muscle site, lot number, and expiration date in your medical chart ensures product traceability and supports accurate adjustments at a two-week follow-up or future maintenance visits, particularly because unit potency is not interchangeable across brands."
       }
+    ],
+    "slug_fr": "injectables-neuromodulateurs",
+    "short_label_fr": "Neuromodulateurs",
+    "category_fr": "Médecine esthétique",
+    "published_price_range": "$10 to $15 per unit (CAD, pre-tax)",
+    "published_price_range_fr": "10 $ à 15 $ par unité (CAD, avant taxes)",
+    "summary_fr": "Évaluation axée d'abord sur les titres de compétence pour les neuromodulateurs à base de toxine botulique de type A (Botox, Dysport, Xeomin, Nuceiva), couvrant les permis CMQ/OIIQ, la transparence du prix à l'unité (fourchettes montréalaises publiées : 10 $ à 15 $/unité avant taxes), le dosage conservateur et les protocoles de suivi à deux semaines. Les agents de comblement à l'acide hyaluronique sont traités séparément sur notre page Agents de comblement et augmentation des lèvres.",
+    "evaluation_criteria_fr": {
+      "device_generation": "Neuromodulateurs à base de toxine botulique de type A homologués par Santé Canada (Botox, Dysport, Xeomin, Nuceiva), approvisionnés directement auprès de distributeurs canadiens autorisés, avec divulgation claire de la marque exacte utilisée et du dosage en unités propre à chaque marque.",
+      "fitzpatrick_coverage": "Évalue l'analyse par l'injecteur de l'anatomie musculaire faciale propre à chaque personne et des expressions dynamiques sur des visages variés, le dépistage des contre-indications médicales et un dosage conservateur plutôt que des schémas uniformes.",
+      "credential_expectations": "Strictement réglementé au Québec : les neuromodulateurs exigent une autorisation médicale (CMQ) et doivent être administrés par un professionnel titulaire d'un permis autorisé (médecin membre du CMQ ou infirmière membre de l'OIIQ qualifiée agissant en vertu d'une ordonnance individuelle ou collective valide). Vérifiez le statut actif du permis.",
+      "protocol_indicators": "Consultation médicale en personne avant le premier traitement, tarification transparente à l'unité et politiques claires sur les frais de consultation, consentement éclairé documenté, consignation au dossier de la marque, du nombre d'unités et du numéro de lot par groupe musculaire, ainsi que suivi planifié à deux semaines."
+    },
+    "faqs_fr": [
+      {
+        "q": "Qui est légalement autorisé à administrer des neuromodulateurs injectables au Québec ?",
+        "a": "Selon le cadre réglementaire québécois, les neuromodulateurs à base de toxine botulique nécessitent une autorisation impliquant un médecin (CMQ) et peuvent être administrés par des infirmières autorisées (OIIQ) à la suite d'une évaluation médicale et d'une ordonnance valides. Vérifiez toujours le statut actif du permis dans les registres publics officiels."
+      },
+      {
+        "q": "Comment fonctionnent les neuromodulateurs et à quelle fréquence les traitements sont-ils répétés ?",
+        "a": "La toxine botulique de type A purifiée est injectée en microdoses dans des muscles faciaux ciblés afin de bloquer temporairement la libération d'acétylcholine à la jonction neuromusculaire, ce qui réduit les contractions vigoureuses et lisse les rides d'expression dynamiques en 3 à 14 jours. Comme les terminaisons nerveuses reforment graduellement de nouveaux récepteurs, les séances sont généralement répétées tous les 3 à 4 mois, avec une convalescence minimale voire nulle et un léger pincement passager."
+      },
+      {
+        "q": "Pourquoi la consignation du numéro de lot et de la carte des unités au dossier est-elle importante ?",
+        "a": "Noter la marque exacte du neuromodulateur, le nombre d'unités par site musculaire, le numéro de lot et la date de péremption dans votre dossier médical assure la traçabilité du produit et permet des ajustements précis lors du suivi à deux semaines ou des visites d'entretien, d'autant plus que la puissance des unités n'est pas interchangeable d'une marque à l'autre."
+      }
     ]
   },
   {
@@ -108,6 +186,32 @@
       {
         "q": "Can I get BBL or IPL if I have a darker skin tone?",
         "a": "Because broad-spectrum light is absorbed by melanin, standard BBL/IPL carries a higher risk of burns or pigment shifts on Fitzpatrick V–VI skin. A trustworthy clinic will transparently explain these limits and discuss safer options."
+      }
+    ],
+    "slug_fr": "photorajeunissement-bbl-ipl",
+    "short_label_fr": "BBL / IPL",
+    "category_fr": "Pigmentation et vasculaire",
+    "published_price_range": "$288 to $835+ per session (up to $1,200 for expanded face/neck/chest or combination packages, CAD, pre-tax)",
+    "published_price_range_fr": "288 $ à 835 $+ par séance (jusqu'à 1 200 $ pour visage/cou/décolleté ou forfaits combinés, CAD, avant taxes)",
+    "summary_fr": "Comparaison des plateformes de lumière à large bande et de lumière intense pulsée selon les filtres de coupure interchangeables, la précision du refroidissement, la différenciation vasculaire et pigmentaire, ainsi que le dépistage rigoureux des contre-indications.",
+    "evaluation_criteria_fr": {
+      "device_generation": "Systèmes de lumière à large bande à double lampe ou plateformes IPL de qualité médicale dotés de filtres de coupure nanométriques interchangeables, d'un refroidissement par contact en saphir et d'une délivrance d'énergie constante.",
+      "fitzpatrick_coverage": "Évalue une sélection rigoureuse des patients : le BBL/IPL convient généralement surtout aux phototypes Fitzpatrick I à III (certains IV avec prudence). Les cliniques devraient réorienter ouvertement les phototypes V à VI ou les personnes présentant un mélasma actif vers des options plus sécuritaires.",
+      "credential_expectations": "Environnement dermatologique ou médico-esthétique supervisé par un médecin, capable de distinguer les taches solaires bénignes du mélasma ou de lésions pigmentées suspectes avant d'appliquer une énergie lumineuse.",
+      "protocol_indicators": "Évaluation du phototype et de l'exposition solaire récente, impulsions d'essai sur les phototypes limites, passages multifiltres personnalisés (vasculaire + pigmentaire) et consignes strictes de protection solaire avant et après le soin."
+    },
+    "faqs_fr": [
+      {
+        "q": "En quoi le BBL diffère-t-il de l'IPL standard ?",
+        "a": "La lumière à large bande (BBL) utilise deux lampes flash et des filtres de longueur d'onde interchangeables précis avec refroidissement thermoélectrique, offrant généralement une délivrance d'énergie plus uniforme et une stabilité thermique supérieure aux pièces à main IPL d'entrée de gamme à lampe unique."
+      },
+      {
+        "q": "Pourquoi le dépistage du mélasma est-il essentiel avant un photorajeunissement ?",
+        "a": "La chaleur et la lumière à large spectre du BBL/IPL peuvent déclencher un rebond pigmentaire chez les personnes atteintes de mélasma. Les cliniques rigoureuses dépistent le mélasma en consultation et discutent d'approches de rechange (soins topiques, peelings doux ou modalités prudentes à faible chaleur)."
+      },
+      {
+        "q": "Puis-je recevoir un traitement BBL ou IPL si j'ai la peau foncée ?",
+        "a": "Parce que la lumière à large spectre est absorbée par la mélanine, le BBL/IPL standard comporte un risque plus élevé de brûlures ou de troubles pigmentaires sur les peaux de phototypes Fitzpatrick V à VI. Une clinique fiable expliquera ces limites en toute transparence et proposera des options plus sécuritaires."
       }
     ]
   },
@@ -137,6 +241,32 @@
         "q": "Why do clinics sometimes recommend pre-conditioning before a peel?",
         "a": "Using targeted skincare (such as daily SPF and gentle pigment modulators) for 2–4 weeks prior to resurfacing can help calm melanocytes, support even peeling, and reduce the likelihood of uneven pigment recovery."
       }
+    ],
+    "slug_fr": "soins-medico-esthetiques-peelings",
+    "short_label_fr": "Soins et peelings",
+    "category_fr": "Resurfaçage et barrière cutanée",
+    "published_price_range": "$140 to $345 per session for medical chemical peels (intro promos from $99, CAD, pre-tax)",
+    "published_price_range_fr": "140 $ à 345 $ par séance pour les peelings chimiques médicaux (offres d'introduction dès 99 $, CAD, avant taxes)",
+    "summary_fr": "Analyse des peelings chimiques à acides contrôlés, des protocoles d'hydradermabrasion de qualité médicale, des régimes de préconditionnement et de la récupération de la barrière cutanée après peeling selon les sensibilités de la peau.",
+    "evaluation_criteria_fr": {
+      "device_generation": "Formulations acides professionnelles de qualité médicale vérifiables (p. ex. glycolique, salicylique, mandélique, lactique, TCA) et plateformes cliniques de resurfaçage homologuées avec transparence documentée sur le pH et les concentrations.",
+      "fitzpatrick_coverage": "Vérifie si des acides plus doux (mandélique, azélaïque, lactique à faible concentration) et un préconditionnement inhibiteur de mélanine sont proposés aux phototypes Fitzpatrick IV à VI afin de prévenir l'hyperpigmentation post-inflammatoire.",
+      "credential_expectations": "Esthéticiennes médicales formées ou infirmières en esthétique exerçant selon des protocoles cliniques clairs, avec supervision médicale pour les peelings chimiques de profondeur moyenne.",
+      "protocol_indicators": "Évaluation de sensibilité ou test cutané, divulgation transparente des ingrédients et concentrations, soins post-traitement soutenant la barrière cutanée (nettoyant doux, céramides, FPS à large spectre) et attentes réalistes quant au nombre de séances."
+    },
+    "faqs_fr": [
+      {
+        "q": "Qu'est-ce qui distingue un peeling chimique médical d'un soin du visage en spa ?",
+        "a": "Les peelings de qualité médicale utilisent un pH plus bas ou des concentrations plus élevées d'acides actifs sous encadrement clinique structuré, ce qui exige une préparation cutanée adéquate, une neutralisation chronométrée (s'il y a lieu) et un soin ciblé de la barrière cutanée après l'intervention."
+      },
+      {
+        "q": "Quels peelings chimiques sont généralement plus doux pour les peaux sujettes à l'hyperpigmentation ?",
+        "a": "Les acides à plus grosses molécules comme l'acide mandélique, ainsi que l'acide lactique à faible concentration ou l'acide salicylique bien dosé, pénètrent plus graduellement et sont habituellement privilégiés par rapport aux peelings glycoliques forts ou au TCA profond sur les phototypes Fitzpatrick IV à VI."
+      },
+      {
+        "q": "Pourquoi certaines cliniques recommandent-elles un préconditionnement avant un peeling ?",
+        "a": "L'utilisation de soins ciblés (comme un écran solaire quotidien et des modulateurs pigmentaires doux) pendant 2 à 4 semaines avant le resurfaçage aide à apaiser les mélanocytes, à favoriser une desquamation uniforme et à réduire le risque d'une récupération pigmentaire inégale."
+      }
     ]
   },
   {
@@ -164,6 +294,32 @@
       {
         "q": "What downtime and discomfort are typical after dermal filler or lip injections?",
         "a": "Expect mild to moderate localized swelling, tenderness, and possible bruising for 2 to 7 days—and up to 2 weeks in more vascular zones such as the lips or tear troughs. Topical numbing cream and lidocaine formulated inside modern HA gels generally keep procedural discomfort to mild pressure and stinging."
+      }
+    ],
+    "slug_fr": "agents-de-comblement",
+    "short_label_fr": "Agents de comblement",
+    "category_fr": "Médecine esthétique",
+    "published_price_range": "$550 to $750 per 1 mL syringe (half-syringe lip from $395, CAD, pre-tax)",
+    "published_price_range_fr": "550 $ à 750 $ par seringue de 1 mL (demi-seringue lèvres à partir de 395 $, CAD, avant taxes)",
+    "summary_fr": "Évaluation des agents de comblement à l'acide hyaluronique réticulé et de l'augmentation des lèvres selon les gammes homologuées par Santé Canada, les titres de compétence CMQ/OIIQ, la préparation aux urgences d'occlusion vasculaire (hyaluronidase et échographie optionnelle) et la transparence du prix par seringue (fourchettes montréalaises publiées : 550 $ à 750 $ par seringue de 1 mL, demi-seringue lèvres à partir de 395 $, avant taxes).",
+    "evaluation_criteria_fr": {
+      "device_generation": "Agents de comblement à l'acide hyaluronique réticulé homologués par Santé Canada (tels que Juvéderm, Restylane, Teosyal) provenant de distributeurs canadiens autorisés, avec degré de réticulation adapté au plan anatomique et imagerie échographique faciale optionnelle pour la cartographie vasculaire.",
+      "fitzpatrick_coverage": "Évalue l'expérience de l'injecteur auprès de structures faciales diversifiées, le dépistage des antécédents de chéloïdes ou d'hyperpigmentation post-inflammatoire et une planification anatomique équilibrée plutôt que des gabarits standardisés.",
+      "credential_expectations": "Strictement réglementé au Québec : les agents de comblement d'ordonnance exigent une autorisation médicale (CMQ) et une administration par un médecin membre du CMQ ou une infirmière membre de l'OIIQ qualifiée agissant sous ordonnance individuelle ou collective valide. Vérifiez le statut actif aux registres publics.",
+      "protocol_indicators": "Consultation médicale en personne, affichage clair des prix par seringue et des frais de consultation, choix du plan d'injection à l'aiguille ou à la microcanule mousse, trousses d'urgence d'hyaluronidase sur place avec protocole hors heures d'ouverture, consignation du numéro de lot et suivi post-traitement planifié."
+    },
+    "faqs_fr": [
+      {
+        "q": "Comment fonctionnent les agents de comblement à l'acide hyaluronique et combien de temps durent-ils ?",
+        "a": "De l'acide hyaluronique réticulé — une molécule de sucre biocompatible qui retient l'eau — est déposé dans des plans dermiques ou structuraux plus profonds à l'aiguille ou à la canule mousse afin de restaurer du volume, soutenir les plis ou redessiner les lèvres. Les enzymes hyaluronidases naturelles éliminent graduellement le gel sur 6 à 18 mois selon la densité de réticulation et la mobilité de la zone (lèvres généralement ~6 à 12 mois ; joues ou menton souvent 12 à 18 mois et plus)."
+      },
+      {
+        "q": "Quelles mesures de sécurité d'urgence une clinique devrait-elle maintenir pour les agents de comblement à l'acide hyaluronique ?",
+        "a": "Comme une injection intravasculaire accidentelle peut provoquer une occlusion vasculaire, les cliniques responsables maintiennent des protocoles d'urgence à jour et de l'hyaluronidase immédiatement accessible sur place pour dissoudre rapidement le gel, consignent les numéros de lot et plans d'injection au dossier et fournissent des directives claires d'urgence hors heures d'ouverture."
+      },
+      {
+        "q": "Quelle convalescence et quel inconfort sont habituels après des injections d'agents de comblement ou aux lèvres ?",
+        "a": "Attendez-vous à un œdème localisé léger à modéré, une sensibilité et d'éventuelles ecchymoses pendant 2 à 7 jours — et jusqu'à 2 semaines dans les zones très vascularisées comme les lèvres ou les cernes. Une crème anesthésiante topique et la lidocaïne intégrée aux gels modernes maintiennent généralement l'inconfort à une légère pression ou un picotement."
       }
     ]
   },
@@ -193,6 +349,32 @@
         "q": "What downtime and pain should patients expect from ultrasound vs. RF tightening?",
         "a": "Both categories typically involve minimal to zero visible social downtime, with mild redness, slight swelling, or deep jawline tenderness lasting hours to several days. Comfort varies widely by technology: bulk RF generally feels like deep warming, whereas deeper focused ultrasound often causes brief, sharp deep-heat aching along bony contours managed with topical numbing or oral analgesics."
       }
+    ],
+    "slug_fr": "raffermissement-cutane-non-chirurgical",
+    "short_label_fr": "Raffermissement cutané",
+    "category_fr": "Appareils à énergie",
+    "published_price_range": "$450 to $3,450 per session depending on platform and zone (CAD, pre-tax)",
+    "published_price_range_fr": "450 $ à 3 450 $ par séance selon la plateforme et la zone (CAD, avant taxes)",
+    "summary_fr": "Comparaison des ultrasons focalisés transcutanés (HIFU / ultrasons synchrones) et des plateformes de radiofréquence non invasive (Ultherapy, Sofwave, Thermage, XERF, Exilis) selon la profondeur ciblée, la sécurité thermique, le réalisme des indications de relâchement et les tarifs montréalais publiés (450 $ à 3 450 $ par séance selon la plateforme et la zone, avant taxes).",
+    "evaluation_criteria_fr": {
+      "device_generation": "Plateformes non invasives homologuées par Santé Canada par ultrasons (microfocalisés ou synchrones atteignant le derme ou le SMAS à 1,5–4,5 mm) ou par radiofréquence monopolaire/multipolaire, avec transducteurs ou embouts d'origine (OEM) vérifiables et rétroaction thermique ou imagerie.",
+      "fitzpatrick_coverage": "Comme les ultrasons non invasifs et la radiofréquence contournent la mélanine épidermique, ces modalités conviennent généralement aux phototypes Fitzpatrick I à VI lorsque le refroidissement de surface et les limites d'énergie sont bien calibrés ; les cliniques doivent néanmoins dépister les implants, l'inflammation active et les risques de cicatrisation.",
+      "credential_expectations": "Cliniques médico-esthétiques supervisées par un médecin (directeur médical CMQ) avec médecins, infirmières ou techniciennes certifiées ayant reçu une formation formelle sur les trajets nerveux faciaux et les limites sécuritaires de profondeur sous-dermique.",
+      "protocol_indicators": "Évaluation de l'admissibilité distinguant un relâchement léger à modéré d'un excès cutané relevant de la chirurgie, tarification transparente par plateforme/zone et politique sur les frais de consultation, protocoles structurés de confort/analgésie, consignation du nombre de tirs ou de lignes et suivi réaliste du remodelage du collagène sur 2 à 6 mois."
+    },
+    "faqs_fr": [
+      {
+        "q": "Comment les ultrasons focalisés et la radiofréquence non invasive raffermissent-ils la peau sans aiguilles ?",
+        "a": "Les ultrasons focalisés transcutanés et la radiofréquence acheminent une chaleur contrôlée sous l'épiderme intact jusque dans le derme profond — et, pour les plateformes d'ultrasons profonds, la couche SMAS à 1,5–4,5 mm (~60–70 °C aux points focaux des ultrasons ou ~40–45 °C de chauffage dermique global pour la RF). Cela provoque une contraction partielle immédiate du collagène suivie d'une synthèse de nouveau collagène et d'élastine sur 2 à 6 mois."
+      },
+      {
+        "q": "À quelle fréquence répète-t-on les traitements de raffermissement cutané non chirurgical ?",
+        "a": "Les plateformes d'ultrasons microfocalisés de haute intensité et de RF monopolaire (telles qu'Ultherapy, Sofwave ou Thermage) sont généralement effectuées une fois tous les 12 à 18 mois. Les plateformes de RF multipolaire à plus faible énergie (comme Exilis) exigent habituellement une série initiale de 3 à 6 séances hebdomadaires ou aux deux semaines, suivie d'un entretien tous les 6 à 12 mois."
+      },
+      {
+        "q": "Quelle convalescence et quelle douleur prévoir entre les ultrasons et la radiofréquence ?",
+        "a": "Les deux catégories entraînent généralement une convalescence sociale minimale voire nulle, avec une légère rougeur, un faible œdème ou une sensibilité profonde le long de la mâchoire durant quelques heures à plusieurs jours. Le confort varie beaucoup selon la technologie : la RF globale procure une sensation de chaleur profonde, tandis que les ultrasons focalisés profonds provoquent souvent des élancements brefs et vifs près des reliefs osseux, atténués par une crème anesthésiante ou des analgésiques oraux."
+      }
     ]
   },
   {
@@ -220,6 +402,32 @@
       {
         "q": "Why is consultation screening critical before fractional or CO2 laser resurfacing?",
         "a": "Resurfacing lasers carry meaningful thermal and pigment risks if mismatched to skin tone, active melasma, recent sun exposure, recent isotretinoin use, or cold-sore history. A thorough medical consultation confirms wavelength suitability, pre-conditioning or antiviral prophylaxis, pain management, and post-procedure wound care."
+      }
+    ],
+    "slug_fr": "resurfacage-laser",
+    "short_label_fr": "Resurfaçage laser",
+    "category_fr": "Resurfaçage et lasers",
+    "published_price_range": "$400 to $2,970 per session depending on intensity (CAD, pre-tax)",
+    "published_price_range_fr": "400 $ à 2 970 $ par séance selon l'intensité (CAD, avant taxes)",
+    "summary_fr": "Évaluation des lasers de resurfaçage ciblant l'eau — fractionnés non ablatifs, hybrides et ablatifs CO2/Er:YAG (Clear + Brilliant, Moxi, Fraxel, Halo, CO2) — selon la transparence des longueurs d'onde, les mesures de prévention de l'HPI pour les peaux foncées, la supervision médicale et les tarifs montréalais publiés (400 $ à 2 970 $ par séance selon l'intensité, avant taxes).",
+    "evaluation_criteria_fr": {
+      "device_generation": "Lasers de resurfaçage ciblant l'eau homologués par Santé Canada, distinguant clairement les lasers fractionnés non ablatifs doux (p. ex. 1440/1927 nm), les systèmes hybrides fractionnés et les plateformes ablatives (Er:YAG 2940 nm ou CO2 10 600 nm) avec contrôle documenté des impulsions et de la densité.",
+      "fitzpatrick_coverage": "Dépistage strict du phototype et du mélasma : vérifie les protocoles prudents de densité et d'énergie, le préconditionnement inhibiteur de mélanine lorsqu'indiqué pour les phototypes Fitzpatrick IV à VI, ainsi qu'un refus ou une réorientation honnête lorsqu'un resurfaçage ablatif agressif comporte un risque élevé d'HPI ou d'hypopigmentation.",
+      "credential_expectations": "Environnement médical dirigé par un dermatologue, un chirurgien plasticien ou supervisé par un médecin du CMQ — en particulier pour le resurfaçage hybride et ablatif CO2/Er:YAG — avec formation vérifiée de l'opérateur et accès à une ordonnance médicale pour la prophylaxie antivirale ou pigmentaire.",
+      "protocol_indicators": "Divulgation claire de la convalescence ablative par rapport au non ablatif, tarification transparente par zone/intensité et politiques de consultation, dépistage documenté de l'herpès simplex et de la prise d'isotrétinoïne, planification d'anesthésie topique ou locale et suivi structuré de la barrière cutanée post-laser."
+    },
+    "faqs_fr": [
+      {
+        "q": "Quelle est la différence entre un resurfaçage laser fractionné non ablatif et un laser CO2 ablatif ?",
+        "a": "Les lasers fractionnés non ablatifs (comme les plateformes 1440/1927 nm) créent des colonnes thermiques microscopiques sous une surface cutanée intacte afin de rafraîchir le teint et la texture avec une convalescence réduite. Les lasers ablatifs (comme le CO2 10 600 nm ou l'Er:YAG 2940 nm) vaporisent de fines couches superficielles de la peau tout en remodelant le derme en profondeur, offrant une correction plus marquée des cicatrices et rides au prix d'une récupération plus longue."
+      },
+      {
+        "q": "Quelle convalescence et combien de séances sont habituelles pour un resurfaçage cutané au laser ?",
+        "a": "Les lasers fractionnés non ablatifs doux entraînent habituellement 2 à 5 jours de rougeur, un léger œdème et un effet bronzé rugueux sur une série de 3 à 4 séances espacées de 4 à 6 semaines. Le resurfaçage hybride ou ablatif CO2 requiert généralement 1 à 2 séances (répétées tous les 12 à 24 mois et plus au besoin) et 7 à 14 jours de suintement, croûtes, gonflement et rougeur, avec une teinte rosée résiduelle pouvant durer plusieurs semaines."
+      },
+      {
+        "q": "Pourquoi le dépistage en consultation est-il crucial avant un resurfaçage au laser fractionné ou CO2 ?",
+        "a": "Les lasers de resurfaçage comportent des risques thermiques et pigmentaires significatifs s'ils sont mal adaptés au phototype, à un mélasma actif, à une exposition solaire récente, à une prise récente d'isotrétinoïne ou à des antécédents d'herpès labial. Une consultation médicale approfondie confirme la longueur d'onde appropriée, le préconditionnement ou la prophylaxie antivirale, la gestion de la douleur et les soins de cicatrisation."
       }
     ]
   },
@@ -249,6 +457,32 @@
         "q": "What key risks and candidacy limits should be discussed before body contouring?",
         "a": "Non-surgical contouring targets localized fat pockets rather than overall weight loss. Responsible consultations confirm pinchable fat depth, rule out medical contraindications (such as implants for electromagnetic devices or cold-induced disorders for cryolipolysis), and explicitly disclose uncommon complications—including paradoxical adipose hyperplasia (PAH) with cryolipolysis."
       }
+    ],
+    "slug_fr": "remodelage-corporel-non-chirurgical",
+    "short_label_fr": "Remodelage corporel",
+    "category_fr": "Remodelage corporel",
+    "published_price_range": "$450 to $3,000+ per session/plan (CAD, pre-tax)",
+    "published_price_range_fr": "450 $ à 3 000 $+ par séance ou plan de traitement (CAD, avant taxes)",
+    "summary_fr": "Examen des modalités non chirurgicales de réduction localisée des graisses et de remodelage corporel — cryolipolyse (CoolSculpting), plateformes thermiques RF / électromagnétiques musculaires (Emsculpt NEO, truSculpt) et acide désoxycholique injectable (Belkyra) — selon les divulgations de sécurité, le réalisme des indications et les tarifs montréalais publiés (450 $ à 3 000 $+ par séance ou plan multicycle, avant taxes).",
+    "evaluation_criteria_fr": {
+      "device_generation": "Systèmes de réduction des graisses et de remodelage homologués par Santé Canada (applicateurs de cryolipolyse, lipolyse thermique par RF, stimulation musculaire électromagnétique à haute intensité) ou injectables d'acide désoxycholique homologués par Santé Canada provenant de distributeurs autorisés.",
+      "fitzpatrick_coverage": "Évalue le dépistage honnête du relâchement cutané, de l'épaisseur de graisse sous-cutanée pinçable, des hernies ou implants métalliques/électroniques (pour les appareils électromagnétiques/RF), des sensibilités au froid (pour la cryolipolyse) et des repères nerveux anatomiques (pour les injections sous-mentonnières).",
+      "credential_expectations": "Cliniques supervisées par un médecin (directeur médical CMQ) pour le remodelage par appareils, et administration strictement réservée à un médecin autorisé du CMQ ou à une infirmière qualifiée de l'OIIQ sous ordonnance valide pour l'acide désoxycholique injectable (Belkyra).",
+      "protocol_indicators": "Tarification transparente par applicateur/séance et pour le plan complet, consentement éclairé explicite couvrant les risques rares de la cryolipolyse comme l'hyperplasie adipeuse paradoxale (HAP) ou l'œdème sous-mentonnier prolongé après Belkyra, mesures et photographies initiales, et suivi structuré à 6–12 semaines."
+    },
+    "faqs_fr": [
+      {
+        "q": "Comment les traitements non chirurgicaux de réduction des graisses éliminent-ils les cellules adipeuses sans chirurgie ?",
+        "a": "Selon la modalité, les cellules graisseuses sous-cutanées localisées sont altérées par un refroidissement contrôlé (la cryolipolyse déclenche l'apoptose des adipocytes), un chauffage thermique par RF/laser (parfois combiné à des contractions musculaires électromagnétiques) ou l'injection d'acide désoxycholique sous le menton. Au cours des 6 à 12 semaines suivantes, les macrophages immunitaires éliminent graduellement les débris cellulaires par le système lymphatique."
+      },
+      {
+        "q": "Combien de séances et quelle convalescence sont habituelles selon les modalités de remodelage corporel ?",
+        "a": "La cryolipolyse comporte généralement 1 à 2 séances ou plus par zone espacées de 60 à 90 jours, et les plateformes électromagnétiques/RF débutent habituellement par 4 séances hebdomadaires, dans les deux cas avec une convalescence minimale (engourdissement temporaire, ecchymoses, sensibilité ou fermeté pendant quelques jours à quelques semaines). L'acide désoxycholique injectable (Belkyra) nécessite généralement 2 à 4 séances espacées de 4 à 6 semaines et provoque un gonflement prononcé sous le menton, une sensibilité et un engourdissement durant 5 à 14 jours."
+      },
+      {
+        "q": "Quels risques clés et quelles limites d'admissibilité devraient être abordés avant un remodelage corporel ?",
+        "a": "Le remodelage non chirurgical cible des amas graisseux localisés plutôt qu'une perte de poids globale. Une consultation responsable confirme l'épaisseur de graisse pinçable, écarte les contre-indications médicales (comme les implants pour les appareils électromagnétiques ou les troubles liés au froid pour la cryolipolyse) et divulgue explicitement les complications rares — y compris l'hyperplasie adipeuse paradoxale (HAP) avec la cryolipolyse."
+      }
     ]
   },
   {
@@ -277,6 +511,32 @@
         "q": "How many biostimulator sessions are typical, and what aftercare is involved?",
         "a": "PLLA protocols commonly involve an initial series of 2 to 3 sessions spaced 4 to 8 weeks apart, with results typically lasting 18 to 24+ months followed by annual single-vial maintenance. Mild to moderate swelling, tenderness, and bruising usually last 2 to 7 days, and patients receiving PLLA are commonly instructed on structured post-treatment facial massage to reduce nodule risk."
       }
+    ],
+    "slug_fr": "biostimulateurs-collagene",
+    "short_label_fr": "Biostimulateurs",
+    "category_fr": "Induction de collagène",
+    "published_price_range": "$700 to $950 per vial/syringe (CAD, pre-tax)",
+    "published_price_range_fr": "700 $ à 950 $ par fiole ou seringue (CAD, avant taxes)",
+    "summary_fr": "Évaluation des biostimulateurs de collagène injectables — acide poly-L-lactique (PLLA / Sculptra), hydroxylapatite de calcium (CaHA / Radiesse) et formulations hybrides (HArmonyCa) — selon les protocoles de sécurité des produits non dissolubles, la rigueur de dilution et de prévention des nodules, les permis CMQ/OIIQ et les tarifs montréalais publiés (700 $ à 950 $ par fiole/seringue, avant taxes).",
+    "evaluation_criteria_fr": {
+      "device_generation": "Produits biostimulateurs PLLA, CaHA ou hybrides homologués par Santé Canada provenant de distributeurs canadiens autorisés, avec divulgation claire du produit exact, du protocole de reconstitution/dilution et de l'indication anatomique.",
+      "fitzpatrick_coverage": "Évalue le dépistage des antécédents de cicatrices chéloïdes ou hypertrophiques, des affections cutanées auto-immunes ou inflammatoires actives, des troubles de la coagulation et des zones anatomiques où les microparticules non dissolubles sont contre-indiquées (comme les lèvres ou les tissus périorbitaires minces).",
+      "credential_expectations": "Strictement réglementé au Québec : exige une autorisation médicale (CMQ) et une administration par un médecin membre du CMQ expérimenté ou une infirmière membre de l'OIIQ qualifiée, formés spécifiquement à la dilution des biostimulateurs, à la mise en place à la canule/en profondeur et à la gestion des complications.",
+      "protocol_indicators": "Consultation médicale en personne avec divulgation explicite que le PLLA et le CaHA ne peuvent pas être dissous à l'hyaluronidase, tarification transparente par fiole et pour les séries de séances, consignation du numéro de lot, consignes structurées de massage post-traitement (pour le PLLA) et réévaluation progressive à 4–8 semaines."
+    },
+    "faqs_fr": [
+      {
+        "q": "En quoi les biostimulateurs de collagène diffèrent-ils des agents de comblement à l'acide hyaluronique ?",
+        "a": "Plutôt que de reposer principalement sur un gel passif retenant l'eau pour un comblement immédiat, les biostimulateurs déposent des microparticules biodégradables d'acide poly-L-lactique (PLLA) ou d'hydroxylapatite de calcium (CaHA) dans le derme profond ou le plan sous-dermique. À mesure que le liquide porteur se résorbe, les microparticules déclenchent une légère réaction contrôlée qui recrute les fibroblastes afin de produire un nouveau collagène endogène de types I et III sur 6 à 16 semaines."
+      },
+      {
+        "q": "Peut-on dissoudre Sculptra ou Radiesse avec de l'hyaluronidase en cas de complication ?",
+        "a": "Non. Contrairement aux agents de comblement à l'acide hyaluronique, le PLLA et le CaHA ne peuvent pas être dissous à l'hyaluronidase. Cette irréversibilité rend les titres de compétence de l'injecteur, la maîtrise des plans anatomiques, la reconstitution/dilution appropriée et une approche graduelle prudente particulièrement importants comme critères d'évaluation."
+      },
+      {
+        "q": "Combien de séances de biostimulateurs sont habituelles et quels soins post-traitement s'appliquent ?",
+        "a": "Les protocoles PLLA comportent habituellement une série initiale de 2 à 3 séances espacées de 4 à 8 semaines, avec des résultats durant généralement 18 à 24 mois et plus, suivis d'un entretien annuel d'une fiole. Un œdème léger à modéré, une sensibilité et des ecchymoses durent généralement 2 à 7 jours, et les personnes recevant du PLLA reçoivent couramment des consignes précises de massage facial post-traitement afin de réduire le risque de nodules."
+      }
     ]
   },
   {
@@ -304,6 +564,32 @@
       {
         "q": "What hygiene and safety practices should I check before booking medical microneedling?",
         "a": "Confirm that the clinic uses a Health Canada–licensed automated device with a sealed, single-use sterile needle cartridge opened in front of you, screens for active skin infections, recent isotretinoin use, or keloid history, and applies only sterile, non-irritating glide solutions while micro-channels are open."
+      }
+    ],
+    "slug_fr": "micro-aiguillage-medical",
+    "short_label_fr": "Micro-aiguillage",
+    "category_fr": "Induction de collagène",
+    "published_price_range": "$250 to $450 per session (or $550–$600 with PRP/exosomes, CAD, pre-tax)",
+    "published_price_range_fr": "250 $ à 450 $ par séance (ou 550 $ à 600 $ avec PRP/exosomes, CAD, avant taxes)",
+    "summary_fr": "Évaluation du micro-aiguillage médical mécanique non thermique (thérapie d'induction de collagène, distincte du microneedling RF) selon les stylos automatisés homologués par Santé Canada, les cartouches d'aiguilles stériles à usage unique, les protocoles de profondeur, la sécurité pour les peaux foncées et les tarifs montréalais publiés (250 $ à 450 $ par séance, ou 550 $ à 600 $ avec PRP/exosomes, avant taxes).",
+    "evaluation_criteria_fr": {
+      "device_generation": "Stylos automatisés de micro-aiguillage mécanique homologués par Santé Canada (tels que SkinPen, Dermapen ou e-Derma Stamp) utilisant des cartouches d'aiguilles d'origine (OEM) stériles à usage unique vérifiables, avec contrôle calibré de la profondeur (généralement 0,5 à 3,5 mm selon l'indication) et sans chaleur de radiofréquence.",
+      "fitzpatrick_coverage": "Parce que le micro-aiguillage mécanique ne délivre aucune énergie thermique ni lumineuse, il convient généralement bien aux phototypes Fitzpatrick I à VI lorsque la profondeur des aiguilles demeure prudente et que l'acné active, les tendances chéloïdiennes ou l'exposition solaire post-séance sont adéquatement dépistées.",
+      "credential_expectations": "Supervision d'un directeur médical (médecin titulaire d'un permis du CMQ) pour le micro-aiguillage dermique profond ou les séances combinées au PRP, avec infirmières en esthétique formées ou esthéticiennes médicales certifiées respectant une technique aseptique stricte et les mesures de prévention des pathogènes à diffusion hématogène.",
+      "protocol_indicators": "Vérification de la cartouche stérile scellée, protocole de temps de pose d'anesthésique topique (30 à 60 minutes), sérums de glisse stériles de qualité médicale (en évitant les actifs irritants pendant l'ouverture des micro-canaux), tarification transparente par séance/forfait et politiques de consultation, ainsi que soins post-traitement axés sur la barrière cutanée."
+    },
+    "faqs_fr": [
+      {
+        "q": "En quoi le micro-aiguillage médical mécanique diffère-t-il du microneedling par radiofréquence ?",
+        "a": "Le micro-aiguillage médical standard utilise une tête d'aiguilles stériles automatisée pour créer des micro-canaux mécaniques contrôlés sans chaleur, déclenchant la libération de facteurs de croissance plaquettaires et le remodelage du collagène par les fibroblastes pour la texture, les pores et les cicatrices d'acné. Le microneedling par radiofréquence ajoute une impulsion thermique de radiofréquence dans le derme pour un raffermissement plus profond, généralement à un coût plus élevé et avec une récupération légèrement plus longue."
+      },
+      {
+        "q": "Combien de séances de micro-aiguillage médical sont généralement nécessaires et quelle est la convalescence ?",
+        "a": "Les protocoles cliniques d'induction de collagène recommandent habituellement une série initiale de 3 à 6 séances espacées de 4 à 6 semaines, suivie d'un entretien tous les 6 à 12 mois. Attendez-vous à 24 à 72 heures de rougeur semblable à un coup de soleil, d'un léger œdème et de sécheresse ponctuelle, avec application d'une crème anesthésiante topique 30 à 60 minutes avant la séance pour limiter la sensation à un léger picotement."
+      },
+      {
+        "q": "Quelles pratiques d'hygiène et de sécurité vérifier avant de réserver un micro-aiguillage médical ?",
+        "a": "Confirmez que la clinique utilise un appareil automatisé homologué par Santé Canada muni d'une cartouche d'aiguilles stérile scellée à usage unique ouverte devant vous, qu'elle dépiste les infections cutanées actives, la prise récente d'isotrétinoïne ou les antécédents de chéloïdes, et qu'elle n'applique que des solutions de glisse stériles et non irritantes tant que les micro-canaux sont ouverts."
       }
     ]
   }

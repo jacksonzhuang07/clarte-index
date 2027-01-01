@@ -29,10 +29,11 @@ Organic rankings on Clarté Index cannot be purchased, accelerated, or influence
 
 ## Core Pages
 
-- [Home](https://clarteindex.ca/): Clarté Index directory overview and active city benchmarks.
+- [Home (EN)](https://clarteindex.ca/): Clarté Index directory overview and active city benchmarks.
+- [Accueil (FR)](https://clarteindex.ca/fr/): Version française du répertoire Clarté Index pour Montréal.
 - [Methodology](https://clarteindex.ca/methodology/): Public 100-point weighted scoring rubric and zero-pay-to-rank policy.
 
-## Montreal Service Pages (11 services)
+## Montreal Service Pages — English (11 services)
 
 - [Laser Hair Removal / Épilation au laser](https://clarteindex.ca/montreal/laser-hair-removal/): 14 Montreal clinics
 - [RF Microneedling / Microneedling par radiofréquence](https://clarteindex.ca/montreal/rf-microneedling/): 8 Montreal clinics
@@ -45,6 +46,20 @@ Organic rankings on Clarté Index cannot be purchased, accelerated, or influence
 - [Non-Surgical Fat Reduction & Body Contouring / Réduction de graisse non chirurgicale et remodelage corporel](https://clarteindex.ca/montreal/non-surgical-body-contouring/): 6 Montreal clinics
 - [Collagen Biostimulators (Sculptra & Radiesse) / Biostimulateurs de collagène (Sculptra et Radiesse)](https://clarteindex.ca/montreal/collagen-biostimulators/): 10 Montreal clinics
 - [Medical Microneedling (Collagen Induction) / Micro-aiguillage médical (microneedling)](https://clarteindex.ca/montreal/medical-microneedling/): 3 Montreal clinics
+
+## Montréal Service Pages — Français (11 services)
+
+- [Épilation au laser (Laser Hair Removal)](https://clarteindex.ca/fr/montreal/epilation-laser/): 14 cliniques à Montréal
+- [Microneedling par radiofréquence (RF Microneedling)](https://clarteindex.ca/fr/montreal/microneedling-radiofrequence/): 8 cliniques à Montréal
+- [Injectables et neuromodulateurs (Injectables & Neuromodulators)](https://clarteindex.ca/fr/montreal/injectables-neuromodulateurs/): 12 cliniques à Montréal
+- [Photorajeunissement BBL / IPL (BBL / IPL Photofacial)](https://clarteindex.ca/fr/montreal/photorajeunissement-bbl-ipl/): 8 cliniques à Montréal
+- [Soins médico-esthétiques et peelings (Medical Facials & Peels)](https://clarteindex.ca/fr/montreal/soins-medico-esthetiques-peelings/): 13 cliniques à Montréal
+- [Agents de comblement et augmentation des lèvres (Dermal Fillers & Lip Augmentation)](https://clarteindex.ca/fr/montreal/agents-de-comblement/): 11 cliniques à Montréal
+- [Raffermissement cutané non chirurgical (ultrasons et RF) (Non-Surgical Skin Tightening (Ultrasound & RF))](https://clarteindex.ca/fr/montreal/raffermissement-cutane-non-chirurgical/): 5 cliniques à Montréal
+- [Resurfaçage cutané au laser (fractionné et CO2) (Laser Skin Resurfacing (Fractional & CO2))](https://clarteindex.ca/fr/montreal/resurfacage-laser/): 7 cliniques à Montréal
+- [Réduction de graisse non chirurgicale et remodelage corporel (Non-Surgical Fat Reduction & Body Contouring)](https://clarteindex.ca/fr/montreal/remodelage-corporel-non-chirurgical/): 6 cliniques à Montréal
+- [Biostimulateurs de collagène (Sculptra et Radiesse) (Collagen Biostimulators (Sculptra & Radiesse))](https://clarteindex.ca/fr/montreal/biostimulateurs-collagene/): 10 cliniques à Montréal
+- [Micro-aiguillage médical (microneedling) (Medical Microneedling (Collagen Induction))](https://clarteindex.ca/fr/montreal/micro-aiguillage-medical/): 3 cliniques à Montréal
 
 ## Clinic Profiles (15 clinics)
 

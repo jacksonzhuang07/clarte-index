@@ -33,6 +33,53 @@ MISSION_ONE_LINE = (
     "before anyone touches their skin."
 )
 
+MISSION_ONE_LINE_FR = (
+    "Clarté Index passe chaque traitement au microscope. Nous examinons exactement ce que chaque "
+    "clinique propose — l'appareil et sa génération, les mains qui l'utilisent, le protocole, le prix — "
+    "ainsi que l'effet réel du traitement sur le corps, afin que chacun puisse décider avec clarté "
+    "avant que quiconque ne touche à sa peau."
+)
+
+MONTREAL_REGULATORY_NOTE_FR = (
+    "Au Québec, les titres de compétence des praticiens sont régis par le Collège des médecins du "
+    "Québec (CMQ) et l'Ordre des infirmières et infirmiers du Québec (OIIQ). Ce répertoire est "
+    "fourni strictement à des fins de comparaison éducative et ne constitue pas un avis médical."
+)
+
+RUBRIC_POLICY_FR = (
+    "Les classements organiques sur Clarté Index ne peuvent être achetés, accélérés ni influencés "
+    "par la publicité, les partenariats d'affiliation ou les commandites de cliniques. Les "
+    "emplacements commandités optionnels sont visiblement séparés des résultats organiques et "
+    "clairement identifiés comme Placement payant."
+)
+
+RUBRIC_DIM_FR = {
+    "device_generation": {
+        "label": "Appareil et génération",
+        "description": "Évalue si la clinique déploie des plateformes médicales actuelles homologuées par Santé Canada avec consommables d'origine (OEM) vérifiables plutôt que des équipements dépassés ou ambigus.",
+    },
+    "provider_credentials": {
+        "label": "Qualifications des praticiens",
+        "description": "Vérifie le statut actif du permis du praticien traitant et du directeur médical (CMQ / OIIQ au Québec), la structure de supervision clinique et la divulgation des formations spécialisées.",
+    },
+    "technique_protocol": {
+        "label": "Technique et profondeur des protocoles",
+        "description": "Évalue les protocoles documentés : consignation des paramètres, personnalisation de la profondeur ou des longueurs d'onde par zone, tests cutanés, consentement éclairé et préparation aux urgences.",
+    },
+    "skin_tone_safety": {
+        "label": "Sécurité et phototypes",
+        "description": "Évalue la disponibilité d'options sécuritaires pour les phototypes Fitzpatrick I à VI (p. ex. Nd:YAG 1064 nm, embouts RF isolés, peelings doux pour la mélanine) et la communication honnête des contre-indications.",
+    },
+    "price_transparency": {
+        "label": "Transparence des prix",
+        "description": "Mesure si des tarifs de départ clairs, des fourchettes de forfaits ou des politiques sur les frais de consultation sont publiés publiquement avant la prise de rendez-vous.",
+    },
+    "consultation_followup": {
+        "label": "Consultation et suivi",
+        "description": "Évalue la rigueur de l'évaluation préalable, l'éducation sans pression, les consignes documentées de soins post-traitement et l'accessibilité du suivi à deux semaines ou après l'intervention.",
+    },
+}
+
 LANG_LABELS = {
     "EN": "English",
     "FR": "French",
@@ -70,32 +117,30 @@ def truncate_text(text: str, max_len: int = 110) -> str:
 
 def extract_one_line_summary(summary: str) -> str:
     clean = " ".join(str(summary).split())
-    parts = re.split(r"(?<!\bvs)\.\s+(?=[A-Z])", clean, maxsplit=1)
+    parts = re.split(r"(?<!\bvs)(?<!\bp)(?<!\bex)\.\s+(?=[A-ZÀ-ÖØ-Þ])", clean, maxsplit=1)
     first = parts[0].strip()
     if first and not first.endswith("."):
         first += "."
     return first
 
 
-def extract_published_price_range(svc: dict[str, Any]) -> str | None:
-    explicit = svc.get("published_price_range")
+def extract_published_price_range(svc: dict[str, Any], lang: str = "en") -> str | None:
+    key = "published_price_range_fr" if lang == "fr" else "published_price_range"
+    explicit = svc.get(key)
     if explicit:
         return str(explicit).strip()
-    summary = str(svc.get("summary", ""))
-    match = re.search(r"\(published Montreal ranges?:\s*([^)]+)\)", summary)
-    if match:
-        return match.group(1).strip()
-    match = re.search(r"published Montreal pricing\s*\(([^)]+)\)", summary)
-    if match:
-        return match.group(1).strip()
     return None
+
+
+def valid_iso_date(val: Any) -> str | None:
+    s = str(val or "").strip()
+    return s if re.match(r"^\d{4}-\d{2}-\d{2}$", s) else None
 
 
 def latest_reviewed_date(clinics: list[dict[str, Any]]) -> str | None:
     dates = [
-        str(c["last_reviewed"]).strip()
-        for c in clinics
-        if re.match(r"^\d{4}-\d{2}-\d{2}$", str(c.get("last_reviewed", "")).strip())
+        d for c in clinics
+        if (d := valid_iso_date(c.get("last_reviewed"))) is not None
     ]
     return max(dates) if dates else None
 
@@ -114,32 +159,46 @@ def render_expander(title: str, body_html: str, extra_class: str = "") -> str:
         </details>"""
 
 
-def render_score_badge(score: float | None) -> str:
+def render_score_badge(score: float | None, lang: str = "en") -> str:
     if score is not None:
+        label = "Score global" if lang == "fr" else "Overall Score"
         return f"""
             <div class="score-box is-scored">
               <div class="score-value">{score:.1f}<span class="score-denom">/100</span></div>
-              <div class="score-label">Overall Score</div>
+              <div class="score-label">{label}</div>
             </div>"""
-    return """
+    status = "Vérification en attente" if lang == "fr" else "Pending Verification"
+    label = "Score de la grille" if lang == "fr" else "Rubric Score"
+    return f"""
             <div class="score-box is-pending">
-              <div class="score-status">Pending Verification</div>
-              <div class="score-label">Rubric Score</div>
+              <div class="score-status">{status}</div>
+              <div class="score-label">{label}</div>
             </div>"""
 
 
-def render_dimension_rows(clinic: dict[str, Any], rubric: dict[str, Any], compact: bool = False) -> str:
+def render_dimension_rows(
+    clinic: dict[str, Any],
+    rubric: dict[str, Any],
+    compact: bool = False,
+    lang: str = "en",
+) -> str:
     rows = []
+    pending_text = "En attente" if lang == "fr" else "Pending"
     for dim in rubric["dimensions"]:
         val = clinic["scores"].get(dim["key"])
         pct_width = max(0, min(100, float(val))) if val is not None else 0
-        val_label = f"{val:g}/100" if val is not None else "Pending"
+        val_label = f"{val:g}/100" if val is not None else pending_text
         val_cls = "dim-val" if val is not None else "dim-val is-pending"
         weight_html = f'<span class="dim-weight">{dim["weight_pct"]}%</span>'
+        dim_label = (
+            RUBRIC_DIM_FR.get(dim["key"], {}).get("label", dim["label"])
+            if lang == "fr"
+            else dim["label"]
+        )
         rows.append(f"""
           <div class="dim-row">
             <div class="dim-meta">
-              <span class="dim-label">{esc(dim['label'])}</span>
+              <span class="dim-label">{esc(dim_label)}</span>
               {weight_html}
             </div>
             <div class="rubric-bar-track" aria-hidden="true">
@@ -151,26 +210,49 @@ def render_dimension_rows(clinic: dict[str, Any], rubric: dict[str, Any], compac
     return f'<div class="{grid_cls}">{"".join(rows)}</div>'
 
 
-def render_clinic_expanders(clinic: dict[str, Any]) -> str:
+def render_clinic_expanders(clinic: dict[str, Any], lang: str = "en") -> str:
     devices_li = "".join(f"<li>{esc(d)}</li>" for d in clinic["devices"])
     proto_li = "".join(f"<li>{esc(p)}</li>" for p in clinic["consumables_protocols"])
 
+    if lang == "fr":
+        lbl_devices = "Appareils et plateformes"
+        lbl_proto = "Consommables et protocoles"
+        lbl_creds = "Qualifications et supervision"
+        lbl_md = "Directeur médical :"
+        lbl_ops = "Praticiens :"
+        lbl_over = "Supervision :"
+        exp_proto = "Appareils et protocole détaillé"
+        exp_price = "Notes sur les tarifs"
+        exp_skin = "Notes sur les phototypes et la sécurité"
+        exp_consult = "Consultation et suivi"
+    else:
+        lbl_devices = "Devices &amp; Platforms"
+        lbl_proto = "Consumables &amp; Protocols"
+        lbl_creds = "Credentials &amp; Oversight"
+        lbl_md = "Medical Director:"
+        lbl_ops = "Operators:"
+        lbl_over = "Oversight:"
+        exp_proto = "Devices & protocol detail"
+        exp_price = "Pricing notes"
+        exp_skin = "Skin-tone & safety notes"
+        exp_consult = "Consultation & follow-up"
+
     protocol_body = f"""
-      <div class="detail-sublabel">Devices &amp; Platforms</div>
+      <div class="detail-sublabel">{lbl_devices}</div>
       <ul>{devices_li}</ul>
-      <div class="detail-sublabel">Consumables &amp; Protocols</div>
+      <div class="detail-sublabel">{lbl_proto}</div>
       <ul>{proto_li}</ul>
-      <div class="detail-sublabel">Credentials &amp; Oversight</div>
-      <p><strong>Medical Director:</strong> {esc(clinic['credentials']['medical_director'])}</p>
-      <p><strong>Operators:</strong> {esc(clinic['credentials']['operators'])}</p>
-      <p><strong>Oversight:</strong> {esc(clinic['credentials']['oversight_note'])}</p>"""
+      <div class="detail-sublabel">{lbl_creds}</div>
+      <p><strong>{lbl_md}</strong> {esc(clinic['credentials']['medical_director'])}</p>
+      <p><strong>{lbl_ops}</strong> {esc(clinic['credentials']['operators'])}</p>
+      <p><strong>{lbl_over}</strong> {esc(clinic['credentials']['oversight_note'])}</p>"""
 
     return f"""
         <div class="expander-group">
-          {render_expander("Devices & protocol detail", protocol_body)}
-          {render_expander("Pricing notes", f"<p>{esc(clinic['pricing_notes'])}</p>")}
-          {render_expander("Skin-tone & safety notes", f"<p>{esc(clinic['skin_tone_notes'])}</p>")}
-          {render_expander("Consultation & follow-up", f"<p>{esc(clinic['consultation_notes'])}</p>")}
+          {render_expander(exp_proto, protocol_body)}
+          {render_expander(exp_price, f"<p>{esc(clinic['pricing_notes'])}</p>")}
+          {render_expander(exp_skin, f"<p>{esc(clinic['skin_tone_notes'])}</p>")}
+          {render_expander(exp_consult, f"<p>{esc(clinic['consultation_notes'])}</p>")}
         </div>"""
 
 
@@ -1240,10 +1322,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (countEl) {
-      countEl.textContent =
-        visible.length === cards.length
-          ? `Showing ${visible.length} clinics`
-          : `Showing ${visible.length} of ${cards.length} clinics`;
+      const isFr = (document.documentElement.lang || "").toLowerCase().startsWith("fr");
+      if (isFr) {
+        countEl.textContent =
+          visible.length === cards.length
+            ? `${visible.length} cliniques affichées`
+            : `${visible.length} sur ${cards.length} cliniques affichées`;
+      } else {
+        countEl.textContent =
+          visible.length === cards.length
+            ? `Showing ${visible.length} clinics`
+            : `Showing ${visible.length} of ${cards.length} clinics`;
+      }
     }
   }
 
@@ -1263,16 +1353,26 @@ def render_layout(
     canonical_path: str,
     body_html: str,
     json_ld_blocks: list[dict[str, Any]],
+    services: list[dict[str, Any]],
     active_nav: str = "",
-    has_fr_alt: bool = True,
+    lang: str = "en",
+    alt_en_path: str | None = None,
+    alt_fr_path: str | None = None,
+    robots_meta: str | None = None,
 ) -> str:
     canonical_url = f"{SITE_URL}{canonical_path}"
+    html_lang = "fr-CA" if lang == "fr" else "en-CA"
+
+    robots_tag = f'\n  <meta name="robots" content="{esc(robots_meta)}">' if robots_meta else ""
+
     hreflang_tags = ""
-    if has_fr_alt:
+    if alt_en_path and alt_fr_path:
+        en_url = f"{SITE_URL}{alt_en_path}"
+        fr_url = f"{SITE_URL}{alt_fr_path}"
         hreflang_tags = (
-            f'\n  <link rel="alternate" hreflang="en-CA" href="{esc(canonical_url)}">'
-            f'\n  <link rel="alternate" hreflang="fr-CA" href="{esc(SITE_URL)}/fr{esc(canonical_path)}">'
-            f'\n  <link rel="alternate" hreflang="x-default" href="{esc(canonical_url)}">'
+            f'\n  <link rel="alternate" hreflang="en-CA" href="{esc(en_url)}">'
+            f'\n  <link rel="alternate" hreflang="fr-CA" href="{esc(fr_url)}">'
+            f'\n  <link rel="alternate" hreflang="x-default" href="{esc(en_url)}">'
         )
 
     ld_scripts = "\n".join(
@@ -1280,13 +1380,93 @@ def render_layout(
         for block in json_ld_blocks
     )
 
+    en_service_links = "\n            ".join(
+        f'<a href="/montreal/{esc(s["slug"])}/">{esc(s["name"])}</a>'
+        for s in services
+    )
+    fr_service_links = "\n            ".join(
+        f'<a href="/fr/montreal/{esc(s["slug_fr"])}/">{esc(s["name_fr"])}</a>'
+        for s in services
+    )
+
+    if lang == "fr":
+        brand_href = "/fr/"
+        nav_aria = "Navigation principale"
+        nav_services_href = "/fr/montreal/epilation-laser/"
+        nav_services_label = "Services à Montréal"
+        nav_method_label = "Méthodologie (EN)"
+        switch_href = alt_en_path or "/"
+        switch_label = "English"
+        switch_lang = "en-CA"
+        footer_blurb = (
+            "Répertoire indépendant en médecine esthétique lancé à Montréal, QC. "
+            "Les classements organiques ne peuvent être achetés."
+        )
+        footer_col_1_title = f"Services Montréal — FR ({len(services)})"
+        footer_col_1_links = fr_service_links
+        footer_col_2_title = f"Montreal Services — EN ({len(services)})"
+        footer_col_2_links = en_service_links
+        footer_col_3_title = "Intégrité et expansion"
+        footer_col_3_links = (
+            '<a href="/fr/">Accueil (FR)</a>\n'
+            '            <a href="/">Home (EN)</a>\n'
+            '            <a href="/methodology/">Grille d\'évaluation (EN)</a>\n'
+            '            <span>Ottawa, ON (Bientôt)</span>\n'
+            '            <span>Toronto, ON (Bientôt)</span>\n'
+            '            <span>Vancouver, BC (Bientôt)</span>'
+        )
+        footer_disclaimer = (
+            "<strong>Avis éducatif et réglementaire (Québec / CMQ et YMYL) :</strong> "
+            "Les renseignements publiés sur Clarté Index sont fournis strictement à des fins éducatives "
+            "et comparatives et ne constituent pas un avis médical, un diagnostic ni une recommandation "
+            "de traitement. Au Québec, les actes médico-esthétiques réglementés sont encadrés par des "
+            "professionnels titulaires d'un permis d'exercice inscrits au Collège des médecins du Québec "
+            "(CMQ) et à l'Ordre des infirmières et infirmiers du Québec (OIIQ). Les fiches de cliniques "
+            "en attente de vérification primaire sont clairement identifiées — aucun avis, tarif ni score "
+            f"n'est inventé. Date de génération : {BUILD_DATE}."
+        )
+    else:
+        brand_href = "/"
+        nav_aria = "Primary navigation"
+        nav_services_href = "/montreal/laser-hair-removal/"
+        nav_services_label = "Montreal Services"
+        nav_method_label = "Methodology"
+        switch_href = alt_fr_path or "/fr/"
+        switch_label = "Français"
+        switch_lang = "fr-CA"
+        footer_blurb = (
+            "Independent medical aesthetics directory framework launching in Montreal, QC. "
+            "Organic rankings cannot be purchased."
+        )
+        footer_col_1_title = f"Montreal Services — EN ({len(services)})"
+        footer_col_1_links = en_service_links
+        footer_col_2_title = f"Services Montréal — FR ({len(services)})"
+        footer_col_2_links = fr_service_links
+        footer_col_3_title = "Integrity & Expansion"
+        footer_col_3_links = (
+            '<a href="/methodology/">Public Scoring Rubric</a>\n'
+            '            <a href="/fr/">Version française (Montréal)</a>\n'
+            '            <span>Ottawa, ON (Coming Soon)</span>\n'
+            '            <span>Toronto, ON (Coming Soon)</span>\n'
+            '            <span>Vancouver, BC (Coming Soon)</span>'
+        )
+        footer_disclaimer = (
+            "<strong>Educational &amp; Regulatory Notice (Québec / CMQ &amp; YMYL):</strong> "
+            "Information on Clarté Index is provided strictly for educational and comparative purposes "
+            "and does not constitute medical advice, diagnosis, or treatment recommendations. In Québec, "
+            "regulated medical aesthetic procedures are overseen by licensed professionals registered "
+            "with the Collège des médecins du Québec (CMQ) and Ordre des infirmières et infirmiers du "
+            "Québec (OIIQ). Clinic profiles pending primary verification are clearly labeled—no fabricated "
+            f"reviews, prices, or ratings are published. Build date: {BUILD_DATE}."
+        )
+
     return f"""<!DOCTYPE html>
-<html lang="en-CA">
+<html lang="{html_lang}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{esc(title)}</title>
-  <meta name="description" content="{esc(description)}">
+  <meta name="description" content="{esc(description)}">{robots_tag}
   <link rel="canonical" href="{esc(canonical_url)}">{hreflang_tags}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Clarté Index">
@@ -1305,11 +1485,11 @@ def render_layout(
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand">Clarté Index <span class="brand-sub">Canada</span></a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="/montreal/laser-hair-removal/" class="{ 'active' if active_nav == 'services' else '' }">Montreal Services</a>
-        <a href="/methodology/" class="{ 'active' if active_nav == 'methodology' else '' }">Methodology</a>
-        <span class="nav-pill">EN / FR Schema</span>
+      <a href="{brand_href}" class="brand">Clarté Index <span class="brand-sub">Canada</span></a>
+      <nav class="site-nav" aria-label="{esc(nav_aria)}">
+        <a href="{nav_services_href}" class="{ 'active' if active_nav == 'services' else '' }">{esc(nav_services_label)}</a>
+        <a href="/methodology/" class="{ 'active' if active_nav == 'methodology' else '' }">{esc(nav_method_label)}</a>
+        <a href="{esc(switch_href)}" class="nav-pill" hreflang="{switch_lang}">{esc(switch_label)}</a>
       </nav>
     </div>
   </header>
@@ -1323,30 +1503,29 @@ def render_layout(
       <div class="footer-grid">
         <div>
           <strong style="font-family: var(--serif); font-size: 1.1rem; color: var(--ink);">Clarté Index</strong>
-          <p style="margin: 8px 0 0;">Independent medical aesthetics directory framework launching in Montreal, QC. Organic rankings cannot be purchased.</p>
+          <p style="margin: 8px 0 0;">{esc(footer_blurb)}</p>
         </div>
         <div>
-          <div class="tech-item-label">Montreal Core Services</div>
+          <div class="tech-item-label">{esc(footer_col_1_title)}</div>
           <div class="footer-links">
-            <a href="/montreal/laser-hair-removal/">Laser Hair Removal</a>
-            <a href="/montreal/rf-microneedling/">RF Microneedling</a>
-            <a href="/montreal/injectables-neuromodulators/">Injectables &amp; Neuromodulators</a>
-            <a href="/montreal/bbl-ipl-photofacial/">BBL / IPL Photofacial</a>
-            <a href="/montreal/medical-facials-peels/">Medical Facials &amp; Peels</a>
+            {footer_col_1_links}
           </div>
         </div>
         <div>
-          <div class="tech-item-label">Integrity &amp; Expansion</div>
+          <div class="tech-item-label">{esc(footer_col_2_title)}</div>
           <div class="footer-links">
-            <a href="/methodology/">Public Scoring Rubric</a>
-            <span>Ottawa, ON (Coming Soon)</span>
-            <span>Toronto, ON (Coming Soon)</span>
-            <span>Vancouver, BC (Coming Soon)</span>
+            {footer_col_2_links}
+          </div>
+        </div>
+        <div>
+          <div class="tech-item-label">{esc(footer_col_3_title)}</div>
+          <div class="footer-links">
+            {footer_col_3_links}
           </div>
         </div>
       </div>
       <div class="footer-disclaimer">
-        <strong>Educational &amp; Regulatory Notice (Québec / CMQ &amp; YMYL):</strong> Information on Clarté Index is provided strictly for educational and comparative purposes and does not constitute medical advice, diagnosis, or treatment recommendations. In Québec, regulated medical aesthetic procedures are overseen by licensed professionals registered with the Collège des médecins du Québec (CMQ) and Ordre des infirmières et infirmiers du Québec (OIIQ). Clinic profiles pending primary verification are clearly labeled—no fabricated reviews, prices, or ratings are published. Build date: {BUILD_DATE}.
+        {footer_disclaimer}
       </div>
     </div>
   </footer>
@@ -1438,7 +1617,7 @@ def build_home(cities, services, rubric, clinics):
         <div class="section-header">
           <div>
             <h2>Montreal Benchmarks</h2>
-            <p class="section-desc">Five launch categories evaluated on device generation, credentials, protocol depth, and skin-tone safety.</p>
+            <p class="section-desc">{len(services)} treatment categories evaluated on device generation, credentials, protocol depth, and skin-tone safety.</p>
           </div>
         </div>
         <div class="grid-3">
@@ -1508,11 +1687,174 @@ def build_home(cities, services, rubric, clinics):
         canonical_path="/",
         body_html=body,
         json_ld_blocks=ld,
+        services=services,
+        lang="en",
+        alt_en_path="/",
+        alt_fr_path="/fr/",
     )
     write_file("index.html", page)
 
 
-def build_methodology(rubric):
+def build_home_fr(cities, services, rubric, clinics):
+    service_cards = []
+    for svc in services:
+        count = sum(
+            1 for cl in clinics
+            if cl["city"] == "montreal" and not cl["is_sponsored"] and svc["slug"] in cl["services"]
+        )
+        service_cards.append(f"""
+        <a class="card" href="/fr/montreal/{esc(svc['slug_fr'])}/">
+          <div class="card-meta">
+            <span>{esc(svc['category_fr'])}</span>
+            <span>{count} cliniques</span>
+          </div>
+          <h3>{esc(svc['name_fr'])}</h3>
+          <p>{esc(truncate_text(svc['summary_fr'], 125))}</p>
+          <div class="card-link">Voir le repère →</div>
+        </a>""")
+
+    rubric_preview = "".join(
+        f"""
+        <div class="rubric-row">
+          <div class="rubric-label">{esc(RUBRIC_DIM_FR.get(d['key'], {}).get('label', d['label']))}</div>
+          <div class="rubric-bar-track" aria-hidden="true"><div class="rubric-bar-fill" style="width:{d['weight_pct']*3}%;"></div></div>
+          <div class="rubric-pct">{d['weight_pct']}%</div>
+        </div>"""
+        for d in rubric["dimensions"]
+    )
+
+    rubric_defs_html = "".join(
+        f"""
+        <div class="criteria-full-item">
+          <div class="detail-sublabel">{esc(RUBRIC_DIM_FR.get(d['key'], {}).get('label', d['label']))} ({d['weight_pct']}%)</div>
+          <p>{esc(RUBRIC_DIM_FR.get(d['key'], {}).get('description', d['description']))}</p>
+        </div>"""
+        for d in rubric["dimensions"]
+    )
+
+    city_cards = "".join(
+        f"""
+        <div class="card">
+          <div class="card-meta">
+            <span>{esc(c['province'])}, {esc(c['country'])}</span>
+            <span class="badge {'badge-accent' if c['is_active'] else 'badge-sample'}">{'Actif' if c['is_active'] else 'Bientôt disponible'}</span>
+          </div>
+          <h3>{esc(c['name_fr'])}</h3>
+          {'<a href="/fr/montreal/epilation-laser/" class="card-link">Explorer Montréal →</a>' if c['is_active'] else f'<span style="font-size:0.82rem; color:var(--ink-soft); margin-top:auto;">Prévu : {esc(c["launch_quarter"])}</span>'}
+        </div>"""
+        for c in cities
+    )
+
+    body = f"""
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Montréal, QC · Répertoire indépendant sans paiement pour le classement</div>
+        <h1>Repères indépendants en médecine esthétique à Montréal.</h1>
+        <p class="lead">Évaluation des cliniques de l'île de Montréal selon la génération des appareils, les qualifications des praticiens, la profondeur des protocoles et la sécurité pour les phototypes de Fitzpatrick — sans jamais vendre le classement.</p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">Explorer les {len(services)} services à Montréal</a>
+          <a href="/methodology/" class="btn btn-secondary">Lire la grille d'évaluation (EN)</a>
+        </div>
+        <div class="notice-strip">
+          <strong>Avis d'intégrité des données :</strong> Les fiches de cliniques affichent leur statut de vérification actuel à partir de sources publiquement vérifiables. Aucun avis, tarif, score ni affirmation sur les appareils n'est inventé.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Pourquoi Clarté existe</h2>
+        <div class="mission-copy">
+          <p class="section-desc">La médecine esthétique est une industrie glamour. Mais sous le glamour, la transparence compte encore davantage — parce que ces traitements n'agissent pas sur une simple surface, mais sur quelque chose de profondément personnel et unique : votre corps.</p>
+          <p class="section-desc">{esc(MISSION_ONE_LINE_FR)}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Repères à Montréal</h2>
+            <p class="section-desc">{len(services)} catégories de traitements évaluées selon la génération des appareils, les qualifications, la profondeur des protocoles et la sécurité pour tous les phototypes.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          {''.join(service_cards)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Comment nous évaluons (sans paiement pour le classement)</h2>
+            <p class="section-desc">{esc(RUBRIC_POLICY_FR)}</p>
+          </div>
+          <a href="/methodology/" class="btn btn-secondary btn-sm">Méthodologie complète (EN) →</a>
+        </div>
+        <div class="card">
+          <div>{rubric_preview}</div>
+          <div class="expander-group" style="margin-top:8px;">
+            {render_expander("Définitions des critères", rubric_defs_html)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Feuille de route canadienne</h2>
+          </div>
+        </div>
+        <div class="grid-4">
+          {city_cards}
+        </div>
+      </div>
+    </section>
+    """
+
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Clarté Index",
+            "url": f"{SITE_URL}/",
+            "description": "Répertoire indépendant en médecine esthétique évaluant les cliniques selon la génération des appareils, les titres de compétence des praticiens, la profondeur des protocoles et la sécurité pour tous les phototypes.",
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Clarté Index",
+            "url": f"{SITE_URL}/fr/",
+            "description": "Répertoire indépendant en médecine esthétique évaluant les cliniques de Montréal selon la génération des appareils, les titres de compétence CMQ/OIIQ, les protocoles et la sécurité des phototypes.",
+            "inLanguage": ["fr-CA", "en-CA"],
+            "publisher": {
+                "@type": "Organization",
+                "name": "Clarté Index",
+                "url": f"{SITE_URL}/",
+            },
+        },
+    ]
+
+    page = render_layout(
+        title="Clarté Index — Répertoire indépendant en médecine esthétique | Montréal, QC",
+        description="Comparez les cliniques médico-esthétiques de Montréal selon la génération des appareils, les permis CMQ/OIIQ, les protocoles et la sécurité pour les phototypes de Fitzpatrick.",
+        canonical_path="/fr/",
+        body_html=body,
+        json_ld_blocks=ld,
+        services=services,
+        lang="fr",
+        alt_en_path="/",
+        alt_fr_path="/fr/",
+    )
+    write_file("fr/index.html", page)
+
+
+def build_methodology(rubric, services):
     rows = "".join(
         f"""
         <div class="rubric-row">
@@ -1612,12 +1954,14 @@ def build_methodology(rubric):
         canonical_path="/methodology/",
         body_html=body,
         json_ld_blocks=ld,
+        services=services,
         active_nav="methodology",
     )
     write_file("methodology/index.html", page)
 
 
-def build_service_city_page(city, svc, clinics, rubric):
+def build_service_city_page(city, svc, clinics, rubric, services, lang: str = "en"):
+    is_fr = lang == "fr"
     organic = [
         c for c in clinics
         if c["city"] == city["slug"] and not c["is_sponsored"] and svc["slug"] in c["services"]
@@ -1627,7 +1971,8 @@ def build_service_city_page(city, svc, clinics, rubric):
         if c["city"] == city["slug"] and c["is_sponsored"] and svc["slug"] in c["services"]
     ]
     neighborhoods = sorted({c["neighborhood"] for c in organic})
-    hood_options = '<option value="all">All neighborhoods</option>' + "".join(
+    all_hoods_label = "Tous les secteurs" if is_fr else "All neighborhoods"
+    hood_options = f'<option value="all">{all_hoods_label}</option>' + "".join(
         f'<option value="{esc(h)}">{esc(h)}</option>' for h in neighborhoods
     )
 
@@ -1637,71 +1982,114 @@ def build_service_city_page(city, svc, clinics, rubric):
         score_num = score if score is not None else -1
         devices_li = "".join(f"<li>{esc(d)}</li>" for d in c["devices"])
 
+        bilingual_badge = (
+            ("Bilingue FR / EN" if c["bilingual"] else " / ".join(c["languages"]))
+            if is_fr
+            else ("Bilingual EN / FR" if c["bilingual"] else " / ".join(c["languages"]))
+        )
+        rubric_heading = "Détail de la grille d'évaluation" if is_fr else "Rubric Breakdown"
+        devices_heading = "Appareils répertoriés" if is_fr else "Devices Listed"
+        glance_heading = "En bref" if is_fr else "At a Glance"
+        fitz_label = "Fitzpatrick IV–VI :" if is_fr else "Fitzpatrick IV–VI:"
+        fitz_val = (
+            ("Signalé prêt (à vérifier)" if c["fitzpatrick_iv_vi_ready"] else "En attente / vérifier les alternatives")
+            if is_fr
+            else ("Flagged ready (verify)" if c["fitzpatrick_iv_vi_ready"] else "Pending / verify alternative")
+        )
+        oversight_label = "Supervision :" if is_fr else "Oversight:"
+        reviewed_label = "Dernière révision :" if is_fr else "Last reviewed:"
+        profile_btn = "Ouvrir la fiche clinique (EN) →" if is_fr else "Open Clinic Profile →"
+
         cards_html.append(f"""
         <article class="clinic-card" data-order="{idx}" data-name="{esc(c['name'])}" data-neighborhood="{esc(c['neighborhood'])}" data-bilingual="{'true' if c['bilingual'] else 'false'}" data-fitzpatrick="{'true' if c['fitzpatrick_iv_vi_ready'] else 'false'}" data-score="{score_num}">
           <div class="clinic-top">
             <div class="clinic-title-block">
               <div class="clinic-tags">
                 <span class="badge badge-sample">{esc(c['verified_status'])}</span>
-                <span class="badge badge-accent">{'Bilingual EN / FR' if c['bilingual'] else ' / '.join(c['languages'])}</span>
+                <span class="badge badge-accent">{esc(bilingual_badge)}</span>
                 <span class="badge badge-sample">{esc(c['neighborhood'])}</span>
               </div>
               <h3><a href="/clinics/{esc(c['slug'])}/">{esc(c['name'])}</a></h3>
               <p class="clinic-summary">{esc(c['summary'])}</p>
             </div>
-            {render_score_badge(score)}
+            {render_score_badge(score, lang=lang)}
           </div>
 
           <div class="scorecard-block">
-            <div class="tech-item-label" style="margin-bottom:10px;">Rubric Breakdown</div>
-            {render_dimension_rows(c, rubric, compact=True)}
+            <div class="tech-item-label" style="margin-bottom:10px;">{esc(rubric_heading)}</div>
+            {render_dimension_rows(c, rubric, compact=True, lang=lang)}
           </div>
 
           <div class="glance-grid">
             <div>
-              <div class="tech-item-label">Devices Listed</div>
+              <div class="tech-item-label">{esc(devices_heading)}</div>
               <ul class="device-pills">{devices_li}</ul>
             </div>
             <div>
-              <div class="tech-item-label">At a Glance</div>
+              <div class="tech-item-label">{esc(glance_heading)}</div>
               <div class="tech-item-val">
-                <strong>Fitzpatrick IV–VI:</strong> {'Flagged ready (verify)' if c['fitzpatrick_iv_vi_ready'] else 'Pending / verify alternative'}
+                <strong>{esc(fitz_label)}</strong> {esc(fitz_val)}
               </div>
               <div class="tech-item-val" style="margin-top:4px;">
-                <strong>Oversight:</strong> {esc(c['credentials']['medical_director'])}
+                <strong>{esc(oversight_label)}</strong> {esc(c['credentials']['medical_director'])}
               </div>
             </div>
           </div>
 
-          {render_clinic_expanders(c)}
+          {render_clinic_expanders(c, lang=lang)}
 
           <div class="clinic-actions">
-            <span style="font-size:0.76rem; font-family:var(--mono); color:var(--ink-soft);">Last reviewed: {esc(c['last_reviewed'])}</span>
-            <a href="/clinics/{esc(c['slug'])}/" class="btn btn-secondary btn-sm">Open Clinic Profile →</a>
+            <span style="font-size:0.76rem; font-family:var(--mono); color:var(--ink-soft);">{esc(reviewed_label)} {esc(c['last_reviewed'])}</span>
+            <a href="/clinics/{esc(c['slug'])}/" class="btn btn-secondary btn-sm">{esc(profile_btn)}</a>
           </div>
         </article>""")
 
     sponsored_html = ""
     if sponsored:
         sp = sponsored[0]
+        if is_fr:
+            sp_aria = "Emplacement commandité"
+            sp_badge = "Placement payant · Emplacement optionnel"
+            sp_note = "Séparé du classement organique — n'influence aucun score de la grille"
+            sp_btn = "Voir la divulgation de l'emplacement →"
+        else:
+            sp_aria = "Sponsored Spotlight"
+            sp_badge = "Paid Placement · Optional Slot"
+            sp_note = "Separated from organic rankings — does not affect rubric scores"
+            sp_btn = "View Slot Disclosure →"
         sponsored_html = f"""
-        <div class="sponsored-section" aria-label="Sponsored Spotlight">
+        <div class="sponsored-section" aria-label="{esc(sp_aria)}">
           <div class="sponsored-header">
-            <span class="badge badge-sponsored">Paid Placement · Optional Slot</span>
-            <span style="font-size:0.78rem; color:var(--ink-soft);">Separated from organic rankings — does not affect rubric scores</span>
+            <span class="badge badge-sponsored">{esc(sp_badge)}</span>
+            <span style="font-size:0.78rem; color:var(--ink-soft);">{esc(sp_note)}</span>
           </div>
           <h3 style="margin-bottom:6px;">{esc(sp['name'])}</h3>
           <p style="margin:0 0 12px; font-size:0.88rem; color:var(--ink-muted);">{esc(sp['summary'])}</p>
-          <a href="/clinics/{esc(sp['slug'])}/" rel="sponsored" class="btn btn-secondary btn-sm">View Slot Disclosure →</a>
+          <a href="/clinics/{esc(sp['slug'])}/" rel="sponsored" class="btn btn-secondary btn-sm">{esc(sp_btn)}</a>
         </div>"""
 
-    crit = svc["evaluation_criteria"]
-    criteria_spec = [
-        ("Device & Generation", crit["device_generation"]),
-        ("Fitzpatrick Coverage", crit["fitzpatrick_coverage"]),
-        ("Credential Expectations", crit["credential_expectations"]),
-        ("Protocol Indicators", crit["protocol_indicators"]),
-    ]
+    svc_name = svc["name_fr"] if is_fr else svc["name"]
+    svc_short = svc["short_label_fr"] if is_fr else svc["short_label"]
+    svc_category = svc["category_fr"] if is_fr else svc["category"]
+    svc_summary = svc["summary_fr"] if is_fr else svc["summary"]
+    crit = svc["evaluation_criteria_fr"] if is_fr else svc["evaluation_criteria"]
+    faqs = svc["faqs_fr"] if is_fr else svc["faqs"]
+    city_name = city["name_fr"] if is_fr else city["name"]
+
+    if is_fr:
+        criteria_spec = [
+            ("Appareil et génération", crit["device_generation"]),
+            ("Couverture Fitzpatrick", crit["fitzpatrick_coverage"]),
+            ("Attentes sur les qualifications", crit["credential_expectations"]),
+            ("Indicateurs de protocole", crit["protocol_indicators"]),
+        ]
+    else:
+        criteria_spec = [
+            ("Device & Generation", crit["device_generation"]),
+            ("Fitzpatrick Coverage", crit["fitzpatrick_coverage"]),
+            ("Credential Expectations", crit["credential_expectations"]),
+            ("Protocol Indicators", crit["protocol_indicators"]),
+        ]
 
     criteria_rows_html = "".join(
         f"""
@@ -1727,24 +2115,38 @@ def build_service_city_page(city, svc, clinics, rubric):
           <div class="faq-q">{esc(f['q'])}</div>
           <p>{esc(f['a'])}</p>
         </div>"""
-        for f in svc["faqs"]
+        for f in faqs
     )
 
-    canonical_path = f"/{city['slug']}/{svc['slug']}/"
+    en_path = f"/{city['slug']}/{svc['slug']}/"
+    fr_path = f"/fr/{city['slug']}/{svc['slug_fr']}/"
+    canonical_path = fr_path if is_fr else en_path
 
-    capsule_one_line = extract_one_line_summary(svc["summary"])
-    capsule_price_range = extract_published_price_range(svc)
+    capsule_one_line = extract_one_line_summary(svc_summary)
+    capsule_price_range = extract_published_price_range(svc, lang=lang)
     capsule_last_reviewed = latest_reviewed_date(organic)
+    schema_date_modified = capsule_last_reviewed or BUILD_DATE
 
-    capsule_rows = [
-        ("Treatment (EN / FR)", f"{svc['name']} / {svc['name_fr']}"),
-        ("What it covers", capsule_one_line),
-        (f"{city['name']} clinics listed", f"{len(organic)} clinics"),
-    ]
-    if capsule_price_range:
-        capsule_rows.append((f"Published {city['name']} price range", capsule_price_range))
-    if capsule_last_reviewed:
-        capsule_rows.append(("Last reviewed", capsule_last_reviewed))
+    if is_fr:
+        capsule_rows = [
+            ("Traitement (FR / EN)", f"{svc['name_fr']} / {svc['name']}"),
+            ("Ce qui est évalué", capsule_one_line),
+            (f"Cliniques à {city_name} répertoriées", f"{len(organic)} cliniques"),
+        ]
+        if capsule_price_range:
+            capsule_rows.append((f"Fourchette de prix publiée à {city_name}", capsule_price_range))
+        if capsule_last_reviewed:
+            capsule_rows.append(("Dernière révision", capsule_last_reviewed))
+    else:
+        capsule_rows = [
+            ("Treatment (EN / FR)", f"{svc['name']} / {svc['name_fr']}"),
+            ("What it covers", capsule_one_line),
+            (f"{city_name} clinics listed", f"{len(organic)} clinics"),
+        ]
+        if capsule_price_range:
+            capsule_rows.append((f"Published {city_name} price range", capsule_price_range))
+        if capsule_last_reviewed:
+            capsule_rows.append(("Last reviewed", capsule_last_reviewed))
 
     capsule_rows_html = "".join(
         f"""
@@ -1755,27 +2157,90 @@ def build_service_city_page(city, svc, clinics, rubric):
         for label, val in capsule_rows
     )
 
+    if is_fr:
+        bc_home_href = "/fr/"
+        bc_home_label = "Accueil"
+        eyebrow_right = svc["name"]
+        h1_text = f"{svc_name} à {city_name}"
+        capsule_aria = "Résumé factuel"
+        capsule_title = f"Résumé en bref · {city_name}, {city['province']}"
+        notice_prefix = "Comparaison éducative seulement :"
+        notice_text = MONTREAL_REGULATORY_NOTE_FR if city["slug"] == "montreal" else city["regulatory_note"]
+        eval_meta = f"Évaluation du traitement · {svc_category}"
+        eval_h2 = f"Critères d'évaluation — {svc_short}"
+        rubric_btn = "Grille complète (EN) →"
+        exp_criteria_title = "Critères d'évaluation complets"
+        exp_faq_title = f"Questions fréquentes ({len(faqs)})"
+        scorecards_h2 = f"Fiches d'évaluation des cliniques à {city_name}"
+        filter_aria = "Filtrer et trier les cliniques"
+        sort_label = "Trier :"
+        sort_default = "Ordre par défaut"
+        sort_score = "Score pondéré de la grille"
+        sort_name = "Nom de la clinique (A–Z)"
+        area_label = "Secteur :"
+        toggle_bi = "Bilingue EN/FR"
+        toggle_fitz = "Fitzpatrick IV–VI signalé"
+        count_initial = f"{len(organic)} cliniques affichées"
+        page_title = f"{svc_name} à {city_name} — Répertoire technique | Clarté Index"
+        page_desc = (
+            f"Comparez les cliniques de {svc_name.lower()} à {city_name}, QC selon la génération "
+            "des appareils, les permis CMQ/OIIQ, les protocoles et la sécurité pour les phototypes de Fitzpatrick."
+        )
+        list_name = f"Cliniques de {svc_name} à {city_name}"
+        out_file = f"fr/{city['slug']}/{svc['slug_fr']}/index.html"
+    else:
+        bc_home_href = "/"
+        bc_home_label = "Home"
+        eyebrow_right = svc["name_fr"]
+        h1_text = f"{svc_name} in {city_name}"
+        capsule_aria = "Factual summary"
+        capsule_title = f"At-a-Glance Summary · {city_name}, {city['province']}"
+        notice_prefix = "Educational Comparison Only:"
+        notice_text = city["regulatory_note"]
+        eval_meta = f"Treatment Evaluation · {svc_category}"
+        eval_h2 = f"{svc_short} Evaluation Criteria"
+        rubric_btn = "Full Rubric →"
+        exp_criteria_title = "Full evaluation criteria"
+        exp_faq_title = f"Common questions ({len(faqs)})"
+        scorecards_h2 = f"{city_name} Clinic Scorecards"
+        filter_aria = "Filter and sort clinics"
+        sort_label = "Sort:"
+        sort_default = "Default Order"
+        sort_score = "Weighted Rubric Score"
+        sort_name = "Clinic Name (A–Z)"
+        area_label = "Area:"
+        toggle_bi = "Bilingual EN/FR"
+        toggle_fitz = "Fitzpatrick IV–VI flagged"
+        count_initial = f"Showing {len(organic)} clinics"
+        page_title = f"Best {svc_name} in {city_name} — Technical Directory | Clarté Index"
+        page_desc = (
+            f"Compare {svc_name} clinics in {city_name}, QC on device generation, CMQ/OIIQ credentials, "
+            "protocols, and Fitzpatrick skin-tone safety."
+        )
+        list_name = f"{svc_name} Clinics in {city_name}"
+        out_file = f"{city['slug']}/{svc['slug']}/index.html"
+
     body = f"""
     <div class="container">
       <div class="breadcrumbs">
-        <a href="/">Home</a> <span>/</span>
-        <span>{esc(city['name'])}, {esc(city['province'])}</span> <span>/</span>
-        <span>{esc(svc['name'])}</span>
+        <a href="{bc_home_href}">{esc(bc_home_label)}</a> <span>/</span>
+        <span>{esc(city_name)}, {esc(city['province'])}</span> <span>/</span>
+        <span>{esc(svc_name)}</span>
       </div>
     </div>
 
     <section class="hero hero-compact">
       <div class="container">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> {esc(city['name'])}, {esc(city['province'])} · {esc(svc['name_fr'])}</div>
-        <h1>{esc(svc['name'])} in {esc(city['name'])}</h1>
-        <p class="lead">{esc(svc['summary'])}</p>
-        <aside class="answer-capsule" aria-label="Factual summary">
-          <div class="answer-capsule-title">At-a-Glance Summary · {esc(city['name'])}, {esc(city['province'])}</div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> {esc(city_name)}, {esc(city['province'])} · {esc(eyebrow_right)}</div>
+        <h1>{esc(h1_text)}</h1>
+        <p class="lead">{esc(svc_summary)}</p>
+        <aside class="answer-capsule" aria-label="{esc(capsule_aria)}">
+          <div class="answer-capsule-title">{esc(capsule_title)}</div>
           <dl class="answer-capsule-list">{capsule_rows_html}
           </dl>
         </aside>
         <div class="notice-strip">
-          <strong>Educational Comparison Only:</strong> {esc(city['regulatory_note'])}
+          <strong>{esc(notice_prefix)}</strong> {esc(notice_text)}
         </div>
       </div>
     </section>
@@ -1786,19 +2251,19 @@ def build_service_city_page(city, svc, clinics, rubric):
           <div class="eval-header">
             <div>
               <div class="card-meta" style="margin-bottom:6px;">
-                <span>Treatment Evaluation · {esc(svc['category'])}</span>
+                <span>{esc(eval_meta)}</span>
               </div>
-              <h2 style="margin:0;">{esc(svc['short_label'])} Evaluation Criteria</h2>
+              <h2 style="margin:0;">{esc(eval_h2)}</h2>
             </div>
-            <a href="/methodology/" class="btn btn-secondary btn-sm">Full Rubric →</a>
+            <a href="/methodology/" class="btn btn-secondary btn-sm">{esc(rubric_btn)}</a>
           </div>
-          <p class="eval-verdict">{esc(svc['summary'])}</p>
+          <p class="eval-verdict">{esc(svc_summary)}</p>
           <div class="criteria-rows">
             {criteria_rows_html}
           </div>
           <div class="expander-group">
-            {render_expander("Full evaluation criteria", criteria_full_html)}
-            {render_expander(f"Common questions ({len(svc['faqs'])})", faqs_body_html)}
+            {render_expander(exp_criteria_title, criteria_full_html)}
+            {render_expander(exp_faq_title, faqs_body_html)}
           </div>
         </div>
       </div>
@@ -1808,32 +2273,32 @@ def build_service_city_page(city, svc, clinics, rubric):
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>{esc(city['name'])} Clinic Scorecards</h2>
+            <h2>{esc(scorecards_h2)}</h2>
           </div>
         </div>
 
-        <div class="filters-bar" role="region" aria-label="Filter and sort clinics">
+        <div class="filters-bar" role="region" aria-label="{esc(filter_aria)}">
           <div class="filter-group">
-            <label for="sort-clinics">Sort:</label>
+            <label for="sort-clinics">{esc(sort_label)}</label>
             <select id="sort-clinics">
-              <option value="default">Default Order</option>
-              <option value="score">Weighted Rubric Score</option>
-              <option value="name">Clinic Name (A–Z)</option>
+              <option value="default">{esc(sort_default)}</option>
+              <option value="score">{esc(sort_score)}</option>
+              <option value="name">{esc(sort_name)}</option>
             </select>
           </div>
           <div class="filter-group">
-            <label for="filter-neighborhood">Area:</label>
+            <label for="filter-neighborhood">{esc(area_label)}</label>
             <select id="filter-neighborhood">
               {hood_options}
             </select>
           </div>
           <label class="filter-toggle">
-            <input type="checkbox" id="filter-bilingual"> Bilingual EN/FR
+            <input type="checkbox" id="filter-bilingual"> {esc(toggle_bi)}
           </label>
           <label class="filter-toggle">
-            <input type="checkbox" id="filter-fitzpatrick"> Fitzpatrick IV–VI flagged
+            <input type="checkbox" id="filter-fitzpatrick"> {esc(toggle_fitz)}
           </label>
-          <span id="visible-clinic-count" class="filter-count">Showing {len(organic)} clinics</span>
+          <span id="visible-clinic-count" class="filter-count">{esc(count_initial)}</span>
         </div>
 
         <div id="organic-clinic-list" class="clinic-list">
@@ -1845,19 +2310,34 @@ def build_service_city_page(city, svc, clinics, rubric):
     </section>
     """
 
+    in_language = "fr-CA" if is_fr else "en-CA"
     ld: list[dict[str, Any]] = [
         {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
-                {"@type": "ListItem", "position": 2, "name": f"{svc['name']} in {city['name']}", "item": f"{SITE_URL}{canonical_path}"},
+                {"@type": "ListItem", "position": 1, "name": bc_home_label, "item": f"{SITE_URL}{bc_home_href}"},
+                {"@type": "ListItem", "position": 2, "name": h1_text, "item": f"{SITE_URL}{canonical_path}"},
             ],
         },
         {
             "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": page_title,
+            "url": f"{SITE_URL}{canonical_path}",
+            "description": page_desc,
+            "inLanguage": in_language,
+            "dateModified": schema_date_modified,
+            "isPartOf": {
+                "@type": "WebSite",
+                "name": "Clarté Index",
+                "url": f"{SITE_URL}/",
+            },
+        },
+        {
+            "@context": "https://schema.org",
             "@type": "ItemList",
-            "name": f"{svc['name']} Clinics in {city['name']}",
+            "name": list_name,
             "numberOfItems": len(organic),
             "itemListElement": [
                 {
@@ -1870,34 +2350,40 @@ def build_service_city_page(city, svc, clinics, rubric):
             ],
         },
     ]
-    if svc.get("faqs"):
+    if faqs:
         ld.append(
             {
                 "@context": "https://schema.org",
                 "@type": "FAQPage",
+                "inLanguage": in_language,
+                "dateModified": schema_date_modified,
                 "mainEntity": [
                     {
                         "@type": "Question",
                         "name": f["q"],
                         "acceptedAnswer": {"@type": "Answer", "text": f["a"]},
                     }
-                    for f in svc["faqs"]
+                    for f in faqs
                 ],
             }
         )
 
     page = render_layout(
-        title=f"Best {svc['name']} in {city['name']} — Technical Directory | Clarté Index",
-        description=f"Compare {svc['name']} clinics in {city['name']}, QC on device generation, CMQ/OIIQ credentials, protocols, and Fitzpatrick skin-tone safety.",
+        title=page_title,
+        description=page_desc,
         canonical_path=canonical_path,
         body_html=body,
         json_ld_blocks=ld,
+        services=services,
         active_nav="services",
+        lang=lang,
+        alt_en_path=en_path,
+        alt_fr_path=fr_path,
     )
-    write_file(f"{city['slug']}/{svc['slug']}/index.html", page)
+    write_file(out_file, page)
 
 
-def build_clinic_profile(clinic, cities_map, services_map, rubric):
+def build_clinic_profile(clinic, cities_map, services_map, rubric, services):
     city = cities_map[clinic["city"]]
     score = compute_weighted_score(clinic, rubric)
 
@@ -1968,6 +2454,9 @@ def build_clinic_profile(clinic, cities_map, services_map, rubric):
     </section>
     """
 
+    clinic_date_modified = valid_iso_date(clinic.get("last_reviewed")) or BUILD_DATE
+    is_non_indexable = bool(clinic.get("is_sample") or clinic.get("is_sponsored"))
+
     ld: list[dict[str, Any]] = [
         {
             "@context": "https://schema.org",
@@ -1978,7 +2467,7 @@ def build_clinic_profile(clinic, cities_map, services_map, rubric):
             ],
         }
     ]
-    if clinic.get("is_sample") or clinic.get("is_sponsored"):
+    if is_non_indexable:
         ld.append(
             {
                 "@context": "https://schema.org",
@@ -1986,9 +2475,27 @@ def build_clinic_profile(clinic, cities_map, services_map, rubric):
                 "name": f"{clinic['name']} — Technical Profile | Clarté Index",
                 "url": f"{SITE_URL}{canonical_path}",
                 "description": clinic["summary"],
+                "inLanguage": "en-CA",
+                "dateModified": clinic_date_modified,
             }
         )
     else:
+        ld.append(
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": f"{clinic['name']} — Technical Profile | Clarté Index",
+                "url": f"{SITE_URL}{canonical_path}",
+                "description": clinic["summary"],
+                "inLanguage": "en-CA",
+                "dateModified": clinic_date_modified,
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "name": "Clarté Index",
+                    "url": f"{SITE_URL}/",
+                },
+            }
+        )
         clinic_schema: dict[str, Any] = {
             "@context": "https://schema.org",
             "@type": "MedicalBusiness",
@@ -2015,6 +2522,8 @@ def build_clinic_profile(clinic, cities_map, services_map, rubric):
         canonical_path=canonical_path,
         body_html=body,
         json_ld_blocks=ld,
+        services=services,
+        robots_meta="noindex, follow" if is_non_indexable else None,
     )
     write_file(f"clinics/{clinic['slug']}/index.html", page)
 
@@ -2068,7 +2577,8 @@ def build_llms_txt(
             "",
             "## Core Pages",
             "",
-            f"- [Home]({SITE_URL}/): Clarté Index directory overview and active city benchmarks.",
+            f"- [Home (EN)]({SITE_URL}/): Clarté Index directory overview and active city benchmarks.",
+            f"- [Accueil (FR)]({SITE_URL}/fr/): Version française du répertoire Clarté Index pour Montréal.",
             f"- [Methodology]({SITE_URL}/methodology/): Public {rubric['scoring_scale']['max']}-point weighted scoring rubric and zero-pay-to-rank policy.",
         ]
     )
@@ -2077,7 +2587,7 @@ def build_llms_txt(
         lines.extend(
             [
                 "",
-                f"## {city['name']} Service Pages ({len(services)} services)",
+                f"## {city['name']} Service Pages — English ({len(services)} services)",
                 "",
             ]
         )
@@ -2089,6 +2599,23 @@ def build_llms_txt(
             )
             lines.append(
                 f"- [{svc['name']} / {svc['name_fr']}]({SITE_URL}/{city['slug']}/{svc['slug']}/): {count} {city['name']} clinics"
+            )
+
+        lines.extend(
+            [
+                "",
+                f"## {city['name_fr']} Service Pages — Français ({len(services)} services)",
+                "",
+            ]
+        )
+        for svc in services:
+            count = sum(
+                1
+                for cl in organic_clinics
+                if cl["city"] == city["slug"] and svc["slug"] in cl["services"]
+            )
+            lines.append(
+                f"- [{svc['name_fr']} ({svc['name']})]({SITE_URL}/fr/{city['slug']}/{svc['slug_fr']}/): {count} cliniques à {city['name_fr']}"
             )
 
     lines.extend(
@@ -2122,13 +2649,32 @@ def build_llms_txt(
     write_file("llms.txt", "\n".join(lines))
 
 
-def build_sitemap_and_robots(urls: list[str]) -> None:
-    url_entries = "\n".join(
-        f"  <url>\n    <loc>{esc(SITE_URL + u)}</loc>\n    <lastmod>{BUILD_DATE}</lastmod>\n    <changefreq>weekly</changefreq>\n  </url>"
-        for u in urls
-    )
+def build_sitemap_and_robots(entries: list[dict[str, Any]]) -> None:
+    url_blocks = []
+    for entry in entries:
+        loc = f"{SITE_URL}{entry['path']}"
+        alt_lines = ""
+        if entry.get("alt_en") and entry.get("alt_fr"):
+            en_href = f"{SITE_URL}{entry['alt_en']}"
+            fr_href = f"{SITE_URL}{entry['alt_fr']}"
+            alt_lines = (
+                f'\n    <xhtml:link rel="alternate" hreflang="en-CA" href="{esc(en_href)}"/>'
+                f'\n    <xhtml:link rel="alternate" hreflang="fr-CA" href="{esc(fr_href)}"/>'
+                f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{esc(en_href)}"/>'
+            )
+        lastmod = entry.get("lastmod") or BUILD_DATE
+        url_blocks.append(
+            f"  <url>\n"
+            f"    <loc>{esc(loc)}</loc>{alt_lines}\n"
+            f"    <lastmod>{esc(lastmod)}</lastmod>\n"
+            f"    <changefreq>weekly</changefreq>\n"
+            f"  </url>"
+        )
+
+    url_entries = "\n".join(url_blocks)
     sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {url_entries}
 </urlset>
 """
@@ -2177,23 +2723,48 @@ def main() -> None:
     write_file("assets/styles.css", generate_styles())
     write_file("assets/app.js", generate_js())
 
-    sitemap_urls = ["/", "/methodology/"]
+    sitemap_entries: list[dict[str, Any]] = [
+        {"path": "/", "alt_en": "/", "alt_fr": "/fr/"},
+        {"path": "/fr/", "alt_en": "/", "alt_fr": "/fr/"},
+        {"path": "/methodology/", "lastmod": valid_iso_date(rubric.get("last_updated")) or BUILD_DATE},
+    ]
     build_home(cities, services, rubric, clinics)
-    build_methodology(rubric)
+    build_home_fr(cities, services, rubric, clinics)
+    build_methodology(rubric, services)
+    html_pages = 3
 
     for city in cities:
         if not city["is_active"]:
             continue
         for svc in services:
-            build_service_city_page(city, svc, clinics, rubric)
-            sitemap_urls.append(f"/{city['slug']}/{svc['slug']}/")
+            organic_svc = [
+                c for c in clinics
+                if c["city"] == city["slug"] and not c["is_sponsored"] and svc["slug"] in c["services"]
+            ]
+            svc_lastmod = latest_reviewed_date(organic_svc) or BUILD_DATE
+            en_path = f"/{city['slug']}/{svc['slug']}/"
+            fr_path = f"/fr/{city['slug']}/{svc['slug_fr']}/"
+
+            build_service_city_page(city, svc, clinics, rubric, services, lang="en")
+            build_service_city_page(city, svc, clinics, rubric, services, lang="fr")
+            html_pages += 2
+
+            sitemap_entries.append({"path": en_path, "alt_en": en_path, "alt_fr": fr_path, "lastmod": svc_lastmod})
+            sitemap_entries.append({"path": fr_path, "alt_en": en_path, "alt_fr": fr_path, "lastmod": svc_lastmod})
 
     for clinic in clinics:
-        build_clinic_profile(clinic, cities_map, services_map, rubric)
-        sitemap_urls.append(f"/clinics/{clinic['slug']}/")
+        build_clinic_profile(clinic, cities_map, services_map, rubric, services)
+        html_pages += 1
+        if not (clinic.get("is_sponsored") or clinic.get("is_sample")):
+            sitemap_entries.append(
+                {
+                    "path": f"/clinics/{clinic['slug']}/",
+                    "lastmod": valid_iso_date(clinic.get("last_reviewed")) or BUILD_DATE,
+                }
+            )
 
     build_llms_txt(cities, services, rubric, clinics)
-    build_sitemap_and_robots(sitemap_urls)
+    build_sitemap_and_robots(sitemap_entries)
 
     # Hosting convenience files
     write_file(
@@ -2205,7 +2776,7 @@ def main() -> None:
         json.dumps({"cleanUrls": True, "trailingSlash": True}, indent=2) + "\n",
     )
 
-    print(f"Built {len(sitemap_urls)} pages into {DIST_DIR}")
+    print(f"Built {html_pages} HTML pages ({len(sitemap_entries)} sitemap URLs) into {DIST_DIR}")
 
 
 if __name__ == "__main__":

@@ -41,10 +41,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (countEl) {
-      countEl.textContent =
-        visible.length === cards.length
-          ? `Showing ${visible.length} clinics`
-          : `Showing ${visible.length} of ${cards.length} clinics`;
+      const isFr = (document.documentElement.lang || "").toLowerCase().startsWith("fr");
+      if (isFr) {
+        countEl.textContent =
+          visible.length === cards.length
+            ? `${visible.length} cliniques affichées`
+            : `${visible.length} sur ${cards.length} cliniques affichées`;
+      } else {
+        countEl.textContent =
+          visible.length === cards.length
+            ? `Showing ${visible.length} clinics`
+            : `Showing ${visible.length} of ${cards.length} clinics`;
+      }
     }
   }
 
