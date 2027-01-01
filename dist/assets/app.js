@@ -41,7 +41,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${visible.length} of ${cards.length} template entries`;
+      countEl.textContent =
+        visible.length === cards.length
+          ? `Showing ${visible.length} clinics`
+          : `Showing ${visible.length} of ${cards.length} clinics`;
     }
   }
 

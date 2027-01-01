@@ -1,0 +1,69 @@
+# Clarté Index
+
+> Clarté Index puts every treatment under a microscope. We examine exactly what each clinic is offering — the device and its generation, the hands operating it, the protocol, the price — and what that treatment will actually do to the body, so anyone can decide with clarity before anyone touches their skin.
+
+Canonical URL: https://clarteindex.ca/
+Build date: 2026-12-31
+
+## Methodology & Scoring Rubric (v1.0.0)
+
+Scale: 0–100 (Weighted Technical Benchmark Score).
+
+- **Device & Generation (25%)**: Evaluates whether the clinic deploys current, Health Canada–licensed medical-grade platforms with verifiable OEM consumables rather than outdated or ambiguous equipment.
+- **Provider Credentials (25%)**: Reviews active licensing of the performing practitioner and medical director (CMQ / OIIQ in Québec), clinical oversight structure, and specialty training disclosures.
+- **Technique & Protocol Depth (20%)**: Assesses documented protocols: parameter logging, zone-specific depth or wavelength customization, patch testing, informed consent, and emergency readiness.
+- **Skin-Tone & Safety Coverage (10%)**: Scores availability of Fitzpatrick I–VI safe options (e.g., 1064nm Nd:YAG, insulated RF tips, melanin-safe peels) and honest communication of contraindications.
+- **Price Transparency (10%)**: Measures whether clear starting prices, package ranges, or consultation fee policies are published publicly before booking.
+- **Consultation & Follow-Up (10%)**: Evaluates pre-treatment assessment rigor, unpressured education, documented aftercare instructions, and accessible two-week or post-procedure follow-up.
+
+## Editorial & Integrity Policy
+
+Organic rankings on Clarté Index cannot be purchased, accelerated, or influenced by advertising, affiliate partnerships, or clinic sponsorships. Optional Sponsored Spotlight slots are visibly separated above or alongside organic results and clearly labeled as Paid Placement.
+
+- No Pay-to-Rank: Commercial relationships never alter rubric weights or organic ordering.
+- Evidence-Led Verification: Scores are only finalized once device models, licensing status, and published policies are verified directly.
+- Transparent Uncertainty: Unverified or placeholder entries are explicitly marked as Pending Verification rather than assigned fabricated ratings.
+- Safety & Skin-Tone Inclusion: Clinics are credited for clearly stating both what their technology treats well and which skin tones or conditions require referral elsewhere.
+- Sponsored Isolation: Optional sponsored slots are separated from organic rankings, labeled Paid Placement, use rel="sponsored" links, and never influence rubric scores.
+- Sourced Data Only: Clinic details reflect publicly verifiable clinical sources with explicit verification status and last-reviewed dates; no reviews, ratings, or prices are invented.
+
+## Core Pages
+
+- [Home](https://clarteindex.ca/): Clarté Index directory overview and active city benchmarks.
+- [Methodology](https://clarteindex.ca/methodology/): Public 100-point weighted scoring rubric and zero-pay-to-rank policy.
+
+## Montreal Service Pages (11 services)
+
+- [Laser Hair Removal / Épilation au laser](https://clarteindex.ca/montreal/laser-hair-removal/): 14 Montreal clinics
+- [RF Microneedling / Microneedling par radiofréquence](https://clarteindex.ca/montreal/rf-microneedling/): 8 Montreal clinics
+- [Injectables & Neuromodulators / Injectables et neuromodulateurs](https://clarteindex.ca/montreal/injectables-neuromodulators/): 12 Montreal clinics
+- [BBL / IPL Photofacial / Photorajeunissement BBL / IPL](https://clarteindex.ca/montreal/bbl-ipl-photofacial/): 8 Montreal clinics
+- [Medical Facials & Peels / Soins médico-esthétiques et peelings](https://clarteindex.ca/montreal/medical-facials-peels/): 13 Montreal clinics
+- [Dermal Fillers & Lip Augmentation / Agents de comblement et augmentation des lèvres](https://clarteindex.ca/montreal/dermal-fillers/): 11 Montreal clinics
+- [Non-Surgical Skin Tightening (Ultrasound & RF) / Raffermissement cutané non chirurgical (ultrasons et RF)](https://clarteindex.ca/montreal/non-surgical-skin-tightening/): 5 Montreal clinics
+- [Laser Skin Resurfacing (Fractional & CO2) / Resurfaçage cutané au laser (fractionné et CO2)](https://clarteindex.ca/montreal/laser-skin-resurfacing/): 7 Montreal clinics
+- [Non-Surgical Fat Reduction & Body Contouring / Réduction de graisse non chirurgicale et remodelage corporel](https://clarteindex.ca/montreal/non-surgical-body-contouring/): 6 Montreal clinics
+- [Collagen Biostimulators (Sculptra & Radiesse) / Biostimulateurs de collagène (Sculptra et Radiesse)](https://clarteindex.ca/montreal/collagen-biostimulators/): 10 Montreal clinics
+- [Medical Microneedling (Collagen Induction) / Micro-aiguillage médical (microneedling)](https://clarteindex.ca/montreal/medical-microneedling/): 3 Montreal clinics
+
+## Clinic Profiles (15 clinics)
+
+- [PEAU Esthétique Médicale](https://clarteindex.ca/clinics/peau-esthetique-medicale/) — Shaughnessy Village / Côte-des-Neiges, Montreal | Status: Partially Verified
+- [Clinique Face MD](https://clarteindex.ca/clinics/clinique-face-md/) — Saint-Henri, Montreal | Status: Partially Verified
+- [Victoria Park Medispa — Montreal](https://clarteindex.ca/clinics/victoria-park-medispa-montreal/) — Westmount / Downtown / Old Montreal, Montreal | Status: Partially Verified
+- [Dermapure Montreal — Westmount (formerly MunkMD)](https://clarteindex.ca/clinics/dermapure-montreal-westmount/) — Golden Square Mile / Westmount, Montreal | Status: Partially Verified
+- [Station L Médispa](https://clarteindex.ca/clinics/station-l-medispa/) — Westmount, Montreal | Status: Partially Verified
+- [SKN MD — Montréal](https://clarteindex.ca/clinics/skn-md-montreal/) — Old Montreal / Ville-Marie, Montreal | Status: Partially Verified
+- [Elle Clinique Esthétique Montréal](https://clarteindex.ca/clinics/elle-clinique-esthetique/) — Downtown / Golden Square Mile, Montreal | Status: Partially Verified
+- [Dr. Arie Benchetrit — Cosmedica](https://clarteindex.ca/clinics/dr-arie-benchetrit-cosmedica/) — Côte-des-Neiges / Pointe-Claire, Montreal | Status: Partially Verified
+- [Belle Clinique Esthétique](https://clarteindex.ca/clinics/belle-clinique-esthetique/) — Westmount, Montreal | Status: Partially Verified
+- [ML Aesthetic Clinic](https://clarteindex.ca/clinics/ml-aesthetic-clinic/) — Côte-des-Neiges, Montreal | Status: Partially Verified
+- [Illuminate Laser Clinic](https://clarteindex.ca/clinics/illuminate-laser-clinic/) — Saint-Henri, Montreal | Status: Partially Verified
+- [Centre Esthétique Montréal](https://clarteindex.ca/clinics/centre-esthetique-montreal/) — Old Montreal / Ville-Marie (Village), Montreal | Status: Partially Verified
+- [Aime-toi (M-TOI)](https://clarteindex.ca/clinics/aime-toi-m-toi/) — Centre-Sud / Plateau-Mont-Royal, Montreal | Status: Partially Verified
+- [Mediluxe](https://clarteindex.ca/clinics/mediluxe-montreal/) — Little Burgundy / Griffintown & Côte-Saint-Luc, Montreal | Status: Partially Verified
+- [Clinique NovoMédic](https://clarteindex.ca/clinics/clinique-novomedic/) — Saint-Laurent, Montreal | Status: Partially Verified
+
+## Sponsored Slot Disclosures (1 placeholder)
+
+- [[Sponsored Spotlight Slot — Available]](https://clarteindex.ca/clinics/sample-sponsored-spotlight/) — Downtown / Ville-Marie, Montreal | Status: Placeholder Slot | Paid Placement (isolated from organic rankings)

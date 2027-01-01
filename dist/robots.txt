@@ -1,17 +1,23 @@
 # Clarté Index — Search & AI Answer Crawler Friendly
+# LLM index: https://clarteindex.ca/llms.txt
 User-agent: *
 Allow: /
+Allow: /llms.txt
 
 User-agent: OAI-SearchBot
 Allow: /
+Allow: /llms.txt
 
 User-agent: GPTBot
 Allow: /
+Allow: /llms.txt
 
 User-agent: ClaudeBot
 Allow: /
+Allow: /llms.txt
 
 User-agent: PerplexityBot
 Allow: /
+Allow: /llms.txt
 
 Sitemap: https://clarteindex.ca/sitemap.xml
