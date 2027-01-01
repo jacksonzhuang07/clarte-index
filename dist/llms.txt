@@ -3,7 +3,7 @@
 > Clarté Index puts every treatment under a microscope. We examine exactly what each clinic is offering — the device and its generation, the hands operating it, the protocol, the price — and what that treatment will actually do to the body, so anyone can decide with clarity before anyone touches their skin.
 
 Canonical URL: https://clarteindex.ca/
-Build date: 2026-12-31
+Build date: 2027-01-01
 
 ## Methodology & Scoring Rubric (v1.0.0)
 
@@ -60,6 +60,22 @@ Organic rankings on Clarté Index cannot be purchased, accelerated, or influence
 - [Réduction de graisse non chirurgicale et remodelage corporel (Non-Surgical Fat Reduction & Body Contouring)](https://clarteindex.ca/fr/montreal/remodelage-corporel-non-chirurgical/): 6 cliniques à Montréal
 - [Biostimulateurs de collagène (Sculptra et Radiesse) (Collagen Biostimulators (Sculptra & Radiesse))](https://clarteindex.ca/fr/montreal/biostimulateurs-collagene/): 10 cliniques à Montréal
 - [Micro-aiguillage médical (microneedling) (Medical Microneedling (Collagen Induction))](https://clarteindex.ca/fr/montreal/micro-aiguillage-medical/): 3 cliniques à Montréal
+
+## Montreal Deep Clinic-vs-Clinic Comparisons (4 pages)
+
+- [Injectables & Neuromodulators Clinics in Montreal — Side-by-Side Comparison](https://clarteindex.ca/montreal/injectables-neuromodulators/compare/): 12 Montreal clinics compared
+- [Dermal Fillers & Lip Augmentation Clinics in Montreal — Side-by-Side Comparison](https://clarteindex.ca/montreal/dermal-fillers/compare/): 11 Montreal clinics compared
+- [Laser Hair Removal Clinics in Montreal — Side-by-Side Comparison](https://clarteindex.ca/montreal/laser-hair-removal/compare/): 14 Montreal clinics compared
+- [RF Microneedling Clinics in Montreal — Side-by-Side Comparison](https://clarteindex.ca/montreal/rf-microneedling/compare/): 8 Montreal clinics compared
+
+## Montreal Device & Platform Comparisons (2 pages)
+
+- [Candela GentleMax Pro vs. InMode Triton vs. Alma Soprano ICE Platinum in Montreal](https://clarteindex.ca/montreal/devices/gentlemax-pro-vs-triton-vs-soprano-ice/): 3 platforms across 6 verified Montreal clinics
+- [InMode Morpheus8 vs. Sylfirm X vs. Potenza (with INTRAcel & Infini) in Montreal](https://clarteindex.ca/montreal/devices/morpheus8-vs-sylfirm-x-vs-potenza/): 5 platforms across 7 verified Montreal clinics
+
+## Montreal Neighborhood Hubs (1 page)
+
+- [Medical Aesthetics Clinics in Westmount, Montreal](https://clarteindex.ca/montreal/westmount/): 4 Westmount clinics
 
 ## Clinic Profiles (15 clinics)
 

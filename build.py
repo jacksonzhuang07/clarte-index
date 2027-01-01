@@ -86,6 +86,444 @@ LANG_LABELS = {
     "ZH": "Chinese",
 }
 
+COMPARE_SERVICE_SLUGS = [
+    "injectables-neuromodulators",
+    "dermal-fillers",
+    "laser-hair-removal",
+    "rf-microneedling",
+]
+
+DEVICE_PAGES_SPEC: list[dict[str, Any]] = [
+    {
+        "slug": "gentlemax-pro-vs-triton-vs-soprano-ice",
+        "path": "/montreal/devices/gentlemax-pro-vs-triton-vs-soprano-ice/",
+        "service_slug": "laser-hair-removal",
+        "title": "GentleMax Pro vs. InMode Triton vs. Alma Soprano ICE in Montreal | Clarté Index",
+        "h1": "Candela GentleMax Pro vs. InMode Triton vs. Alma Soprano ICE Platinum in Montreal",
+        "description": "Compare Candela GentleMax Pro, InMode Triton, and Alma Soprano / Soprano ICE Platinum across verified Montreal laser hair removal clinics — wavelengths stated in clinic data, Fitzpatrick IV–VI notes, and published CAD pricing.",
+        "lead": (
+            "Comparing the three multi-clinic laser hair removal platforms verified in Montreal clinic data — "
+            "Candela GentleMax Pro, InMode Triton, and Alma Soprano / Soprano ICE Platinum — paired directly "
+            "with the Montreal clinics listing each platform, skin-tone disclosures, and published CAD rates."
+        ),
+        "platforms": [
+            {
+                "name": "Candela GentleMax Pro",
+                "pattern": r"gentlemax\s+pro",
+                "playbook_attrs": "Playbook Section 3 wavelength enumeration: 755nm Alexandrite + 1064nm Nd:YAG.",
+            },
+            {
+                "name": "InMode Triton",
+                "pattern": r"\btriton\b",
+                "playbook_attrs": "Playbook Section 3 wavelength enumeration: 755nm Alexandrite, 810nm Diode, 1064nm Nd:YAG.",
+            },
+            {
+                "name": "Alma Soprano / Soprano ICE Platinum",
+                "pattern": r"\bsoprano\b",
+                "playbook_attrs": "Playbook Section 3 wavelength enumeration: 755nm Alexandrite, 810nm Diode, 1064nm Nd:YAG.",
+            },
+        ],
+    },
+    {
+        "slug": "morpheus8-vs-sylfirm-x-vs-potenza",
+        "path": "/montreal/devices/morpheus8-vs-sylfirm-x-vs-potenza/",
+        "service_slug": "rf-microneedling",
+        "title": "Morpheus8 vs. Sylfirm X vs. Potenza (INTRAcel & Infini) in Montreal | Clarté Index",
+        "h1": "InMode Morpheus8 vs. Sylfirm X vs. Potenza (with INTRAcel & Infini) in Montreal",
+        "description": "Compare InMode Morpheus8, Sylfirm X, Potenza, INTRAcel, and Infini across verified Montreal RF microneedling clinics — platform details stated in clinic data, skin-tone/melasma notes, and published CAD session pricing.",
+        "lead": (
+            "Comparing all five named RF microneedling platforms verified in Montreal clinic data — "
+            "InMode Morpheus8, Sylfirm X™, Potenza™, INTRAcel™, and Infini™ — showing which Montreal clinics "
+            "list each system, platform attributes stated in clinic records, skin-tone disclosures, and published CAD rates."
+        ),
+        "platforms": [
+            {
+                "name": "InMode Morpheus8",
+                "pattern": r"morpheus8",
+                "playbook_attrs": None,
+            },
+            {
+                "name": "Sylfirm X™",
+                "pattern": r"sylfirm\s*x",
+                "playbook_attrs": None,
+            },
+            {
+                "name": "Potenza™",
+                "pattern": r"potenza",
+                "playbook_attrs": None,
+            },
+            {
+                "name": "INTRAcel™",
+                "pattern": r"intracel",
+                "playbook_attrs": None,
+            },
+            {
+                "name": "Infini™",
+                "pattern": r"\binfini\b",
+                "playbook_attrs": None,
+            },
+        ],
+    },
+]
+
+SERVICE_TO_DEVICE_PAGE = {
+    spec["service_slug"]: spec for spec in DEVICE_PAGES_SPEC
+}
+
+
+def strip_urls_for_matching(text: str) -> str:
+    return re.sub(r"https?://[^\s,)\]]+|/[a-z0-9/_-]+", " ", text, flags=re.I)
+
+
+def split_outside_parens(text: str, delim: str = ";") -> list[str]:
+    parts: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    for ch in text:
+        if ch == "(":
+            depth += 1
+            buf.append(ch)
+        elif ch == ")":
+            depth = max(0, depth - 1)
+            buf.append(ch)
+        elif depth == 0 and ch == delim:
+            seg = "".join(buf).strip()
+            if seg:
+                parts.append(seg)
+            buf = []
+        else:
+            buf.append(ch)
+    tail = "".join(buf).strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
+def split_sentences_outside_parens(text: str) -> list[str]:
+    parts: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    n = len(text)
+    i = 0
+    while i < n:
+        ch = text[i]
+        if ch == "(":
+            depth += 1
+            buf.append(ch)
+        elif ch == ")":
+            depth = max(0, depth - 1)
+            buf.append(ch)
+        elif (
+            depth == 0
+            and ch == "."
+            and i + 2 < n
+            and text[i + 1] == " "
+            and text[i + 2].isupper()
+            and not "".join(buf[-3:]).endswith("Dr")
+            and not "".join(buf[-4:]).endswith("Dre")
+        ):
+            buf.append(ch)
+            seg = "".join(buf).strip()
+            if seg:
+                parts.append(seg)
+            buf = []
+            i += 1
+        else:
+            buf.append(ch)
+        i += 1
+    tail = "".join(buf).strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
+def count_non_null_scores(clinic: dict[str, Any], rubric: dict[str, Any]) -> int:
+    scores = clinic.get("scores", {})
+    return sum(1 for dim in rubric["dimensions"] if scores.get(dim["key"]) is not None)
+
+
+def clinic_data_tier(clinic: dict[str, Any], rubric: dict[str, Any]) -> str:
+    return "A" if count_non_null_scores(clinic, rubric) >= 4 else "B"
+
+
+def sort_clinics_by_tier_and_name(
+    clinics: list[dict[str, Any]], rubric: dict[str, Any]
+) -> list[dict[str, Any]]:
+    return sorted(
+        clinics,
+        key=lambda c: (0 if clinic_data_tier(c, rubric) == "A" else 1, c["name"].lower()),
+    )
+
+
+def split_pricing_clauses(text: str) -> list[str]:
+    raw_parts: list[str] = []
+    for semi in split_outside_parens(text, ";"):
+        for sent in split_sentences_outside_parens(semi):
+            m = re.match(r"^([^$]*?\)):\s+(.*)$", sent)
+            if m:
+                raw_parts.append(m.group(2).strip())
+            else:
+                raw_parts.append(sent.strip())
+    return [p for p in raw_parts if p]
+
+
+SVC_PRICE_PATTERNS: dict[str, list[str]] = {
+    "injectables-neuromodulators": [
+        r"\bneuromodulator",
+        r"\bbotox\b",
+        r"\bdysport\b",
+        r"\bxeomin\b",
+        r"\bnuceiva\b",
+        r"\bboey\b",
+        r"\bmasseter\b",
+    ],
+    "dermal-fillers": [
+        r"\bdermal\s+filler",
+        r"\bha\s+dermal\s+filler",
+        r"\blip/dermal\s+filler",
+        r"\bfacial\s+dermal\s+filler",
+        r"\bfillers?\b",
+        r"\bliquid\s+facelift\b",
+    ],
+    "laser-hair-removal": [
+        r"\blaser\s+hair\s+removal\b",
+        r"\blhr\b",
+        r"\badvanced\s+hair\s+removal\b",
+        r"\btriton\s+lhr\b",
+        r"\bunderarms?\b",
+        r"\bbikini\b",
+        r"\bbrazilian\b",
+        r"\bfull\s+body\b",
+        r"\bfull\s+legs?\b",
+        r"\bsingle\s+facial\s+areas\b",
+        r"\bsingle-area\s+tiers\b",
+        r"\bbuy\s+5\s+get\s+1\s+free\b",
+        r"\bzero\s+surcharge\s+for\s+nd:yag\b",
+    ],
+    "rf-microneedling": [
+        r"\brf\s+microneedling\b",
+        r"\bmorpheus8\b",
+        r"\bsylfirm\s*x",
+        r"\bintracel\b",
+        r"\bpotenza\b",
+        r"\binfini\b",
+    ],
+}
+
+
+def extract_service_price(clinic: dict[str, Any], svc_slug: str) -> str:
+    notes = (clinic.get("pricing_notes") or "").strip()
+    if not notes or re.match(r"^No published pricing found", notes, re.I):
+        return "Not published"
+    if clinic.get("services") == [svc_slug]:
+        clauses = split_pricing_clauses(notes)
+        matched = [c for c in clauses if "$" in c]
+        return "; ".join(matched) if matched else "Not published"
+
+    clauses = split_pricing_clauses(notes)
+    pats = SVC_PRICE_PATTERNS.get(svc_slug, [])
+    matched: list[str] = []
+    is_regular_trial = bool(re.search(r"Regular\s*/\s*Trial", notes, re.I))
+    for cl in clauses:
+        has_dollar = "$" in cl
+        is_surcharge_note = (
+            svc_slug == "laser-hair-removal"
+            and bool(re.search(r"zero\s+surcharge\s+for\s+nd:yag", cl, re.I))
+        )
+        if not has_dollar and not is_surcharge_note:
+            continue
+        if re.match(
+            r"^(Consultations?|Medical consultation|Physician consultation|Nurse Aesthetic Consultation|Post-treatment|Complimentary|VISIA)",
+            cl,
+            re.I,
+        ):
+            continue
+        if svc_slug == "injectables-neuromodulators" and "Dermal fillers" in cl and "Neuromodulators" in cl:
+            cl = cl.split(", Dermal fillers")[0].strip()
+        elif svc_slug == "dermal-fillers" and "Dermal fillers" in cl and "Neuromodulators" in cl:
+            cl = cl[cl.index("Dermal fillers"):].strip()
+        if (
+            svc_slug == "laser-hair-removal"
+            and re.search(
+                r"\b(lumecca|bbl\s+hero|bbl\s+forever|morpheus8|peels?|hydrafacial|skinceuticals|m22)\b",
+                cl,
+                re.I,
+            )
+            and not re.search(r"\b(hair\s+removal|lhr)\b", cl, re.I)
+        ):
+            continue
+        if (
+            svc_slug == "dermal-fillers"
+            and re.search(r"\b(botox|neuromodulator)\b", cl, re.I)
+            and not re.search(r"\bfiller", cl, re.I)
+        ):
+            continue
+        if any(re.search(p, cl, re.I) for p in pats):
+            matched.append(cl)
+    if not matched:
+        return "Not published"
+    out = "; ".join(matched)
+    if is_regular_trial and "/" in out and "Regular / Trial" not in out:
+        out = f"Regular / Trial: {out}"
+    return out
+
+
+def extract_service_devices(clinic: dict[str, Any], svc_slug: str) -> tuple[bool, list[str]]:
+    """Return (is_model_unnamed, verbatim_matching_device_entries)."""
+    devs = clinic.get("devices", [])
+    hits: list[str] = []
+    if svc_slug == "laser-hair-removal":
+        pat = r"(laser\s+hair\s+removal|hair\s+removal|gentlemax|triton|soprano|lightsheer|cutera\s+nd:yag|elite\s+iq|diode\s+laser)"
+    elif svc_slug == "rf-microneedling":
+        pat = r"(rf\s+microneedling|morpheus8|sylfirm\s*x|intracel|potenza|infini|microneedling-rf)"
+    elif svc_slug == "injectables-neuromodulators":
+        pat = r"(neuromodulator|botulinum\s+toxin|botox|dysport|xeomin|nuceiva|letybo|boey)"
+    elif svc_slug == "dermal-fillers":
+        pat = r"(dermal\s+filler|dermal/lip\s+filler|ha\s+filler|fillers/biostimulators|juv[eé]derm|restylane|teosyal|amalian)"
+    else:
+        pat = r"$^"
+
+    for d in devs:
+        d_clean = strip_urls_for_matching(d)
+        if svc_slug == "rf-microneedling" and "excluded from rf-microneedling" in d.lower():
+            continue
+        if re.search(pat, d_clean, re.I):
+            hits.append(d)
+
+    if not hits:
+        return (True, [])
+
+    joined_clean = strip_urls_for_matching(" ".join(hits)).lower()
+    unnamed = False
+    if svc_slug == "laser-hair-removal":
+        if any(
+            k in joined_clean
+            for k in ["manufacturer/model unnamed", "not named", "exact cutera model unnamed"]
+        ):
+            unnamed = True
+    elif svc_slug == "rf-microneedling":
+        if "not named" in joined_clean or "unnamed" in joined_clean:
+            unnamed = True
+    elif svc_slug == "injectables-neuromodulators":
+        if not re.search(r"\b(botox|dysport|xeomin|nuceiva|letybo|boey)\b", joined_clean, re.I):
+            unnamed = True
+    elif svc_slug == "dermal-fillers":
+        if not re.search(r"\b(juv[eé]derm|restylane|teosyal|amalian)\b", joined_clean, re.I):
+            unnamed = True
+    return (unnamed, hits)
+
+
+def extract_credentials_info(clinic: dict[str, Any]) -> dict[str, Any]:
+    creds = clinic.get("credentials", {})
+    md = (creds.get("medical_director") or "").strip()
+    ops = (creds.get("operators") or "").strip()
+    over = (creds.get("oversight_note") or "").strip()
+    combined = f"{md} {ops} {over}".lower()
+    pending_licence = bool(
+        re.search(r"(unverified|pending\s+verification|no\s+cmq-licensed|none\s+—)", combined)
+        or clinic.get("scores", {}).get("provider_credentials") is None
+    )
+    return {
+        "medical_director": md or "Not stated in clinic data",
+        "operators": ops or "Not stated in clinic data",
+        "oversight_note": over or "Not stated in clinic data",
+        "pending_licence": pending_licence,
+    }
+
+
+def extract_service_skin_tone(clinic: dict[str, Any], svc_slug: str) -> tuple[str, str]:
+    flag_raw = clinic.get("fitzpatrick_iv_vi_ready")
+    if flag_raw is True:
+        flag = "Yes"
+    elif flag_raw is False:
+        flag = "No"
+    else:
+        flag = "Not stated"
+
+    notes = (clinic.get("skin_tone_notes") or "").strip()
+    if not notes:
+        return (flag, "Not stated in clinic data")
+    if notes.lower().startswith("pending verification"):
+        return (flag, notes)
+    if clinic.get("services") == [svc_slug]:
+        return (flag, notes)
+
+    sents = split_sentences_outside_parens(notes)
+    if svc_slug == "laser-hair-removal":
+        pat = r"(laser|lhr|nd:yag|1064|alexandrite|diode|gentlemax|triton|soprano|lightsheer|cutera|elite\s+iq|bbl|hair\s+removal|all\s+skin\s+types|phototypes|darker\s+skin|pending\s+verification)"
+    elif svc_slug == "rf-microneedling":
+        pat = r"(morpheus8|sylfirm|intracel|potenza|infini|rf\b|insulated|melasma|pih|all\s+skin\s+types|phototypes|pending\s+verification)"
+    else:
+        pat = r"(all\s+skin\s+types|phototypes|keloid|pih|darker\s+skin|melasma|pending\s+verification)"
+
+    matched = [s for s in sents if re.search(pat, strip_urls_for_matching(s), re.I)]
+    if svc_slug == "laser-hair-removal":
+        matched = [
+            s
+            for s in matched
+            if not (
+                re.search(
+                    r"\b(morpheus8|infini|sylfirm|peels?|bela\s+md|jetpeel|hydrafacial|lumecca|viora|biostimulators?)\b",
+                    strip_urls_for_matching(s),
+                    re.I,
+                )
+                and not re.search(
+                    r"\b(lhr|laser\s+hair|hair\s+removal|triton|gentlemax|soprano|lightsheer|diode|1064|nd:yag|elite\s+iq)\b",
+                    strip_urls_for_matching(s),
+                    re.I,
+                )
+            )
+            and not (
+                re.search(r"\bbbl\b", strip_urls_for_matching(s), re.I)
+                and not re.search(r"hair\s+removal", strip_urls_for_matching(s), re.I)
+            )
+        ]
+    elif svc_slug == "rf-microneedling":
+        matched = [
+            s
+            for s in matched
+            if not (
+                re.search(
+                    r"\b(lhr|laser\s+hair|hair\s+removal|peels?|bela\s+md|jetpeel|bbl|ipl|lightsheer|viora|biostimulators?)\b",
+                    strip_urls_for_matching(s),
+                    re.I,
+                )
+                and not re.search(
+                    r"\b(morpheus8|sylfirm|intracel|potenza|infini|rf\b)",
+                    strip_urls_for_matching(s),
+                    re.I,
+                )
+            )
+        ]
+    elif svc_slug in ("injectables-neuromodulators", "dermal-fillers"):
+        matched = [
+            s
+            for s in matched
+            if not re.search(
+                r"\b(lhr|laser\s+hair|hair\s+removal|morpheus8|sylfirm|intracel|infini|bbl|ipl|peels?|hydrafacial|bela\s+md|jetpeel|lightsheer|triton|gentlemax|soprano|cutera|elite\s+iq|lumecca|viora|biostimulators?)\b",
+                strip_urls_for_matching(s),
+                re.I,
+            )
+        ]
+    if not matched:
+        return (flag, "No service-specific skin-tone caveat stated in clinic data")
+    return (flag, " ".join(matched))
+
+
+def render_table_dimension_scores(clinic: dict[str, Any], rubric: dict[str, Any]) -> str:
+    scores = clinic.get("scores", {})
+    items = []
+    for dim in rubric["dimensions"]:
+        val = scores.get(dim["key"])
+        if val is not None:
+            val_html = f'<dd class="dim-score-val">{val:g}/100</dd>'
+        else:
+            val_html = '<dd class="dim-score-val is-pending">Pending</dd>'
+        items.append(
+            f'<div class="dim-score-item"><dt>{esc(dim["label"])}</dt>{val_html}</div>'
+        )
+    return f'<dl class="dim-score-list">{"".join(items)}</dl>'
+
 
 def load_json(name: str) -> Any:
     with open(DATA_DIR / name, "r", encoding="utf-8") as f:
@@ -1261,6 +1699,197 @@ details.expander[open] > summary .expander-icon::after {
 }
 
 /* Mobile-first responsiveness (390px clean, zero overflow) */
+/* Deep comparison & criteria tables (never collapsed inside <details>) */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 960px;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.compare-table.is-compact {
+  min-width: 780px;
+}
+
+.compare-table thead th {
+  text-align: left;
+  vertical-align: bottom;
+  padding: 13px 14px;
+  background: var(--surface-tint);
+  border-bottom: 2px solid var(--border-strong);
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.compare-table tbody td {
+  vertical-align: top;
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table tbody tr.is-partial {
+  background: #FCFBF8;
+}
+
+.cell-clinic-name {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.cell-clinic-name a {
+  color: var(--accent);
+}
+
+.cell-meta-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.badge-partial {
+  background: var(--brass-light);
+  color: var(--brass);
+  border: 1px solid rgba(156, 122, 60, 0.32);
+}
+
+.cell-list {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.cell-list li {
+  margin-bottom: 4px;
+}
+
+.cell-list li:last-child {
+  margin-bottom: 0;
+}
+
+.cell-flag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.cell-flag.is-yes {
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid rgba(31, 74, 66, 0.2);
+}
+
+.cell-flag.is-no {
+  background: var(--surface-tint);
+  color: var(--ink-muted);
+  border: 1px solid var(--border-strong);
+}
+
+.cell-flag.is-warn {
+  background: var(--brass-light);
+  color: var(--brass);
+  border: 1px solid rgba(156, 122, 60, 0.35);
+}
+
+.cred-block p {
+  margin: 0 0 6px;
+}
+
+.cred-block p:last-child {
+  margin-bottom: 0;
+}
+
+.dim-score-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 195px;
+}
+
+.dim-score-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.77rem;
+}
+
+.dim-score-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.dim-score-item dt {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.dim-score-val {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.dim-score-val.is-pending {
+  color: var(--ink-soft);
+}
+
+.compare-cta-strip {
+  margin-top: 18px;
+  padding: 16px 20px;
+  background: var(--accent-light);
+  border: 1px solid rgba(31, 74, 66, 0.22);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.compare-cta-strip p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.compare-cta-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 680px) {
   .container { padding: 0 16px; }
   .hero { padding: 36px 0 32px; }
@@ -1445,6 +2074,7 @@ def render_layout(
         footer_col_3_title = "Integrity & Expansion"
         footer_col_3_links = (
             '<a href="/methodology/">Public Scoring Rubric</a>\n'
+            '            <a href="/montreal/westmount/">Westmount Clinics Hub</a>\n'
             '            <a href="/fr/">Version française (Montréal)</a>\n'
             '            <span>Ottawa, ON (Coming Soon)</span>\n'
             '            <span>Toronto, ON (Coming Soon)</span>\n'
@@ -1581,7 +2211,7 @@ def build_home(cities, services, rubric, clinics):
             <span class="badge {'badge-accent' if c['is_active'] else 'badge-sample'}">{'Active MVP' if c['is_active'] else 'Coming Soon'}</span>
           </div>
           <h3>{esc(c['name'])}</h3>
-          {'<a href="/montreal/laser-hair-removal/" class="card-link">Explore Montreal →</a>' if c['is_active'] else f'<span style="font-size:0.82rem; color:var(--ink-soft); margin-top:auto;">Planned: {esc(c["launch_quarter"])}</span>'}
+          {'<a href="/montreal/laser-hair-removal/" class="card-link">Explore Montreal →</a><a href="/montreal/westmount/" class="card-link" style="margin-top:0; padding-top:2px;">Westmount Clinics Hub →</a>' if c['is_active'] else f'<span style="font-size:0.82rem; color:var(--ink-soft); margin-top:auto;">Planned: {esc(c["launch_quarter"])}</span>'}
         </div>"""
         for c in cities
     )
@@ -2220,6 +2850,23 @@ def build_service_city_page(city, svc, clinics, rubric, services, lang: str = "e
         list_name = f"{svc_name} Clinics in {city_name}"
         out_file = f"{city['slug']}/{svc['slug']}/index.html"
 
+    compare_cta_html = ""
+    if not is_fr and city["slug"] == "montreal" and svc["slug"] in COMPARE_SERVICE_SLUGS:
+        dev_spec = SERVICE_TO_DEVICE_PAGE.get(svc["slug"])
+        dev_btn = (
+            f'<a href="{esc(dev_spec["path"])}" class="btn btn-secondary btn-sm">Compare Devices →</a>'
+            if dev_spec
+            else ""
+        )
+        compare_cta_html = f"""
+        <div class="compare-cta-strip">
+          <p><strong>Side-by-side table:</strong> Compare all {len(organic)} Montreal {esc(svc['name'].lower())} clinics on devices, credentials, published CAD prices, Fitzpatrick IV–VI readiness, and per-dimension scores.</p>
+          <div class="compare-cta-actions">
+            <a href="/montreal/{esc(svc['slug'])}/compare/" class="btn btn-primary btn-sm">Open Side-by-Side Comparison →</a>
+            {dev_btn}
+          </div>
+        </div>"""
+
     body = f"""
     <div class="container">
       <div class="breadcrumbs">
@@ -2238,7 +2885,7 @@ def build_service_city_page(city, svc, clinics, rubric, services, lang: str = "e
           <div class="answer-capsule-title">{esc(capsule_title)}</div>
           <dl class="answer-capsule-list">{capsule_rows_html}
           </dl>
-        </aside>
+        </aside>{compare_cta_html}
         <div class="notice-strip">
           <strong>{esc(notice_prefix)}</strong> {esc(notice_text)}
         </div>
@@ -2396,6 +3043,12 @@ def build_clinic_profile(clinic, cities_map, services_map, rubric, services):
     canonical_path = f"/clinics/{clinic['slug']}/"
     rel_attr = 'rel="sponsored noopener noreferrer"' if clinic["is_sponsored"] else 'rel="noopener noreferrer"'
 
+    westmount_hub_btn = (
+        '<a href="/montreal/westmount/" class="btn btn-secondary">View Westmount Clinics Hub →</a>'
+        if not clinic["is_sponsored"] and "westmount" in clinic.get("neighborhood", "").lower()
+        else ""
+    )
+
     body = f"""
     <div class="container">
       <div class="breadcrumbs">
@@ -2419,6 +3072,7 @@ def build_clinic_profile(clinic, cities_map, services_map, rubric, services):
             <p class="lead">{esc(clinic['summary'])}</p>
             <div class="hero-actions">
               <a href="{esc(clinic['website'])}" target="_blank" {rel_attr} class="btn btn-primary">Visit Official Website ↗</a>
+              {westmount_hub_btn}
             </div>
           </div>
           {render_score_badge(score)}
@@ -2528,11 +3182,1174 @@ def build_clinic_profile(clinic, cities_map, services_map, rubric, services):
     write_file(f"clinics/{clinic['slug']}/index.html", page)
 
 
+def render_compare_differentiators(
+    svc: dict[str, Any],
+    ordered_clinics: list[dict[str, Any]],
+) -> str:
+    slug = svc["slug"]
+
+    if slug == "dermal-fillers":
+        both_clinics = []
+        rows_html = []
+        for c in ordered_clinics:
+            evidence_lines = []
+            for d in c.get("devices", []):
+                if re.search(r"hyaluronidase|ultrasound", d, re.I) and not re.search(
+                    r"not\s+published|pending\s+verification", d, re.I
+                ):
+                    evidence_lines.append(d)
+            for p in c.get("consumables_protocols", []):
+                if re.search(r"hyaluronidase|ultrasound", p, re.I) and not re.search(
+                    r"not\s+published|pending\s+verification", p, re.I
+                ):
+                    evidence_lines.append(p)
+            combined_pos = " ".join(evidence_lines)
+            has_hyal = bool(re.search(r"hyaluronidase", combined_pos, re.I))
+            has_us = bool(re.search(r"ultrasound", combined_pos, re.I))
+            if has_hyal and has_us:
+                both_clinics.append(c)
+                status_html = '<span class="cell-flag is-yes">Both stated in clinic data</span>'
+                detail_html = "<ul class=\"cell-list\">" + "".join(
+                    f"<li>{esc(line)}</li>" for line in evidence_lines
+                ) + "</ul>"
+            else:
+                pending_lines = [
+                    p
+                    for p in c.get("consumables_protocols", [])
+                    if re.search(r"hyaluronidase|ultrasound", p, re.I)
+                ]
+                status_html = '<span class="cell-flag is-no">Not published (both)</span>'
+                if pending_lines:
+                    detail_html = esc(" ".join(pending_lines))
+                else:
+                    detail_html = "Not stated in clinic data"
+            rows_html.append(
+                f"""
+                <tr>
+                  <td><strong><a href="/clinics/{esc(c['slug'])}/">{esc(c['name'])}</a></strong></td>
+                  <td>{status_html}</td>
+                  <td>{detail_html}</td>
+                </tr>"""
+            )
+        return f"""
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Emergency Readiness: Hyaluronidase &amp; Facial Ultrasound Disclosures</h2>
+            <p class="section-desc">Among the {len(ordered_clinics)} Montreal dermal filler clinics compared, {len(both_clinics)} explicitly publish both on-site hyaluronidase reversibility and facial ultrasound imaging in current clinic data.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="compare-table is-compact">
+            <thead>
+              <tr>
+                <th>Clinic</th>
+                <th>Hyaluronidase + Ultrasound</th>
+                <th>Sourced Protocol / Device Disclosure</th>
+              </tr>
+            </thead>
+            <tbody>
+              {''.join(rows_html)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>"""
+
+    if slug == "laser-hair-removal":
+        non_laser_notes = []
+        rows_html = []
+        for c in ordered_clinics:
+            is_unnamed, dev_hits = extract_service_devices(c, "laser-hair-removal")
+            dev_text = " ".join(dev_hits)
+            dev_clean = strip_urls_for_matching(dev_text)
+            is_bbl_only = bool(
+                re.search(r"broad-spectrum\s+light|not\s+a\s+single-wavelength\s+medical\s+laser", dev_clean, re.I)
+            )
+            if is_bbl_only:
+                non_laser_notes.append((c, dev_hits))
+                wl_badge = '<span class="cell-flag is-warn">Broad-spectrum light (NOT medical laser)</span>'
+                wl_summary = " ".join(dev_hits)
+            elif is_unnamed and not dev_hits:
+                wl_badge = '<span class="cell-flag is-no">Model unnamed</span>'
+                wl_summary = "Model unnamed — no laser hair removal platform named in clinic data."
+            else:
+                wavelengths = []
+                if re.search(r"755\s*nm|alexandrite|alex\b", dev_clean, re.I):
+                    wavelengths.append("755nm Alexandrite")
+                if re.search(r"810\s*nm|diode|lightsheer", dev_clean, re.I):
+                    wavelengths.append("810nm / Diode")
+                if re.search(r"1064\s*nm|nd:yag|\byag\b", dev_clean, re.I):
+                    wavelengths.append("1064nm Nd:YAG")
+                if wavelengths:
+                    wl_badge = f'<span class="cell-flag is-yes">{esc(" · ".join(wavelengths))}</span>'
+                elif is_unnamed:
+                    wl_badge = '<span class="cell-flag is-no">Model unnamed</span>'
+                else:
+                    wl_badge = '<span class="cell-flag is-no">Wavelengths not itemized in entry</span>'
+                wl_summary = " ".join(dev_hits)
+            rows_html.append(
+                f"""
+                <tr>
+                  <td><strong><a href="/clinics/{esc(c['slug'])}/">{esc(c['name'])}</a></strong></td>
+                  <td>{wl_badge}</td>
+                  <td>{esc(wl_summary)}</td>
+                </tr>"""
+            )
+        bbl_callout = ""
+        if non_laser_notes:
+            bbl_items = "".join(
+                f"<p><strong><a href=\"/clinics/{esc(c['slug'])}/\">{esc(c['name'])}</a>:</strong> {esc(' '.join(hits))}</p>"
+                for c, hits in non_laser_notes
+            )
+            bbl_callout = f"""
+        <div class="notice-strip" style="margin-top:0; margin-bottom:20px; border-left-color:var(--brass); background:var(--brass-light);">
+          <strong>Non-Laser Light Disclosure (BBL vs. Medical Laser):</strong>
+          {bbl_items}
+        </div>"""
+        return f"""
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Wavelength Coverage &amp; Non-Laser Light Disclosures</h2>
+            <p class="section-desc">Wavelength and platform disclosures extracted directly from each clinic's sourced device list. For side-by-side platform details across multi-clinic systems, see our <a href="/montreal/devices/gentlemax-pro-vs-triton-vs-soprano-ice/">GentleMax Pro vs. Triton vs. Soprano ICE comparison</a>.</p>
+          </div>
+        </div>
+        {bbl_callout}
+        <div class="table-scroll">
+          <table class="compare-table is-compact">
+            <thead>
+              <tr>
+                <th>Clinic</th>
+                <th>Stated Wavelength / Modality Class</th>
+                <th>Sourced Device Entry</th>
+              </tr>
+            </thead>
+            <tbody>
+              {''.join(rows_html)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>"""
+
+    if slug == "rf-microneedling":
+        rf_spec = SERVICE_TO_DEVICE_PAGE["rf-microneedling"]
+        platform_rows = []
+        for plat in rf_spec["platforms"]:
+            matched = [
+                c
+                for c in ordered_clinics
+                if any(
+                    re.search(plat["pattern"], strip_urls_for_matching(d), re.I)
+                    and "excluded from rf-microneedling" not in d.lower()
+                    for d in c.get("devices", [])
+                )
+            ]
+            matched_sorted = sorted(matched, key=lambda x: x["name"].lower())
+            clinic_links = (
+                ", ".join(
+                    f'<a href="/clinics/{esc(c["slug"])}/">{esc(c["name"])}</a>'
+                    for c in matched_sorted
+                )
+                if matched_sorted
+                else "Not stated in clinic data"
+            )
+            platform_rows.append(
+                f"""
+                <tr>
+                  <td><strong>{esc(plat['name'])}</strong></td>
+                  <td>{len(matched_sorted)}</td>
+                  <td>{clinic_links}</td>
+                </tr>"""
+            )
+        unnamed_clinics = [
+            c for c in ordered_clinics if extract_service_devices(c, "rf-microneedling")[0]
+        ]
+        if unnamed_clinics:
+            unnamed_links = ", ".join(
+                f'<a href="/clinics/{esc(c["slug"])}/">{esc(c["name"])}</a>'
+                for c in sorted(unnamed_clinics, key=lambda x: x["name"].lower())
+            )
+            platform_rows.append(
+                f"""
+                <tr>
+                  <td><strong>Model unnamed</strong></td>
+                  <td>{len(unnamed_clinics)}</td>
+                  <td>{unnamed_links}</td>
+                </tr>"""
+            )
+        return f"""
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Named RF Microneedling Platforms in Montreal Clinic Data</h2>
+            <p class="section-desc">Programmatic enumeration of RF microneedling platforms present in current Montreal clinic records. Compare platforms in detail on <a href="{esc(rf_spec['path'])}">Morpheus8 vs. Sylfirm X vs. Potenza (with INTRAcel &amp; Infini)</a>.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="compare-table is-compact">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Clinics Listing Platform</th>
+                <th>Montreal Clinics</th>
+              </tr>
+            </thead>
+            <tbody>
+              {''.join(platform_rows)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>"""
+
+    if slug == "injectables-neuromodulators":
+        rows_html = []
+        for c in ordered_clinics:
+            is_unnamed, dev_hits = extract_service_devices(c, "injectables-neuromodulators")
+            consult = (c.get("consultation_notes") or "").strip()
+            has_followup = bool(
+                re.search(
+                    r"(2-week|two-week|10-to-14-day|10–14|2-to-4-week|1-week\s+follow-up)",
+                    consult,
+                    re.I,
+                )
+            )
+            brand_cell = (
+                '<span class="cell-flag is-no">Model unnamed</span>'
+                if is_unnamed
+                else f'<span class="cell-flag is-yes">Brand(s) named</span>'
+            )
+            dev_detail = " ".join(dev_hits) if dev_hits else "Model unnamed — no neuromodulator brand itemized in clinic data."
+            fu_cell = (
+                '<span class="cell-flag is-yes">Follow-up window stated</span>'
+                if has_followup
+                else '<span class="cell-flag is-no">Not stated in clinic data</span>'
+            )
+            rows_html.append(
+                f"""
+                <tr>
+                  <td><strong><a href="/clinics/{esc(c['slug'])}/">{esc(c['name'])}</a></strong></td>
+                  <td>{brand_cell}<div style="margin-top:4px;">{esc(dev_detail)}</div></td>
+                  <td>{fu_cell}<div style="margin-top:4px;">{esc(consult) if consult else 'Not published'}</div></td>
+                </tr>"""
+            )
+        return f"""
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Named Neuromodulator Brands &amp; Follow-Up Disclosures</h2>
+            <p class="section-desc">Comparison of which Montreal clinics itemize commercial botulinum toxin brands in sourced device lists and which publish explicit post-treatment follow-up timelines.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="compare-table is-compact">
+            <thead>
+              <tr>
+                <th>Clinic</th>
+                <th>Neuromodulator Brand Disclosure</th>
+                <th>Post-Treatment Follow-Up Disclosure</th>
+              </tr>
+            </thead>
+            <tbody>
+              {''.join(rows_html)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>"""
+
+    return ""
+
+
+def build_service_compare_page(
+    city: dict[str, Any],
+    svc: dict[str, Any],
+    clinics: list[dict[str, Any]],
+    rubric: dict[str, Any],
+    services: list[dict[str, Any]],
+) -> tuple[str, str, int]:
+    organic = [
+        c
+        for c in clinics
+        if c["city"] == city["slug"]
+        and not c.get("is_sponsored")
+        and not c.get("is_sample")
+        and svc["slug"] in c.get("services", [])
+    ]
+    ordered = sort_clinics_by_tier_and_name(organic, rubric)
+    tier_a = [c for c in ordered if clinic_data_tier(c, rubric) == "A"]
+    tier_b = [c for c in ordered if clinic_data_tier(c, rubric) == "B"]
+
+    canonical_path = f"/{city['slug']}/{svc['slug']}/compare/"
+    parent_path = f"/{city['slug']}/{svc['slug']}/"
+    last_reviewed = latest_reviewed_date(ordered)
+    schema_date_modified = last_reviewed or BUILD_DATE
+    published_price_range = extract_published_price_range(svc, lang="en")
+    dev_spec = SERVICE_TO_DEVICE_PAGE.get(svc["slug"])
+
+    table_rows_html = []
+    for c in ordered:
+        tier = clinic_data_tier(c, rubric)
+        nn_count = count_non_null_scores(c, rubric)
+        row_cls = ' class="is-partial"' if tier == "B" else ""
+        tier_badge = (
+            '<span class="badge badge-partial">Partial Data</span>'
+            if tier == "B"
+            else f'<span class="badge badge-accent">Tier A ({nn_count}/6 scored)</span>'
+        )
+        langs_badge = f'<span class="badge badge-sample">{" / ".join(c["languages"])}</span>'
+
+        is_unnamed, dev_hits = extract_service_devices(c, svc["slug"])
+        if not dev_hits:
+            dev_cell_html = '<span class="cell-flag is-no">Model unnamed</span>'
+        elif is_unnamed:
+            dev_items = "".join(f"<li>{esc(d)}</li>" for d in dev_hits)
+            dev_cell_html = (
+                '<span class="cell-flag is-no">Model unnamed</span>'
+                f'<ul class="cell-list">{dev_items}</ul>'
+            )
+        else:
+            dev_items = "".join(f"<li>{esc(d)}</li>" for d in dev_hits)
+            dev_cell_html = f'<ul class="cell-list">{dev_items}</ul>'
+
+        cred = extract_credentials_info(c)
+        cred_badge = (
+            '<span class="cell-flag is-warn">Pending CMQ/OIIQ verification</span>'
+            if cred["pending_licence"]
+            else ""
+        )
+        cred_cell_html = f"""
+          {cred_badge}
+          <div class="cred-block">
+            <p><strong>Medical director:</strong> {esc(cred['medical_director'])}</p>
+            <p><strong>Operators:</strong> {esc(cred['operators'])}</p>
+            <p><strong>Oversight:</strong> {esc(cred['oversight_note'])}</p>
+          </div>"""
+
+        price_text = extract_service_price(c, svc["slug"])
+        price_cell_html = (
+            '<span class="cell-flag is-no">Not published</span>'
+            if price_text == "Not published"
+            else esc(price_text)
+        )
+
+        fitz_flag, skin_excerpt = extract_service_skin_tone(c, svc["slug"])
+        fitz_cls = "is-yes" if fitz_flag == "Yes" else "is-no"
+        fitz_cell_html = (
+            f'<span class="cell-flag {fitz_cls}">Fitzpatrick IV–VI: {esc(fitz_flag)}</span>'
+            f'<div>{esc(skin_excerpt)}</div>'
+        )
+
+        consult_text = (c.get("consultation_notes") or "").strip() or "Not published"
+        consult_cell_html = (
+            '<span class="cell-flag is-no">Not published</span>'
+            if consult_text == "Not published"
+            else esc(consult_text)
+        )
+
+        dim_scores_html = render_table_dimension_scores(c, rubric)
+
+        table_rows_html.append(
+            f"""
+            <tr{row_cls}>
+              <td>
+                <div class="cell-clinic-name"><a href="/clinics/{esc(c['slug'])}/">{esc(c['name'])}</a></div>
+                <div>{esc(c['neighborhood'])}</div>
+                <div class="cell-meta-stack">
+                  {langs_badge}
+                  {tier_badge}
+                </div>
+              </td>
+              <td>{dev_cell_html}</td>
+              <td>{cred_cell_html}</td>
+              <td>{price_cell_html}</td>
+              <td>{fitz_cell_html}</td>
+              <td>{consult_cell_html}</td>
+              <td>{dim_scores_html}</td>
+            </tr>"""
+        )
+
+    capsule_rows = [
+        ("Treatment", f"{svc['name']} ({svc['name_fr']})"),
+        (
+            "Montreal clinics compared",
+            f"{len(ordered)} clinics ({len(tier_a)} Tier A with ≥4/6 scored dimensions; {len(tier_b)} Tier B Partial Data with 2–3/6 scored dimensions)",
+        ),
+    ]
+    if published_price_range:
+        capsule_rows.append(("Published Montreal price range", published_price_range))
+    capsule_rows.append(
+        (
+            "Row order & scoring",
+            "Ordered by data-completeness tier (Tier A, then Tier B), alphabetically by clinic name within each tier. Per-dimension scores render individually; no weighted overall score is shown while any dimension is Pending.",
+        )
+    )
+    if last_reviewed:
+        capsule_rows.append(("Last reviewed", last_reviewed))
+
+    capsule_rows_html = "".join(
+        f"""
+            <div class="answer-capsule-row">
+              <dt>{esc(label)}</dt>
+              <dd>{esc(val)}</dd>
+            </div>"""
+        for label, val in capsule_rows
+    )
+
+    device_cross_btn = (
+        f'<a href="{esc(dev_spec["path"])}" class="btn btn-secondary btn-sm">Compare Named Devices →</a>'
+        if dev_spec
+        else ""
+    )
+
+    differentiators_html = render_compare_differentiators(svc, ordered)
+
+    summary_sentence = (
+        f"Side-by-side technical comparison of {len(ordered)} Montreal clinics offering {svc['name']}, "
+        f"derived strictly from sourced clinic records covering device models, credentials, published CAD prices, "
+        f"Fitzpatrick IV–VI readiness, consultation terms, and individual rubric dimension scores."
+    )
+
+    body = f"""
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> <span>/</span>
+        <span>{esc(city['name'])}, {esc(city['province'])}</span> <span>/</span>
+        <a href="{esc(parent_path)}">{esc(svc['name'])}</a> <span>/</span>
+        <span>Compare</span>
+      </div>
+    </div>
+
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> {esc(city['name'])}, {esc(city['province'])} · Deep Clinic Comparison</div>
+        <h1>{esc(svc['name'])} Clinics in {esc(city['name'])}: Side-by-Side Comparison</h1>
+        <p class="lead">{esc(summary_sentence)}</p>
+        <aside class="answer-capsule" aria-label="Factual comparison summary">
+          <div class="answer-capsule-title">At-a-Glance Comparison Summary · {esc(city['name'])}, {esc(city['province'])}</div>
+          <dl class="answer-capsule-list">{capsule_rows_html}
+          </dl>
+        </aside>
+        <div class="hero-actions" style="margin-top:18px;">
+          <a href="{esc(parent_path)}" class="btn btn-secondary btn-sm">← Back to {esc(svc['name'])} Overview</a>
+          {device_cross_btn}
+        </div>
+        <div class="notice-strip">
+          <strong>Educational Comparison Only:</strong> {esc(city['regulatory_note'])}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>{esc(city['name'])} {esc(svc['name'])} Comparison Table ({len(ordered)} Clinics)</h2>
+            <p class="section-desc">Rows are grouped into Tier A (≥4 of 6 scored dimensions) followed by Tier B (2–3 of 6 scored dimensions, badged <em>Partial Data</em>), ordered alphabetically by clinic name within each tier. No clinic is ranked by score, and sponsored slots are excluded.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Clinic &amp; Area</th>
+                <th>Device / Platform &amp; Generation</th>
+                <th>Operator Credentials &amp; Oversight</th>
+                <th>Published Price (CAD, pre-tax)</th>
+                <th>Fitzpatrick IV–VI Readiness</th>
+                <th>Consultation &amp; Follow-Up Terms</th>
+                <th>Per-Dimension Scores</th>
+              </tr>
+            </thead>
+            <tbody>
+              {''.join(table_rows_html)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    {differentiators_html}
+    """
+
+    page_title = f"{svc['name']} Clinics in {city['name']} — Side-by-Side Comparison | Clarté Index"
+    page_desc = (
+        f"Compare {len(ordered)} Montreal {svc['name']} clinics side by side on named devices, "
+        "CMQ/OIIQ oversight disclosures, published CAD pricing, Fitzpatrick IV–VI readiness, and individual rubric scores."
+    )
+
+    ld: list[dict[str, Any]] = [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": f"{svc['name']} in {city['name']}", "item": f"{SITE_URL}{parent_path}"},
+                {"@type": "ListItem", "position": 3, "name": "Compare", "item": f"{SITE_URL}{canonical_path}"},
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": page_title,
+            "url": f"{SITE_URL}{canonical_path}",
+            "description": page_desc,
+            "inLanguage": "en-CA",
+            "dateModified": schema_date_modified,
+            "isPartOf": {
+                "@type": "WebSite",
+                "name": "Clarté Index",
+                "url": f"{SITE_URL}/",
+            },
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": f"{svc['name']} Clinics Compared in {city['name']}",
+            "numberOfItems": len(ordered),
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": i + 1,
+                    "name": c["name"],
+                    "url": f"{SITE_URL}/clinics/{c['slug']}/",
+                }
+                for i, c in enumerate(ordered)
+            ],
+        },
+    ]
+
+    page = render_layout(
+        title=page_title,
+        description=page_desc,
+        canonical_path=canonical_path,
+        body_html=body,
+        json_ld_blocks=ld,
+        services=services,
+        active_nav="services",
+        lang="en",
+    )
+    write_file(f"{city['slug']}/{svc['slug']}/compare/index.html", page)
+    return (canonical_path, schema_date_modified, len(ordered))
+
+
+def extract_platform_skin_tone_for_clinic(
+    clinic: dict[str, Any],
+    svc_slug: str,
+    plat_pattern: str,
+    other_platform_patterns: list[str],
+) -> str | None:
+    notes = (clinic.get("skin_tone_notes") or "").strip()
+    if not notes:
+        return None
+    if notes.lower().startswith("pending verification"):
+        return notes
+    sents = split_sentences_outside_parens(notes)
+    # First look for sentences explicitly naming this platform
+    direct = [
+        s for s in sents if re.search(plat_pattern, strip_urls_for_matching(s), re.I)
+    ]
+    if direct:
+        return " ".join(direct)
+    # Otherwise look for service-relevant skin-tone statements that do NOT exclusively name a different platform
+    _, svc_note = extract_service_skin_tone(clinic, svc_slug)
+    if svc_note in (
+        "Not stated in clinic data",
+        "No service-specific skin-tone caveat stated in clinic data",
+    ):
+        return None
+    svc_sents = split_sentences_outside_parens(svc_note)
+    kept = []
+    for s in svc_sents:
+        s_clean = strip_urls_for_matching(s)
+        mentions_other = any(re.search(op, s_clean, re.I) for op in other_platform_patterns)
+        mentions_this = bool(re.search(plat_pattern, s_clean, re.I))
+        if mentions_other and not mentions_this:
+            continue
+        kept.append(s)
+    return " ".join(kept) if kept else None
+
+
+def build_device_comparison_page(
+    city: dict[str, Any],
+    spec: dict[str, Any],
+    clinics: list[dict[str, Any]],
+    services_map: dict[str, dict[str, Any]],
+    services: list[dict[str, Any]],
+) -> tuple[str, str, int, int]:
+    organic_city = [
+        c
+        for c in clinics
+        if c["city"] == city["slug"]
+        and not c.get("is_sponsored")
+        and not c.get("is_sample")
+    ]
+    svc = services_map[spec["service_slug"]]
+    compare_path = f"/{city['slug']}/{svc['slug']}/compare/"
+    parent_path = f"/{city['slug']}/{svc['slug']}/"
+    canonical_path = spec["path"]
+
+    all_matched_clinics: dict[str, dict[str, Any]] = {}
+    rows_html = []
+    all_plat_patterns = [p["pattern"] for p in spec["platforms"]]
+
+    for plat in spec["platforms"]:
+        matched_entries: list[tuple[dict[str, Any], list[str]]] = []
+        for c in sorted(organic_city, key=lambda x: x["name"].lower()):
+            dev_hits = [
+                d
+                for d in c.get("devices", [])
+                if re.search(plat["pattern"], strip_urls_for_matching(d), re.I)
+                and "excluded from rf-microneedling" not in d.lower()
+            ]
+            if dev_hits:
+                matched_entries.append((c, dev_hits))
+                all_matched_clinics[c["slug"]] = c
+
+        # Column 2: Clinics listing platform
+        if matched_entries:
+            clinics_li = "".join(
+                f'<li><a href="/clinics/{esc(c["slug"])}/"><strong>{esc(c["name"])}</strong></a> ({esc(c["neighborhood"])})</li>'
+                for c, _ in matched_entries
+            )
+            clinics_cell = f'<ul class="cell-list">{clinics_li}</ul>'
+        else:
+            clinics_cell = "Not stated in clinic data"
+
+        # Column 3: Platform Attributes (sourced strictly from clinics.json devices[] + playbook Section 3)
+        attr_items = []
+        if plat.get("playbook_attrs"):
+            attr_items.append(f"<li>{esc(plat['playbook_attrs'])}</li>")
+        for c, hits in matched_entries:
+            for h in hits:
+                attr_items.append(f"<li><strong>{esc(c['name'])}:</strong> {esc(h)}</li>")
+        if plat["name"] == "Potenza™":
+            attr_items.append(
+                "<li><em>Further platform attributes (needle insulation, depth, pulse modes):</em> Not stated in clinic data.</li>"
+            )
+        elif plat["name"] == "InMode Morpheus8":
+            attr_items.append(
+                "<li><em>Needle insulation / depth specifications:</em> Not stated in clinic data.</li>"
+            )
+        attr_cell = (
+            f'<ul class="cell-list">{"".join(attr_items)}</ul>'
+            if attr_items
+            else "Not stated in clinic data"
+        )
+
+        # Column 4: Fitzpatrick / Skin-Tone Notes (from clinic data only)
+        other_pats = [op for op in all_plat_patterns if op != plat["pattern"]]
+        skin_items = []
+        for c, _ in matched_entries:
+            note = extract_platform_skin_tone_for_clinic(
+                c, spec["service_slug"], plat["pattern"], other_pats
+            )
+            if note:
+                skin_items.append(
+                    f"<li><strong>{esc(c['name'])}:</strong> {esc(note)}</li>"
+                )
+        skin_cell = (
+            f'<ul class="cell-list">{"".join(skin_items)}</ul>'
+            if skin_items
+            else '<span class="cell-flag is-no">Not stated in clinic data</span>'
+        )
+
+        # Column 5: Published Montreal Prices (attributed per clinic; otherwise Not published)
+        price_items = []
+        any_published = False
+        for c, hits in matched_entries:
+            p_text = extract_service_price(c, spec["service_slug"])
+            is_multi_fleet = any(
+                re.search(r"varies\s+by\s+clinic|select\s+clinics", h, re.I)
+                for h in hits
+            )
+            if p_text != "Not published":
+                any_published = True
+                if is_multi_fleet:
+                    price_items.append(
+                        f"<li><strong>{esc(c['name'])}:</strong> {esc(p_text)} <em>(clinic-wide range across listed platforms; platform-specific price not separately stated)</em></li>"
+                    )
+                else:
+                    price_items.append(
+                        f"<li><strong>{esc(c['name'])}:</strong> {esc(p_text)}</li>"
+                    )
+            else:
+                price_items.append(
+                    f"<li><strong>{esc(c['name'])}:</strong> Not published</li>"
+                )
+        price_cell = (
+            f'<ul class="cell-list">{"".join(price_items)}</ul>'
+            if any_published
+            else '<span class="cell-flag is-no">Not published</span>'
+        )
+
+        rows_html.append(
+            f"""
+            <tr>
+              <td>
+                <div class="cell-clinic-name">{esc(plat['name'])}</div>
+                <span class="badge badge-accent">{len(matched_entries)} Montreal {'clinic' if len(matched_entries) == 1 else 'clinics'}</span>
+              </td>
+              <td>{clinics_cell}</td>
+              <td>{attr_cell}</td>
+              <td>{skin_cell}</td>
+              <td>{price_cell}</td>
+            </tr>"""
+        )
+
+    matched_list = sorted(all_matched_clinics.values(), key=lambda x: x["name"].lower())
+    last_reviewed = latest_reviewed_date(matched_list)
+    schema_date_modified = last_reviewed or BUILD_DATE
+
+    capsule_rows = [
+        ("Platforms compared", ", ".join(p["name"] for p in spec["platforms"])),
+        ("Related service", f"{svc['name']} ({svc['name_fr']})"),
+        (
+            "Montreal clinics listing these platforms",
+            f"{len(matched_list)} unique verified clinics",
+        ),
+        (
+            "Data sourcing policy",
+            "Platform attributes, skin-tone disclosures, and CAD prices come strictly from clinic records and our Section 3 wavelength enumeration; absent attributes are marked Not stated in clinic data or Not published.",
+        ),
+    ]
+    if last_reviewed:
+        capsule_rows.append(("Last reviewed", last_reviewed))
+
+    capsule_rows_html = "".join(
+        f"""
+            <div class="answer-capsule-row">
+              <dt>{esc(label)}</dt>
+              <dd>{esc(val)}</dd>
+            </div>"""
+        for label, val in capsule_rows
+    )
+
+    body = f"""
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> <span>/</span>
+        <span>{esc(city['name'])}, {esc(city['province'])}</span> <span>/</span>
+        <a href="{esc(parent_path)}">{esc(svc['name'])}</a> <span>/</span>
+        <span>Device Comparison</span>
+      </div>
+    </div>
+
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> {esc(city['name'])}, {esc(city['province'])} · Device &amp; Platform Comparison</div>
+        <h1>{esc(spec['h1'])}</h1>
+        <p class="lead">{esc(spec['lead'])}</p>
+        <aside class="answer-capsule" aria-label="Device comparison summary">
+          <div class="answer-capsule-title">At-a-Glance Platform Summary · {esc(city['name'])}, {esc(city['province'])}</div>
+          <dl class="answer-capsule-list">{capsule_rows_html}
+          </dl>
+        </aside>
+        <div class="hero-actions" style="margin-top:18px;">
+          <a href="{esc(compare_path)}" class="btn btn-primary btn-sm">Compare All {esc(svc['name'])} Clinics →</a>
+          <a href="{esc(parent_path)}" class="btn btn-secondary btn-sm">← {esc(svc['name'])} Overview</a>
+        </div>
+        <div class="notice-strip">
+          <strong>Educational Comparison Only:</strong> {esc(city['regulatory_note'])}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Platform Criteria Table ({len(spec['platforms'])} Platforms)</h2>
+            <p class="section-desc">Each row lists the verified Montreal clinics naming that platform in clinic data, along with only the attributes, Fitzpatrick / skin-tone notes, and CAD prices supported by those clinic records. Sponsored slots are excluded.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Montreal Clinics Listing Platform</th>
+                <th>Platform Attributes (Clinic Data)</th>
+                <th>Fitzpatrick / Skin-Tone Notes (Clinic Data)</th>
+                <th>Published Montreal Prices (CAD, pre-tax)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {''.join(rows_html)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    """
+
+    ld: list[dict[str, Any]] = [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": f"{svc['name']} in {city['name']}", "item": f"{SITE_URL}{parent_path}"},
+                {"@type": "ListItem", "position": 3, "name": spec["h1"], "item": f"{SITE_URL}{canonical_path}"},
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": spec["title"],
+            "url": f"{SITE_URL}{canonical_path}",
+            "description": spec["description"],
+            "inLanguage": "en-CA",
+            "dateModified": schema_date_modified,
+            "isPartOf": {
+                "@type": "WebSite",
+                "name": "Clarté Index",
+                "url": f"{SITE_URL}/",
+            },
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": f"Montreal Clinics Operating {spec['h1']}",
+            "numberOfItems": len(matched_list),
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": i + 1,
+                    "name": c["name"],
+                    "url": f"{SITE_URL}/clinics/{c['slug']}/",
+                }
+                for i, c in enumerate(matched_list)
+            ],
+        },
+    ]
+
+    page = render_layout(
+        title=spec["title"],
+        description=spec["description"],
+        canonical_path=canonical_path,
+        body_html=body,
+        json_ld_blocks=ld,
+        services=services,
+        active_nav="services",
+        lang="en",
+    )
+    write_file(f"montreal/devices/{spec['slug']}/index.html", page)
+    return (canonical_path, schema_date_modified, len(spec["platforms"]), len(matched_list))
+
+
+def build_westmount_hub(
+    city: dict[str, Any],
+    clinics: list[dict[str, Any]],
+    rubric: dict[str, Any],
+    services_map: dict[str, dict[str, Any]],
+    services: list[dict[str, Any]],
+) -> tuple[str, str, int]:
+    westmount_raw = [
+        c
+        for c in clinics
+        if c["city"] == city["slug"]
+        and not c.get("is_sponsored")
+        and not c.get("is_sample")
+        and "westmount" in (c.get("neighborhood") or "").lower()
+    ]
+    ordered = sort_clinics_by_tier_and_name(westmount_raw, rubric)
+    tier_a = [c for c in ordered if clinic_data_tier(c, rubric) == "A"]
+    tier_b = [c for c in ordered if clinic_data_tier(c, rubric) == "B"]
+
+    canonical_path = f"/{city['slug']}/westmount/"
+    last_reviewed = latest_reviewed_date(ordered)
+    schema_date_modified = last_reviewed or BUILD_DATE
+
+    table_rows_html = []
+    profile_cards_html = []
+    for c in ordered:
+        tier = clinic_data_tier(c, rubric)
+        nn_count = count_non_null_scores(c, rubric)
+        row_cls = ' class="is-partial"' if tier == "B" else ""
+        tier_badge = (
+            '<span class="badge badge-partial">Partial Data</span>'
+            if tier == "B"
+            else f'<span class="badge badge-accent">Tier A ({nn_count}/6 scored)</span>'
+        )
+        langs_badge = f'<span class="badge badge-sample">{" / ".join(c["languages"])}</span>'
+
+        svc_links = "".join(
+            f'<a class="badge badge-accent" href="/{esc(city["slug"])}/{esc(s)}/">{esc(services_map[s]["name"])}</a>'
+            for s in c.get("services", [])
+            if s in services_map
+        )
+
+        cred = extract_credentials_info(c)
+        cred_badge = (
+            '<span class="cell-flag is-warn">Pending CMQ/OIIQ verification</span>'
+            if cred["pending_licence"]
+            else ""
+        )
+        cred_html = f"""
+          {cred_badge}
+          <div class="cred-block">
+            <p><strong>Medical director:</strong> {esc(cred['medical_director'])}</p>
+            <p><strong>Operators:</strong> {esc(cred['operators'])}</p>
+          </div>"""
+
+        raw_pricing = (c.get("pricing_notes") or "").strip()
+        if not raw_pricing or re.match(r"^No published pricing found", raw_pricing, re.I):
+            price_html = '<span class="cell-flag is-no">Not published</span>'
+        else:
+            price_html = esc(raw_pricing)
+
+        dim_scores_html = render_table_dimension_scores(c, rubric)
+
+        table_rows_html.append(
+            f"""
+            <tr{row_cls}>
+              <td>
+                <div class="cell-clinic-name"><a href="/clinics/{esc(c['slug'])}/">{esc(c['name'])}</a></div>
+                <div>{esc(c['neighborhood'])}</div>
+                <div class="cell-meta-stack">
+                  {langs_badge}
+                  {tier_badge}
+                </div>
+              </td>
+              <td><div style="display:flex; flex-wrap:wrap; gap:5px;">{svc_links}</div></td>
+              <td>{cred_html}</td>
+              <td>{price_html}</td>
+              <td>{dim_scores_html}</td>
+            </tr>"""
+        )
+
+        devices_li = "".join(f"<li>{esc(d)}</li>" for d in c.get("devices", []))
+        profile_cards_html.append(
+            f"""
+            <article class="clinic-card">
+              <div class="clinic-top">
+                <div class="clinic-title-block">
+                  <div class="clinic-tags">
+                    <span class="badge badge-sample">{esc(c['verified_status'])}</span>
+                    {langs_badge}
+                    <span class="badge badge-sample">{esc(c['neighborhood'])}</span>
+                    {tier_badge}
+                  </div>
+                  <h3><a href="/clinics/{esc(c['slug'])}/">{esc(c['name'])}</a></h3>
+                  <p class="clinic-summary">{esc(c['summary'])}</p>
+                </div>
+              </div>
+              <div class="glance-grid">
+                <div>
+                  <div class="tech-item-label">Devices Listed</div>
+                  <ul class="device-pills">{devices_li}</ul>
+                </div>
+                <div>
+                  <div class="tech-item-label">Skin-Tone &amp; Consultation Notes</div>
+                  <div class="tech-item-val"><strong>Fitzpatrick IV–VI:</strong> {'Yes' if c.get('fitzpatrick_iv_vi_ready') is True else ('No' if c.get('fitzpatrick_iv_vi_ready') is False else 'Not stated')} — {esc(c.get('skin_tone_notes') or 'Not stated in clinic data')}</div>
+                  <div class="tech-item-val" style="margin-top:8px;"><strong>Consultation:</strong> {esc(c.get('consultation_notes') or 'Not published')}</div>
+                </div>
+              </div>
+              <div class="clinic-actions">
+                <span style="font-size:0.76rem; font-family:var(--mono); color:var(--ink-soft);">Last reviewed: {esc(c['last_reviewed'])}</span>
+                <a href="/clinics/{esc(c['slug'])}/" class="btn btn-secondary btn-sm">Open Clinic Profile →</a>
+              </div>
+            </article>"""
+        )
+
+    # Programmatically find all Part 1 compare pages that include at least one Westmount clinic
+    compare_cards_html = []
+    for svc_slug in COMPARE_SERVICE_SLUGS:
+        wm_for_svc = [c for c in ordered if svc_slug in c.get("services", [])]
+        if not wm_for_svc:
+            continue
+        svc = services_map[svc_slug]
+        wm_names = ", ".join(c["name"] for c in wm_for_svc)
+        compare_cards_html.append(
+            f"""
+            <a class="card" href="/{esc(city['slug'])}/{esc(svc_slug)}/compare/">
+              <div class="card-meta">
+                <span>Side-by-Side Comparison</span>
+                <span>{len(wm_for_svc)} Westmount {'clinic' if len(wm_for_svc) == 1 else 'clinics'}</span>
+              </div>
+              <h3>{esc(svc['name'])} Comparison</h3>
+              <p>Includes {esc(wm_names)} alongside all qualifying Montreal clinics.</p>
+              <div class="card-link">Open comparison table →</div>
+            </a>"""
+        )
+
+    capsule_rows = [
+        ("Area", "Westmount, Montreal, QC (Greene Ave / Sherbrooke W)"),
+        (
+            "Westmount clinics listed",
+            f"{len(ordered)} verified clinics ({len(tier_a)} Tier A; {len(tier_b)} Tier B Partial Data)",
+        ),
+        (
+            "Sponsored placement policy",
+            "No sponsored or placeholder clinics appear on this hub. Ordered by data-completeness tier, then alphabetically.",
+        ),
+    ]
+    if last_reviewed:
+        capsule_rows.append(("Last reviewed", last_reviewed))
+
+    capsule_rows_html = "".join(
+        f"""
+            <div class="answer-capsule-row">
+              <dt>{esc(label)}</dt>
+              <dd>{esc(val)}</dd>
+            </div>"""
+        for label, val in capsule_rows
+    )
+
+    body = f"""
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> <span>/</span>
+        <span>{esc(city['name'])}, {esc(city['province'])}</span> <span>/</span>
+        <span>Westmount</span>
+      </div>
+    </div>
+
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> {esc(city['name'])}, {esc(city['province'])} · Neighborhood Hub</div>
+        <h1>Medical Aesthetics Clinics in Westmount, Montreal</h1>
+        <p class="lead">Directory hub for people comparing medical aesthetics clinics, medispas, neuromodulators, and dermatology-led practices in Westmount (Greene Ave / Sherbrooke W) — derived strictly from sourced Montreal clinic records.</p>
+        <aside class="answer-capsule" aria-label="Westmount hub summary">
+          <div class="answer-capsule-title">At-a-Glance Summary · Westmount, {esc(city['name'])}, {esc(city['province'])}</div>
+          <dl class="answer-capsule-list">{capsule_rows_html}
+          </dl>
+        </aside>
+        <div class="notice-strip">
+          <strong>Educational Comparison Only:</strong> {esc(city['regulatory_note'])}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Westmount Clinics Overview ({len(ordered)} Clinics)</h2>
+            <p class="section-desc">Includes every organic clinic in our Montreal dataset whose documented location mentions Westmount, with linked service offerings, medical director disclosures, published CAD pricing notes, and individual rubric dimension scores.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Clinic &amp; Location</th>
+                <th>Services Offered</th>
+                <th>Medical Director &amp; Operators</th>
+                <th>Published Pricing Notes (CAD, pre-tax)</th>
+                <th>Per-Dimension Scores</th>
+              </tr>
+            </thead>
+            <tbody>
+              {''.join(table_rows_html)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Service Comparisons Including Westmount Clinics</h2>
+            <p class="section-desc">Compare Westmount clinics side by side against other verified Island of Montreal clinics by treatment category.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          {''.join(compare_cards_html)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Westmount Clinic Summaries</h2>
+          </div>
+        </div>
+        <div class="clinic-list">
+          {''.join(profile_cards_html)}
+        </div>
+      </div>
+    </section>
+    """
+
+    page_title = "Medical Aesthetics Clinics in Westmount, Montreal | Clarté Index"
+    page_desc = (
+        f"Compare {len(ordered)} verified medical aesthetics clinics in Westmount, Montreal "
+        "on services offered, named devices, medical director disclosures, published CAD pricing, and individual rubric scores."
+    )
+
+    ld: list[dict[str, Any]] = [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": "Westmount, Montreal", "item": f"{SITE_URL}{canonical_path}"},
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": page_title,
+            "url": f"{SITE_URL}{canonical_path}",
+            "description": page_desc,
+            "inLanguage": "en-CA",
+            "dateModified": schema_date_modified,
+            "isPartOf": {
+                "@type": "WebSite",
+                "name": "Clarté Index",
+                "url": f"{SITE_URL}/",
+            },
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": "Medical Aesthetics Clinics in Westmount, Montreal",
+            "numberOfItems": len(ordered),
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": i + 1,
+                    "name": c["name"],
+                    "url": f"{SITE_URL}/clinics/{c['slug']}/",
+                }
+                for i, c in enumerate(ordered)
+            ],
+        },
+    ]
+
+    page = render_layout(
+        title=page_title,
+        description=page_desc,
+        canonical_path=canonical_path,
+        body_html=body,
+        json_ld_blocks=ld,
+        services=services,
+        active_nav="services",
+        lang="en",
+    )
+    write_file(f"{city['slug']}/westmount/index.html", page)
+    return (canonical_path, schema_date_modified, len(ordered))
+
+
 def build_llms_txt(
     cities: list[dict[str, Any]],
     services: list[dict[str, Any]],
     rubric: dict[str, Any],
     clinics: list[dict[str, Any]],
+    compare_meta: list[tuple[dict[str, Any], str, int]],
+    device_meta: list[tuple[dict[str, Any], int, int]],
+    westmount_count: int,
 ) -> None:
     cities_map = {c["slug"]: c for c in cities}
     active_cities = [c for c in cities if c["is_active"]]
@@ -2620,6 +4437,34 @@ def build_llms_txt(
 
     lines.extend(
         [
+            "",
+            f"## Montreal Deep Clinic-vs-Clinic Comparisons ({len(compare_meta)} pages)",
+            "",
+        ]
+    )
+    for svc, path, row_count in compare_meta:
+        lines.append(
+            f"- [{svc['name']} Clinics in Montreal — Side-by-Side Comparison]({SITE_URL}{path}): {row_count} Montreal clinics compared"
+        )
+
+    lines.extend(
+        [
+            "",
+            f"## Montreal Device & Platform Comparisons ({len(device_meta)} pages)",
+            "",
+        ]
+    )
+    for spec, plat_count, clinic_count in device_meta:
+        lines.append(
+            f"- [{spec['h1']}]({SITE_URL}{spec['path']}): {plat_count} platforms across {clinic_count} verified Montreal clinics"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Montreal Neighborhood Hubs (1 page)",
+            "",
+            f"- [Medical Aesthetics Clinics in Westmount, Montreal]({SITE_URL}/montreal/westmount/): {westmount_count} Westmount clinics",
             "",
             f"## Clinic Profiles ({len(organic_clinics)} clinics)",
             "",
@@ -2733,6 +4578,10 @@ def main() -> None:
     build_methodology(rubric, services)
     html_pages = 3
 
+    compare_meta: list[tuple[dict[str, Any], str, int]] = []
+    device_meta: list[tuple[dict[str, Any], int, int]] = []
+    westmount_count = 0
+
     for city in cities:
         if not city["is_active"]:
             continue
@@ -2752,6 +4601,30 @@ def main() -> None:
             sitemap_entries.append({"path": en_path, "alt_en": en_path, "alt_fr": fr_path, "lastmod": svc_lastmod})
             sitemap_entries.append({"path": fr_path, "alt_en": en_path, "alt_fr": fr_path, "lastmod": svc_lastmod})
 
+        if city["slug"] == "montreal":
+            for svc_slug in COMPARE_SERVICE_SLUGS:
+                svc = services_map[svc_slug]
+                cmp_path, cmp_lastmod, row_count = build_service_compare_page(
+                    city, svc, clinics, rubric, services
+                )
+                html_pages += 1
+                sitemap_entries.append({"path": cmp_path, "lastmod": cmp_lastmod})
+                compare_meta.append((svc, cmp_path, row_count))
+
+            for spec in DEVICE_PAGES_SPEC:
+                dev_path, dev_lastmod, plat_count, clinic_count = build_device_comparison_page(
+                    city, spec, clinics, services_map, services
+                )
+                html_pages += 1
+                sitemap_entries.append({"path": dev_path, "lastmod": dev_lastmod})
+                device_meta.append((spec, plat_count, clinic_count))
+
+            wm_path, wm_lastmod, westmount_count = build_westmount_hub(
+                city, clinics, rubric, services_map, services
+            )
+            html_pages += 1
+            sitemap_entries.append({"path": wm_path, "lastmod": wm_lastmod})
+
     for clinic in clinics:
         build_clinic_profile(clinic, cities_map, services_map, rubric, services)
         html_pages += 1
@@ -2763,7 +4636,15 @@ def main() -> None:
                 }
             )
 
-    build_llms_txt(cities, services, rubric, clinics)
+    build_llms_txt(
+        cities,
+        services,
+        rubric,
+        clinics,
+        compare_meta=compare_meta,
+        device_meta=device_meta,
+        westmount_count=westmount_count,
+    )
     build_sitemap_and_robots(sitemap_entries)
 
     # Hosting convenience files
