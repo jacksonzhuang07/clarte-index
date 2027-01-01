@@ -59,27 +59,27 @@
     "slug": "injectables-neuromodulators",
     "name": "Injectables & Neuromodulators",
     "name_fr": "Injectables et neuromodulateurs",
-    "short_label": "Injectables",
+    "short_label": "Neuromodulators",
     "category": "Medical Aesthetics",
-    "summary": "Strict credential-first evaluation covering CMQ/OIIQ licensing, Health Canada–approved product portfolios, emergency vascular occlusion readiness, and conservative facial balancing.",
+    "summary": "Credential-first evaluation of botulinum toxin type A neuromodulators (Botox, Dysport, Xeomin, Nuceiva) covering CMQ/OIIQ licensing, unit-based pricing transparency (published Montreal ranges: $10–$15/unit pre-tax), conservative dosing, and two-week follow-up protocols. Hyaluronic acid dermal fillers are covered separately on our Dermal Fillers & Lip Augmentation page.",
     "evaluation_criteria": {
-      "device_generation": "Health Canada–approved neuromodulators and hyaluronic acid dermal fillers sourced directly from authorized Canadian distributors; optional ultrasound imaging availability for vascular mapping.",
-      "fitzpatrick_coverage": "Evaluates injector experience across diverse facial structures, keloid/PIH history screening, and balanced aesthetic planning rather than one-size-fits-all templates.",
-      "credential_expectations": "Strictly regulated in Québec: injections must be performed by an authorized licensed professional (CMQ physician or qualified OIIQ nurse acting under a valid prescription/collective order). Verify active license status.",
-      "protocol_indicators": "In-person medical consultation prior to treatment, documented informed consent, accessible hyaluronidase emergency kits on site, lot-number charting, and scheduled two-week follow-up assessments."
+      "device_generation": "Health Canada–approved botulinum toxin type A neuromodulators (Botox, Dysport, Xeomin, Nuceiva) sourced directly from authorized Canadian distributors, with clear disclosure of the exact brand used and brand-specific unit dosing.",
+      "fitzpatrick_coverage": "Evaluates injector assessment of individual facial muscle anatomy and dynamic expression patterns across diverse faces, medical contraindication screening, and conservative dosing rather than one-size-fits-all templates.",
+      "credential_expectations": "Strictly regulated in Québec: neuromodulators require physician authorization (CMQ) and must be administered by an authorized licensed professional (CMQ physician or qualified OIIQ nurse acting under a valid prescription/collective order). Verify active license status.",
+      "protocol_indicators": "In-person medical consultation prior to initial treatment, transparent per-unit pricing and consultation fee policies, documented informed consent, brand/unit/lot-number charting by muscle group, and scheduled two-week follow-up assessments."
     },
     "faqs": [
       {
-        "q": "Who is legally allowed to administer injectables in Québec?",
-        "a": "Under Québec regulatory frameworks, neuromodulators and prescription dermal fillers require authorization involving a physician (CMQ) and may be administered by authorized nurses (OIIQ) following a valid evaluation and prescription. Always verify credentials through official public registries."
+        "q": "Who is legally allowed to administer neuromodulator injectables in Québec?",
+        "a": "Under Québec regulatory frameworks, botulinum toxin neuromodulators require authorization involving a physician (CMQ) and may be administered by authorized nurses (OIIQ) following a valid medical evaluation and prescription. Always verify active credentials through official public registries."
       },
       {
-        "q": "What should a clinic have on hand for dermal filler safety?",
-        "a": "A responsible clinic maintaining dermal fillers keeps emergency protocols up to date, including immediate access to hyaluronidase to dissolve hyaluronic acid filler in the rare event of a vascular occlusion, plus clear after-hours escalation instructions."
+        "q": "How do neuromodulators work, and how often are treatments repeated?",
+        "a": "Purified botulinum toxin type A is injected in micro-doses into targeted facial muscles to temporarily block acetylcholine release at the neuromuscular junction, reducing forceful contractions so dynamic expression lines smooth out over 3 to 14 days. Because nerve endings gradually sprout new receptors, treatments are typically repeated every 3 to 4 months, with minimal to zero downtime and brief pinprick discomfort."
       },
       {
-        "q": "Why does lot-number charting matter?",
-        "a": "Recording the exact product name, lot number, expiration date, and injection plane in your medical chart ensures traceability, supports safer touch-ups, and helps another physician respond accurately if a complication arises."
+        "q": "Why does lot-number and unit-map charting matter for neuromodulators?",
+        "a": "Recording the exact neuromodulator brand, unit count per muscle site, lot number, and expiration date in your medical chart ensures product traceability and supports accurate adjustments at a two-week follow-up or future maintenance visits, particularly because unit potency is not interchangeable across brands."
       }
     ]
   },
@@ -136,6 +136,174 @@
       {
         "q": "Why do clinics sometimes recommend pre-conditioning before a peel?",
         "a": "Using targeted skincare (such as daily SPF and gentle pigment modulators) for 2–4 weeks prior to resurfacing can help calm melanocytes, support even peeling, and reduce the likelihood of uneven pigment recovery."
+      }
+    ]
+  },
+  {
+    "slug": "dermal-fillers",
+    "name": "Dermal Fillers & Lip Augmentation",
+    "name_fr": "Agents de comblement et augmentation des lèvres",
+    "short_label": "Dermal Fillers",
+    "category": "Medical Aesthetics",
+    "summary": "Benchmarking cross-linked hyaluronic acid dermal fillers and lip augmentation on Health Canada–licensed product portfolios, CMQ/OIIQ credentials, vascular occlusion emergency readiness (hyaluronidase and optional ultrasound guidance), and per-syringe price transparency (published Montreal ranges: $550–$750 per 1 mL syringe, half-syringe lip from $395, pre-tax).",
+    "evaluation_criteria": {
+      "device_generation": "Health Canada–licensed cross-linked hyaluronic acid dermal fillers (such as Juvéderm, Restylane, Teosyal) sourced from authorized Canadian distributors, with gel cross-linking matched to anatomical plane and optional facial ultrasound imaging for vascular mapping.",
+      "fitzpatrick_coverage": "Evaluates injector experience across diverse facial structures, keloid or post-inflammatory hyperpigmentation history screening, and balanced anatomical planning rather than one-size-fits-all templates.",
+      "credential_expectations": "Strictly regulated in Québec: prescription dermal fillers require physician authorization (CMQ) and administration by an authorized CMQ physician or qualified OIIQ nurse working under a valid prescription/collective order. Verify active public registry status.",
+      "protocol_indicators": "In-person medical consultation, clear per-syringe pricing and consultation fee disclosures, needle vs. blunt-cannula plane selection, on-site hyaluronidase emergency kits with after-hours escalation, lot-number charting, and scheduled post-treatment follow-up."
+    },
+    "faqs": [
+      {
+        "q": "How do hyaluronic acid dermal fillers work, and how long do they last?",
+        "a": "Cross-linked hyaluronic acid—a biocompatible water-binding sugar molecule—is placed into targeted dermal or deeper structural planes via needle or blunt cannula to restore volume, support folds, or shape lips. Endogenous hyaluronidase enzymes gradually clear the gel over 6 to 18 months depending on cross-linking density and zone mobility (lips typically ~6–12 months; cheeks or chin often 12–18+ months)."
+      },
+      {
+        "q": "What emergency safety measures should a clinic maintain for hyaluronic acid fillers?",
+        "a": "Because accidental intravascular injection can cause vascular occlusion, responsible clinics keep current emergency protocols and immediate on-site hyaluronidase to rapidly dissolve hyaluronic acid gel, maintain lot-number and plane charting, and provide clear after-hours escalation instructions."
+      },
+      {
+        "q": "What downtime and discomfort are typical after dermal filler or lip injections?",
+        "a": "Expect mild to moderate localized swelling, tenderness, and possible bruising for 2 to 7 days—and up to 2 weeks in more vascular zones such as the lips or tear troughs. Topical numbing cream and lidocaine formulated inside modern HA gels generally keep procedural discomfort to mild pressure and stinging."
+      }
+    ]
+  },
+  {
+    "slug": "non-surgical-skin-tightening",
+    "name": "Non-Surgical Skin Tightening (Ultrasound & RF)",
+    "name_fr": "Raffermissement cutané non chirurgical (ultrasons et RF)",
+    "short_label": "Skin Tightening",
+    "category": "Energy-Based Devices",
+    "summary": "Comparing transcutaneous focused ultrasound (HIFU / synchronous ultrasound) and non-invasive radiofrequency platforms (Ultherapy, Sofwave, Thermage, XERF, Exilis) on target depth, thermal safety, realistic laxity candidacy, and published Montreal pricing ($450–$3,450 per session depending on platform and zone, pre-tax).",
+    "evaluation_criteria": {
+      "device_generation": "Health Canada–licensed non-invasive ultrasound (micro-focused or synchronous ultrasound reaching 1.5–4.5 mm dermal/SMAS layers) or monopolar/multipolar RF platforms with verifiable OEM transducers/tips and temperature or imaging feedback.",
+      "fitzpatrick_coverage": "Because non-invasive ultrasound and radiofrequency bypass epidermal melanin, these modalities are generally applicable across Fitzpatrick skin types I–VI when surface cooling and energy limits are properly calibrated; clinics should still screen for implants, active inflammation, and scarring risk.",
+      "credential_expectations": "Physician-overseen medical aesthetics clinics (CMQ medical director) with formally trained physicians, nurses, or certified device technicians who understand facial nerve pathways and safe subdermal depth limits.",
+      "protocol_indicators": "Candidacy screening distinguishing mild-to-moderate laxity from surgical-level skin excess, transparent platform/zone pricing and consultation fee policies, structured comfort/analgesia protocols, shot/line-count charting, and realistic 2–6 month collagen remodeling follow-up."
+    },
+    "faqs": [
+      {
+        "q": "How do focused ultrasound and non-invasive RF tighten skin without needles?",
+        "a": "Transcutaneous focused ultrasound and radiofrequency deliver controlled heat past the intact epidermis into the deeper dermis—and, for deeper ultrasound platforms, the SMAS layer at 1.5–4.5 mm depth (~60–70°C at ultrasound focal points or ~40–45°C bulk dermal heating for RF). This triggers immediate partial collagen contraction followed by new collagen and elastin synthesis over 2 to 6 months."
+      },
+      {
+        "q": "How often are non-surgical skin tightening treatments repeated?",
+        "a": "High-intensity micro-focused ultrasound and monopolar RF platforms (such as Ultherapy, Sofwave, or Thermage) are typically performed once every 12 to 18 months. Lower-energy multipolar RF platforms (such as Exilis) generally require an initial series of 3 to 6 weekly or biweekly sessions with maintenance every 6 to 12 months."
+      },
+      {
+        "q": "What downtime and pain should patients expect from ultrasound vs. RF tightening?",
+        "a": "Both categories typically involve minimal to zero visible social downtime, with mild redness, slight swelling, or deep jawline tenderness lasting hours to several days. Comfort varies widely by technology: bulk RF generally feels like deep warming, whereas deeper focused ultrasound often causes brief, sharp deep-heat aching along bony contours managed with topical numbing or oral analgesics."
+      }
+    ]
+  },
+  {
+    "slug": "laser-skin-resurfacing",
+    "name": "Laser Skin Resurfacing (Fractional & CO2)",
+    "name_fr": "Resurfaçage cutané au laser (fractionné et CO2)",
+    "short_label": "Laser Resurfacing",
+    "category": "Resurfacing & Lasers",
+    "summary": "Evaluating water-targeting non-ablative fractional, hybrid, and ablative CO2/Er:YAG resurfacing lasers (Clear + Brilliant, Moxi, Fraxel, Halo, CO2) on wavelength transparency, skin-of-color PIH safeguards, physician oversight, and published Montreal pricing ($400–$2,970 per session depending on intensity, pre-tax).",
+    "evaluation_criteria": {
+      "device_generation": "Health Canada–licensed water-targeting resurfacing lasers clearly distinguishing gentle non-ablative fractional (e.g., 1440/1927 nm), hybrid fractional, and ablative platforms (2940 nm Er:YAG or 10,600 nm CO2) with documented pulse/density controls.",
+      "fitzpatrick_coverage": "Strict phototype and melasma screening: assesses conservative density/energy protocols, melanin-inhibitor pre-conditioning where indicated for Fitzpatrick IV–VI, and honest refusal or redirection when aggressive ablative resurfacing carries elevated PIH or hypopigmentation risk.",
+      "credential_expectations": "Dermatologist, plastic surgeon, or CMQ physician-supervised medical setting—especially for hybrid and ablative CO2/Er:YAG resurfacing—with verified operator training and physician prescription access for antiviral or pigment prophylaxis.",
+      "protocol_indicators": "Clear disclosure of ablative vs. non-ablative downtime, transparent zone/intensity pricing and consultation policies, documented herpes simplex prophylaxis and isotretinoin screening, topical numbing or anesthesia planning, and structured post-laser barrier follow-up."
+    },
+    "faqs": [
+      {
+        "q": "What is the difference between non-ablative fractional and ablative CO2 laser resurfacing?",
+        "a": "Non-ablative fractional lasers (such as 1440/1927 nm platforms) create microscopic thermal columns beneath an intact skin surface to refresh tone and texture with lower downtime. Ablative lasers (such as 10,600 nm CO2 or 2940 nm Er:YAG) vaporize thin outer layers of skin alongside deeper thermal remodeling, producing stronger scar and wrinkle correction with longer recovery."
+      },
+      {
+        "q": "How much downtime and how many sessions are typical for laser skin resurfacing?",
+        "a": "Gentle non-ablative fractional lasers typically involve 2 to 5 days of redness, mild swelling, and rough bronzing across a series of 3 to 4 sessions spaced 4 to 6 weeks apart. Hybrid or ablative CO2 resurfacing usually requires 1 to 2 sessions (repeated every 12 to 24+ months if needed) and 7 to 14 days of oozing, crusting, swelling, and redness, with residual pinkness sometimes lasting weeks."
+      },
+      {
+        "q": "Why is consultation screening critical before fractional or CO2 laser resurfacing?",
+        "a": "Resurfacing lasers carry meaningful thermal and pigment risks if mismatched to skin tone, active melasma, recent sun exposure, recent isotretinoin use, or cold-sore history. A thorough medical consultation confirms wavelength suitability, pre-conditioning or antiviral prophylaxis, pain management, and post-procedure wound care."
+      }
+    ]
+  },
+  {
+    "slug": "non-surgical-body-contouring",
+    "name": "Non-Surgical Fat Reduction & Body Contouring",
+    "name_fr": "Réduction de graisse non chirurgicale et remodelage corporel",
+    "short_label": "Body Contouring",
+    "category": "Body Contouring",
+    "summary": "Reviewing non-surgical localized fat reduction and body contouring modalities—cryolipolysis (CoolSculpting), thermal RF / electromagnetic muscle platforms (Emsculpt NEO, truSculpt), and injectable deoxycholic acid (Belkyra)—on safety disclosures, realistic candidacy, and published Montreal pricing ($450–$3,000+ per session or multi-cycle plan, pre-tax).",
+    "evaluation_criteria": {
+      "device_generation": "Health Canada–licensed fat-reduction and contouring systems (cryolipolysis applicators, RF thermal lipolysis, high-intensity electromagnetic muscle stimulation) or Health Canada–approved deoxycholic acid injectables sourced from authorized distributors.",
+      "fitzpatrick_coverage": "Evaluates honest screening for skin laxity, subcutaneous pinchable fat thickness, hernias or metal/electronic implants (for electromagnetic/RF devices), cold-sensitivity conditions (for cryolipolysis), and anatomical nerve boundaries (for submental injections).",
+      "credential_expectations": "Physician-overseen clinics (CMQ medical director) for device contouring, and strictly CMQ-authorized physician or qualified OIIQ nurse administration under valid prescription for injectable deoxycholic acid (Belkyra).",
+      "protocol_indicators": "Transparent per-applicator/per-session and total-plan pricing, explicit informed consent covering rare cryolipolysis risks such as paradoxical adipose hyperplasia (PAH) or prolonged submental swelling after Belkyra, baseline measurements/photography, and structured 6–12 week follow-up."
+    },
+    "faqs": [
+      {
+        "q": "How do non-surgical fat reduction treatments eliminate fat cells without surgery?",
+        "a": "Depending on the modality, localized subcutaneous fat cells are disrupted through controlled cooling (cryolipolysis triggers fat-cell apoptosis), thermal RF/laser heating (sometimes paired with electromagnetic muscle contractions), or injected deoxycholic acid under the chin. Over the next 6 to 12 weeks, immune macrophages gradually clear the cellular debris through the lymphatic system."
+      },
+      {
+        "q": "How many sessions and what downtime are typical across body contouring modalities?",
+        "a": "Cryolipolysis typically involves 1 to 2+ sessions per zone spaced 60 to 90 days apart and electromagnetic/RF platforms commonly start with 4 weekly sessions, both with minimal downtime (temporary numbness, bruising, tenderness, or firmness for days to weeks). Injectable deoxycholic acid (Belkyra) typically requires 2 to 4 sessions spaced 4 to 6 weeks apart and causes pronounced under-chin swelling, tenderness, and numbness for 5 to 14 days."
+      },
+      {
+        "q": "What key risks and candidacy limits should be discussed before body contouring?",
+        "a": "Non-surgical contouring targets localized fat pockets rather than overall weight loss. Responsible consultations confirm pinchable fat depth, rule out medical contraindications (such as implants for electromagnetic devices or cold-induced disorders for cryolipolysis), and explicitly disclose uncommon complications—including paradoxical adipose hyperplasia (PAH) with cryolipolysis."
+      }
+    ]
+  },
+  {
+    "slug": "collagen-biostimulators",
+    "name": "Collagen Biostimulators (Sculptra & Radiesse)",
+    "name_fr": "Biostimulateurs de collagène (Sculptra et Radiesse)",
+    "short_label": "Biostimulators",
+    "category": "Collagen Induction",
+    "summary": "Evaluating injectable collagen biostimulators—poly-L-lactic acid (PLLA / Sculptra), calcium hydroxylapatite (CaHA / Radiesse), and hybrid formulations (HArmonyCa)—on non-dissolvable safety protocols, dilution and nodule-prevention rigor, CMQ/OIIQ licensing, and published Montreal pricing ($700–$950 per vial/syringe, pre-tax).",
+    "evaluation_criteria": {
+      "device_generation": "Health Canada–licensed PLLA, CaHA, or hybrid biostimulator products sourced from authorized Canadian distributors, with clear disclosure of the exact product, reconstitution/dilution protocol, and anatomical indication.",
+      "fitzpatrick_coverage": "Assesses screening for keloid or hypertrophic scarring history, active autoimmune or inflammatory skin conditions, bleeding disorders, and anatomical zones where non-dissolvable microparticles are contraindicated (such as lips or thin periorbital tissue).",
+      "credential_expectations": "Strictly regulated in Québec: requires physician authorization (CMQ) and administration by an experienced CMQ physician or qualified OIIQ nurse trained specifically in biostimulator dilution, cannula/depth placement, and complication management.",
+      "protocol_indicators": "In-person medical consultation with explicit disclosure that PLLA and CaHA cannot be dissolved with hyaluronidase, transparent per-vial and multi-session pricing, lot-number charting, structured post-treatment massage instructions (for PLLA), and staged 4–8 week reassessment."
+    },
+    "faqs": [
+      {
+        "q": "How do collagen biostimulators differ from hyaluronic acid dermal fillers?",
+        "a": "Rather than relying primarily on a passive water-binding gel for immediate fill, biostimulators place biodegradable microparticles of poly-L-lactic acid (PLLA) or calcium hydroxylapatite (CaHA) into the deep dermis or subdermal plane. As the carrier fluid absorbs, the microparticles stimulate a controlled mild response that recruits fibroblasts to build new endogenous Type I and Type III collagen over 6 to 16 weeks."
+      },
+      {
+        "q": "Can Sculptra or Radiesse be dissolved with hyaluronidase if there is a complication?",
+        "a": "No. Unlike hyaluronic acid dermal fillers, PLLA and CaHA cannot be dissolved with hyaluronidase. That non-reversibility makes injector credentials, anatomical plane discipline, proper reconstitution/dilution, and conservative staged treatment especially important evaluation criteria."
+      },
+      {
+        "q": "How many biostimulator sessions are typical, and what aftercare is involved?",
+        "a": "PLLA protocols commonly involve an initial series of 2 to 3 sessions spaced 4 to 8 weeks apart, with results typically lasting 18 to 24+ months followed by annual single-vial maintenance. Mild to moderate swelling, tenderness, and bruising usually last 2 to 7 days, and patients receiving PLLA are commonly instructed on structured post-treatment facial massage to reduce nodule risk."
+      }
+    ]
+  },
+  {
+    "slug": "medical-microneedling",
+    "name": "Medical Microneedling (Collagen Induction)",
+    "name_fr": "Micro-aiguillage médical (microneedling)",
+    "short_label": "Microneedling",
+    "category": "Collagen Induction",
+    "summary": "Benchmarking non-thermal mechanical medical microneedling (collagen induction therapy, distinct from RF microneedling) on Health Canada–licensed automated pens, single-use sterile needle cartridges, depth protocols, skin-of-color safety, and published Montreal pricing ($250–$450 per session, or $550–$600 with PRP/exosomes, pre-tax).",
+    "evaluation_criteria": {
+      "device_generation": "Health Canada–licensed automated mechanical microneedling pens (such as SkinPen, Dermapen, or e-Derma Stamp) using verifiable single-use sterile OEM needle cartridges with calibrated depth control (typically 0.5–3.5 mm where indicated) and no radiofrequency heat.",
+      "fitzpatrick_coverage": "Because mechanical microneedling delivers no thermal or light energy, it is generally well-suited across Fitzpatrick skin types I–VI when needle depth is conservative and active acne, keloid tendencies, or post-procedure sun exposure are properly screened.",
+      "credential_expectations": "Medical director oversight (CMQ-licensed physician) for deeper dermal needling or PRP-assisted sessions, with trained aesthetic nurses or certified medical aestheticians adhering to strict aseptic technique and bloodborne-pathogen safeguards.",
+      "protocol_indicators": "Sealed sterile cartridge verification, topical anesthetic dwell-time protocol (30–60 minutes), clean medical-grade glide serums (avoiding irritating actives during open micro-channels), transparent session/series pricing and consultation policies, and barrier-first post-care."
+    },
+    "faqs": [
+      {
+        "q": "How does mechanical medical microneedling differ from RF microneedling?",
+        "a": "Standard medical microneedling uses an automated sterile needle array to create controlled mechanical micro-channels without heat, triggering platelet growth-factor release and fibroblast collagen remodeling for texture, pores, and acne scars. RF microneedling adds a pulse of radiofrequency thermal energy inside the dermis for deeper tightening, typically at a higher cost and slightly longer recovery."
+      },
+      {
+        "q": "How many medical microneedling sessions are usually needed, and what is the downtime?",
+        "a": "Clinical collagen induction protocols typically recommend an initial series of 3 to 6 sessions spaced 4 to 6 weeks apart, followed by maintenance every 6 to 12 months. Expect 24 to 72 hours of sunburn-like redness, mild swelling, and pinpoint dryness, with topical numbing cream applied 30 to 60 minutes beforehand to keep sensation to mild prickling."
+      },
+      {
+        "q": "What hygiene and safety practices should I check before booking medical microneedling?",
+        "a": "Confirm that the clinic uses a Health Canada–licensed automated device with a sealed, single-use sterile needle cartridge opened in front of you, screens for active skin infections, recent isotretinoin use, or keloid history, and applies only sterile, non-irritating glide solutions while micro-channels are open."
       }
     ]
   }
